@@ -1,0 +1,20 @@
+[
+    {
+        "slug": "vulkan-rendering",
+        "title": "Vulkan Rendering Engine",
+        "description": "Implementation of a rendering engine.",
+        "date": "2026-11-28"
+    },
+    {
+        "slug": "temporal-consistency",
+        "title": "Temporal Consistency",
+        "description": "Temporal consistency in painterly rendering.",
+        "date": "2026-11-27"
+    },
+    {
+        "slug": "term-rewriting",
+        "title": "Term Rewriting Systems",
+        "description": "Termination analysis of rewriting systems.",
+        "date": "2026-11-26"
+    }
+]

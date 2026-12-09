@@ -1,0 +1,47 @@
+.home-header {
+    padding-bottom: 0;
+}
+
+.home-header h1 {
+    margin: 0;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(33vh, auto) auto;
+    grid-template-rows: minmax(33dvh, auto) auto;
+    gap: 24px clamp(8px, 2vw, 24px);
+}
+
+.home-grid > .card {
+    grid-column: span 4;
+}
+
+.home-grid .card-content {
+    padding: clamp(4px, 2vw, 16px);
+}
+
+.home-grid .card-content h2 {
+    font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+    overflow-wrap: anywhere;
+}
+
+.home-note {
+    grid-column: 1 / -1;
+    padding: 16px 20px;
+    border: 2px solid #7b8d9f;
+    border-radius: 16px;
+    background-color: #f1f5f7;
+}
+
+.home-note h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.home-note p {
+    margin: 0;
+    color: #555;
+}
