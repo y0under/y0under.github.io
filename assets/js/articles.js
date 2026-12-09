@@ -34,10 +34,13 @@ function createArticleCard(article) {
     title.textContent = article.title;
     const description = document.createElement("p");
     description.textContent = article.description;
-    const date = document.createElement("time");
-    date.dateTime = article.date;
-    date.textContent = article.date;
-    content.append(title, description, date);
+    content.append(title, description);
+    if (article.date) {
+        const date = document.createElement("time");
+        date.dateTime = article.date;
+        date.textContent = article.date;
+        content.append(date);
+    }
     card.append(image, content);
     return card;
 }

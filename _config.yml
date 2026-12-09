@@ -1,0 +1,21 @@
+title: Technical Notes
+
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      lang: ja
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - makefile
+  - vendor/bundle
