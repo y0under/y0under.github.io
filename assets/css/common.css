@@ -66,6 +66,11 @@ a {
     font-size: 0.85rem;
 }
 
+.book-link {
+    max-width: 22rem;
+    margin-block: 16px;
+}
+
 @media (max-width: 760px) {
     .card-grid {
         grid-template-columns: minmax(0, 1fr);
