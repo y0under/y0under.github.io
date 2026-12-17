@@ -32,9 +32,9 @@ make preview
 サーバーを起動せずに生成を確認するには `make build` を実行します。出力先は `_site/` です。
 ポート8000を使用中なら、`make preview PORT=8001` のように空いているポートを指定できます。
 
-## Products のマルチ株価チャート
+## Multi-Stock Charts
 
-`make serve` で起動し、[Products](http://127.0.0.1:8000/products/) から[マルチ株価チャート](http://127.0.0.1:8000/products/multi-chart/)を開きます。
+`make serve` で起動し、[Products](http://127.0.0.1:8000/products/) から [Multi-Stock Charts](http://127.0.0.1:8000/products/multi-chart/) を開きます。
 個人向け・非商用の静的アプリです。ES Modules と JSON を使うため、ローカルでも HTTP で配信します。
 
 ```sh
