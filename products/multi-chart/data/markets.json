@@ -1,0 +1,83 @@
+[
+  {
+    "marketId": "NASDAQ",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "delayed",
+    "source": "https://www.tradingview.com/widget-docs/markets/north-america/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "NYSE",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "delayed",
+    "source": "https://www.tradingview.com/widget-docs/markets/north-america/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "NYSE",
+    "assetType": "adr",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "delayed",
+    "source": "https://www.tradingview.com/widget-docs/markets/north-america/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "TSX",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "delayed",
+    "source": "https://www.tradingview.com/widget-docs/markets/north-america/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "XETR",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "eod",
+    "source": "https://www.tradingview.com/widget-docs/markets/europe/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "ASX",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "delayed",
+    "source": "https://www.tradingview.com/widget-docs/markets/asia-pacific/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "SSE",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "eod",
+    "source": "https://www.tradingview.com/widget-docs/markets/asia-pacific/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "SZSE",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": true,
+    "frequency": "eod",
+    "source": "https://www.tradingview.com/widget-docs/markets/asia-pacific/",
+    "checkedAt": "2026-12-17"
+  },
+  {
+    "marketId": "TSE",
+    "assetType": "stock",
+    "provider": "tradingview-advanced-chart",
+    "enabled": false,
+    "frequency": "unknown",
+    "source": "https://www.tradingview.com/widget-docs/markets/asia-pacific/",
+    "checkedAt": "2026-12-17"
+  }
+]

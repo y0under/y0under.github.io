@@ -19,3 +19,6 @@ exclude:
   - README.md
   - makefile
   - vendor/bundle
+  - package.json
+  - tests
+  - tools

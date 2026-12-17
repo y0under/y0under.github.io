@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "tradingview-advanced-chart",
+    "interval": "1D",
+    "checkedAt": "2026-12-17",
+    "method": "official-preview",
+    "verified": [
+      "NASDAQ:NVDA",
+      "NYSE:FCX",
+      "NASDAQ:RMBS",
+      "NASDAQ:SHOP",
+      "NYSE:TM",
+      "TSX:SHOP",
+      "TSX:RY",
+      "XETR:SAP",
+      "ASX:BHP",
+      "SSE:600519",
+      "SZSE:000001"
+    ],
+    "restricted": [
+      "TSE:7203",
+      "TSE:6758",
+      "TSE:285A"
+    ]
+  }
+]
