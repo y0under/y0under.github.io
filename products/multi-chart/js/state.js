@@ -3,7 +3,7 @@ import { validSymbol } from "./availability.js";
 
 export const limit = 16;
 export const fullMessage = "最大16銘柄です。1銘柄削除してから追加してください";
-export const unknownMessage = "銘柄一覧に未収録・表示可否は不明";
+const unknownMessage = "銘柄を特定できません。取引所付きコードを指定してください";
 export const storageMessage = "このタブでのみ変更を保持します";
 
 export function shareUrl(location, symbols) {
@@ -32,6 +32,7 @@ function resolveIds(values, catalog, allowTicker) {
             }
             if (matches.length) id = matches[0];
         }
+        if (!catalog.byId.has(id)) id = catalog.symbolId(id) ?? id;
         const item = catalog.describe(id);
         if (!item) {
             issues.push({ id: /^[A-Z0-9_.:&-]{1,48}$/.test(id) ? id : "", reason: unknownMessage });
@@ -44,6 +45,7 @@ function resolveIds(values, catalog, allowTicker) {
             issues.push({ id, reason: fullMessage });
         } else {
             ids.push(id);
+            if (catalog.basic && item.direct) unresolved++;
         }
         seen.add(id);
     }
@@ -74,7 +76,7 @@ export function restore(location, catalog, getStorage) {
     const protect = (catalog.basic && local.unresolved > 0) || (catalog.missingMarkets && saved.length > 0);
     if (protect) {
         const count = catalog.missingMarkets ? saved.length : local.unresolved;
-        issues.push({ reason: `保存した${count}件を解決できません。${storageMessage}` });
+        issues.push({ reason: `保存した${count}件の銘柄情報を取得できません。${storageMessage}` });
     }
     return {
         ids: shared.ids.length ? shared.ids : local.ids,
@@ -102,11 +104,18 @@ export function createBoard(catalog, initial, onEdit) {
         expanded = null;
         onEdit(ids);
     }
+    // The external picker is a preview even for previously verified symbols.
+    function pick(id) {
+        const item = describe(id);
+        preview = item && item.status !== "blocked" && (ids.includes(id) || ids.length < limit) ? id : null;
+        return item;
+    }
     function select(id, confirm = false) {
         const item = describe(id);
         if (!item || item.status === "blocked") return "blocked";
         if (ids.includes(id)) {
             expanded = null;
+            preview = null;
             return "focus";
         }
         if (ids.length >= limit) return "full";
@@ -122,11 +131,11 @@ export function createBoard(catalog, initial, onEdit) {
         get ids() { return ids; },
         get expanded() { return expanded; },
         get preview() { return preview; },
-        describe, select,
+        describe, select, pick,
         confirm() { return preview ? select(preview, true) : "closed"; },
         close() { preview = null; },
         report(id) {
-            if (catalog.byId.has(id)) reported.add(id);
+            if (describe(id)) reported.add(id);
             if (id === preview) preview = null;
         },
         reset(id) { reported.delete(id); },

@@ -246,3 +246,61 @@ test("T16 遅延・失敗と登録完了は個別の検証に影響しない", a
     assert.equal(catalog.describe("NASDAQ:AAPL").status, "unverified");
     assert.equal(catalog.describe("NASDAQ:NVDA").status, "verified");
 });
+
+test("T21 公式検索は確認済み銘柄も確定まで保留し、制限とキャンセルを優先する", () => {
+    const edits = [];
+    const board = createBoard(catalog, [ids[0]], next => edits.push(next));
+    board.toggle(ids[0]);
+    board.pick("NASDAQ:NVDA");
+    assert.equal(board.preview, "NASDAQ:NVDA");
+    for (const value of ["TSE:7203", null, "<script>", "ANT"]) {
+        board.pick(value);
+        assert.equal(board.confirm(), "closed");
+    }
+    board.pick("NASDAQ:ANT");
+    board.close();
+    assert.equal(board.confirm(), "closed");
+    assert.deepEqual(edits, []);
+    assert.equal(board.expanded, ids[0]);
+    board.pick("NASDAQ:ANT");
+    board.pick("NASDAQ:COIN");
+    assert.equal(board.confirm(), "added");
+    assert.equal(board.expanded, null);
+    assert.deepEqual(edits, [[ids[0], "NASDAQ:COIN"]]);
+    board.pick("NASDAQ:COIN");
+    assert.equal(board.confirm(), "focus");
+    assert.equal(edits.length, 1);
+});
+
+test("T22 未収録の直接指定、報告、再確認、上限の適用", () => {
+    const board = createBoard(catalog, ids.slice(0, 15), () => {});
+    const id = "OTHER:000002";
+    assert.equal(board.select(id), "preview");
+    board.report(id);
+    assert.equal(board.confirm(), "closed");
+    assert.equal(board.pick(id).status, "blocked");
+    assert.equal(board.select(id), "blocked");
+    assert.equal(catalog.describe(id).status, "unverified");
+    board.reset(id);
+    assert.equal(board.select(id), "preview");
+    assert.equal(board.confirm(), "added");
+    assert.equal(board.ids.length, 16);
+    board.pick("NASDAQ:COIN");
+    assert.equal(board.preview, null);
+    assert.equal(board.select("NASDAQ:COIN"), "full");
+    assert.equal(board.select(id), "focus");
+});
+
+test("T23 一覧外の市場を含む保存・共有・再読込、拒否した入力の除外", () => {
+    const db = storage(saved(["NYSE:FCX"]));
+    const load = url => restore(url, catalog, () => db);
+    const list = ["NASDAQ:ANT", "OTHER:000002", "TSX:SHOP", "NYSE:BRK.B"];
+    const shared = load(shareUrl(base, [...list, list[0], "TSE:7203", "SHOP", "Q:<img>", "UNKNOWN"]));
+    assert.deepEqual(shared.ids, list);
+    assert.equal(shared.issues.length, 5);
+    assert.deepEqual(load(base).ids, ["NYSE:FCX"]);
+    assert.equal(shared.save(list), true);
+    assert.deepEqual(load(base).ids, list);
+    assert.deepEqual(JSON.parse(db.getItem(key)), { version: 1, symbols: list });
+    assert.equal(catalog.describe(list[1]).status, "unverified");
+});

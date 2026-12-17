@@ -1,6 +1,6 @@
 import { normalize } from "./search.js";
 import { statusLabel } from "./availability.js";
-import { fullMessage, limit, unknownMessage } from "./state.js";
+import { fullMessage, limit } from "./state.js";
 
 const $ = selector => document.querySelector(selector);
 const featured = ["NASDAQ:NVDA", "TSX:SHOP", "XETR:SAP", "SZSE:000001", "TSE:7203"];
@@ -38,8 +38,8 @@ function result(item) {
     const content = element("span", "description");
     const code = element("span", "code", ticker);
     code.append(element("small", "", market));
-    const company = element("span", "company", name);
-    company.append(element("small", "", [
+    const company = element("span", "company", name || "TradingView");
+    company.append(element("small", "", item.direct ? "シンボル指定" : [
         assetType === "adr" ? "米国預託証券（ADR）" : "株式", currency
     ].filter(Boolean).join(" ・ ")));
     const availability = element("span", "availability");
@@ -55,7 +55,7 @@ export function setupSearch(catalog, board, choose, announce, toggleReport) {
     const total = catalog.byId.size.toLocaleString("ja-JP");
     for (const meta of document.querySelectorAll(".meta")) {
         const details = element("details", "");
-        const count = catalog.basic ? "基本32銘柄で検索中" : `${marketNames.length}市場 ・ ${total}銘柄`;
+        const count = catalog.basic ? "基本32銘柄で検索中" : `入力候補　${marketNames.length}市場 ・ ${total}銘柄`;
         details.append(element("summary", "", `${count}　${catalog.updatedAt} 更新`));
         details.append(element("span", "", marketNames.map(id => id + " " + catalog.counts[id]).join("　")));
         meta.append(details);
@@ -107,7 +107,8 @@ export function setupSearch(catalog, board, choose, announce, toggleReport) {
         detail.replaceChildren();
         if (!option) {
             input.removeAttribute("aria-activedescendant");
-            detail.textContent = ids.length ? "複数の取引所に一致します。矢印キーまたはクリックで選択してください" : unknownMessage;
+            detail.textContent = ids.length ? "複数の取引所に一致します。矢印キーまたはクリックで選択してください"
+                : "入力候補にありません。「TradingViewで検索」で探すか、取引所付きコード（例 NASDAQ:COIN）を入力してください。";
             return;
         }
         input.setAttribute("aria-activedescendant", option.id);
@@ -148,9 +149,10 @@ export function setupSearch(catalog, board, choose, announce, toggleReport) {
         popup.hidden = false;
         input.setAttribute("aria-expanded", "true");
         const value = normalize(input.value);
-        ids = catalog.search(value);
+        ids = catalog.search(value, board.ids);
         if (!value) ids = [...featured, ...ids.filter(id => !featured.includes(id))];
-        active = !selectFirst || !ids.length || catalog.byTicker.get(value)?.length > 1 ? -1 : 0;
+        const ambiguous = ids.length > 1 && board.describe(ids[1]).ticker === value;
+        active = !selectFirst || !ids.length || ambiguous ? -1 : 0;
         shown = 10;
         $(".matches").scrollTop = 0;
         render();

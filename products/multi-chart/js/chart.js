@@ -36,13 +36,26 @@ export function createLoader({ registry = customElements, document: doc = docume
     };
 }
 
-export function mountChart(host, item, subscribe) {
+export function mountChart(host, item, subscribe, onSymbolChange) {
     const widget = document.createElement(tag);
     widget.setAttribute("symbol", item.providerSymbol);
     widget.setAttribute("interval", interval);
     widget.setAttribute("chart-type", "candles");
     widget.setAttribute("theme", "dark");
-    // allow-symbol-change is a boolean attribute. Its absence disables it.
+    // Only the temporary picker allows symbol changes. Observe the component's
+    // public symbol attribute, never the content of its cross-origin frame.
+    let observer;
+    if (onSymbolChange) {
+        widget.setAttribute("allow-symbol-change", "");
+        let previous = item.providerSymbol;
+        observer = new MutationObserver(() => {
+            const symbol = widget.getAttribute("symbol");
+            if (symbol === previous) return;
+            previous = symbol;
+            onSymbolChange(symbol);
+        });
+        observer.observe(widget, { attributes: true, attributeFilter: ["symbol"] });
+    }
     const notice = document.createElement("div");
     notice.className = "load-notice";
     notice.setAttribute("role", "status");
@@ -61,6 +74,7 @@ export function mountChart(host, item, subscribe) {
         }
     });
     return () => {
+        observer?.disconnect();
         unsubscribe();
         widget.remove();
         notice.remove();

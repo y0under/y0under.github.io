@@ -45,6 +45,7 @@
                 <div id="detail" role="status"></div>
             </section>
         </div>
+        <button id="discover" aria-haspopup="dialog" aria-controls="preview" disabled>TradingViewで検索</button>
         <div class="counter" title="アプリで選択した銘柄数">
             <svg aria-hidden="true"><use href="#grid-icon"/></svg>
             <span><strong id="count">0</strong> / 16</span>
@@ -80,8 +81,9 @@
     <div id="toast" role="status" aria-live="polite"></div>
     <dialog id="preview" aria-labelledby="preview-title">
         <h2 id="preview-title"></h2>
-        <p>未確認の銘柄です。銘柄と日足の表示を確認してください。</p>
+        <p id="preview-help"></p>
         <div class="chart"></div>
+        <div id="selection" role="status" hidden></div>
         <div class="actions">
             <button id="cancel">閉じる</button>
             <button id="report">表示不可だった</button>

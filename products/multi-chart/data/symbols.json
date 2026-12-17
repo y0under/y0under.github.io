@@ -2,7 +2,7 @@
   "updatedAt": "2026-12-17",
   "counts": {
     "ASX": 608,
-    "NASDAQ": 90,
+    "NASDAQ": 91,
     "NYSE": 222,
     "SSE": 319,
     "SZSE": 348,
@@ -65,6 +65,14 @@
         "missing or invalid field": 247,
         "conflicting ID": 24
       }
+    },
+    {
+      "kind": "listings",
+      "acquiredAt": "2026-12-17",
+      "counts": {
+        "NASDAQ": 1
+      },
+      "excluded": {}
     }
   ],
   "symbols": [
@@ -686,6 +694,7 @@
     {"id":"NASDAQ:AMD","marketId":"NASDAQ","ticker":"AMD","name":"Advanced Micro Devices","aliases":["アドバンスト・マイクロ・デバイセズ"],"assetType":"stock","currency":"USD","providerSymbol":"NASDAQ:AMD","externalUrl":"https://www.tradingview.com/symbols/NASDAQ-AMD/"},
     {"id":"NASDAQ:AMGN","marketId":"NASDAQ","ticker":"AMGN","name":"AMGEN INC","aliases":[],"assetType":"stock","currency":"USD","providerSymbol":"NASDAQ:AMGN","externalUrl":"","source":"sec"},
     {"id":"NASDAQ:AMZN","marketId":"NASDAQ","ticker":"AMZN","name":"Amazon.com","aliases":["アマゾン"],"assetType":"stock","currency":"USD","providerSymbol":"NASDAQ:AMZN","externalUrl":"https://www.tradingview.com/symbols/NASDAQ-AMZN/"},
+    {"id":"NASDAQ:ANT","marketId":"NASDAQ","ticker":"ANT","name":"Anthropic, PBC","aliases":["Anthropic","Anthropic PBC","アンソロピック","アンスロピック"],"assetType":"stock","currency":"USD","providerSymbol":"NASDAQ:ANT","externalUrl":"https://www.tradingview.com/symbols/NASDAQ-ANT/","source":"listings"},
     {"id":"NASDAQ:APP","marketId":"NASDAQ","ticker":"APP","name":"AppLovin Corp","aliases":[],"assetType":"stock","currency":"USD","providerSymbol":"NASDAQ:APP","externalUrl":"","source":"sec"},
     {"id":"NASDAQ:ARGX","marketId":"NASDAQ","ticker":"ARGX","name":"ARGENX SE","aliases":[],"assetType":"adr","currency":"USD","providerSymbol":"NASDAQ:ARGX","externalUrl":"","source":"sec"},
     {"id":"NASDAQ:ARM","marketId":"NASDAQ","ticker":"ARM","name":"ARM HOLDINGS PLC /UK","aliases":[],"assetType":"adr","currency":"USD","providerSymbol":"NASDAQ:ARM","externalUrl":"","source":"sec"},

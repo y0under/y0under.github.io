@@ -8,7 +8,7 @@ export const statusLabel = {
 };
 
 export const validSymbol = value => typeof value === "string"
-    && /^[A-Z0-9_]+:[A-Z0-9][A-Z0-9_.&-]*$/.test(value);
+    && /^[A-Z0-9_]{1,32}:[A-Z0-9][A-Z0-9_.&-]{0,63}!?$/.test(value);
 
 export function externalLink({ externalUrl, providerSymbol, id }) {
     const symbol = providerSymbol || id;

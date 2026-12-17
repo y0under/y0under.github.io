@@ -74,5 +74,12 @@ export const fallbackEvidence = [
             "TSE:6758",
             "TSE:285A"
         ]
+    },
+    {
+        "provider": "tradingview-advanced-chart",
+        "interval": "1D",
+        "checkedAt": "2026-12-17",
+        "method": "local-widget",
+        "verified": ["NASDAQ:ANT"]
     }
 ];

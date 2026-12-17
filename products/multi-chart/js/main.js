@@ -3,6 +3,7 @@ import { createBoard, fullMessage, limit, restore, shareUrl, storageMessage, str
 import { createGrid, gap } from "./layout.js";
 import { createLoader, mountChart } from "./chart.js";
 import { element, external, icon, setupSearch } from "./search-ui.js";
+import { statusLabel } from "./availability.js";
 
 const $ = selector => document.querySelector(selector);
 const workspace = $("#workspace"), grid = $("#grid"), preview = $("#preview");
@@ -60,6 +61,8 @@ function update() {
     const count = board.ids.length;
     if ($("#count").textContent !== String(count)) $("#count").textContent = count;
     $("#share").disabled = !count;
+    $("#discover").disabled = count >= limit || catalog.missingMarkets;
+    $("#discover").title = count >= limit ? fullMessage : "TradingView のシンボル検索を開く";
     $("#empty").hidden = !!count;
     grid.hidden = !count;
     layout.update(board.ids, board.expanded, grid.clientWidth, grid.clientHeight);
@@ -110,9 +113,12 @@ function createTile(id) {
     const header = element("header", "tile-header");
     header.title = "アプリで選択した銘柄　" + id + "　" + item.name;
     const info = element("span", "tile-info");
-    info.append(element("b", "", item.ticker), element("span", "", item.marketId),
-        element("span", "", [item.assetType === "adr" ? "ADR" : "株式", item.currency].filter(Boolean).join(" ")),
-        element("span", "", item.frequency));
+    info.append(element("b", "", item.ticker), element("span", "", item.marketId));
+    if (!item.direct) {
+        const type = item.assetType === "adr" ? "ADR" : "株式";
+        info.append(element("span", "", [type, item.currency].filter(Boolean).join(" ")));
+    }
+    info.append(element("span", "", item.frequency));
     const status = element("span", "tile-status", item.status === "unverified" ? "未確認" : "");
     info.append(status);
     const expand = tileButton("拡大", "expand", () => toggle(id));
@@ -184,6 +190,37 @@ function openTools(id) {
 }
 
 let disposePreview;
+const selection = $("#selection");
+function showSelection(item) {
+    $("#report").disabled = !board.preview;
+    $("#confirm").disabled = !board.preview;
+    $("#confirm").textContent = board.ids.includes(item?.id) ? "表示中の枠へ" : "この銘柄を追加";
+    selection.replaceChildren();
+    if (!item) {
+        selection.textContent = "コードが反映されない場合は、閉じて上部の検索欄に取引所付きコードを入力してください。";
+        return;
+    }
+    selection.append(element("strong", "", item.id),
+        element("span", item.status, statusLabel[item.status]), element("span", "", item.reason));
+    if (item.externalUrl) selection.append(external(item));
+}
+
+$("#discover").onclick = () => {
+    if (board.ids.length >= limit) return announce(fullMessage);
+    const start = ["NASDAQ:NVDA", ...catalog.byId.keys()].find(id => board.describe(id).status === "verified");
+    if (!start) return announce("検索用のチャートを開けません。取引所付きコードで検索してください");
+    search.close();
+    $("#preview-title").textContent = "TradingViewで検索";
+    $("#preview-help").textContent = "左上の虫眼鏡で「株式」に絞り、候補から銘柄を選びます。取引所とコード、日足を確認してから追加してください。";
+    selection.hidden = false;
+    showSelection(null);
+    preview.showModal();
+    disposePreview = mountChart($("#preview .chart"), board.describe(start), subscribe, symbol => {
+        const id = catalog.symbolId(symbol);
+        showSelection(board.pick(id));
+    });
+};
+
 function closePreview() {
     disposePreview?.();
     disposePreview = null;
@@ -210,6 +247,9 @@ function choose(id, confirm = false) {
         search.close();
         const item = board.describe(id);
         $("#preview-title").textContent = id + "　" + item.name;
+        $("#preview-help").textContent = "未確認の銘柄です。銘柄と日足の表示を確認してください。";
+        selection.hidden = true;
+        showSelection(item);
         preview.showModal();
         disposePreview = mountChart($("#preview .chart"), item, subscribe);
         return;

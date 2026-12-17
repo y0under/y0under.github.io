@@ -78,6 +78,9 @@ small { display: block; font-size: 12px; color: var(--muted); }
 .counter { gap: 9px; color: var(--muted); margin-left: auto; padding: 0 16px; border-right: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .counter strong { font-weight: 600; color: var(--text); }
 #search { flex: 0 1 490px; min-width: 0; }
+#discover { color: var(--accent); background: #15302f; border: 1px solid #29524d; padding-block: 5px; }
+#discover:hover:enabled { background: #22403f; }
+#discover:disabled { color: var(--muted); background: transparent; border-color: var(--line); }
 .input-wrap {
     gap: 9px;
     height: 34px;
@@ -211,7 +214,11 @@ dialog { width: min(94%, 480px); max-height: 96dvh; padding: 18px; color: var(--
 dialog::backdrop { background: #05080dc9; }
 dialog p { margin-block: 6px 12px; font-size: 13px; color: var(--muted); }
 .actions { justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-#preview[open] { display: grid; grid-template-rows: auto auto minmax(210px, 1fr) auto; height: min(750px, 92dvh); width: min(96%, 1080px); }
+#preview[open] { display: grid; grid-template-rows: auto auto minmax(210px, 1fr) auto auto; height: min(750px, 92dvh); width: min(96%, 1080px); }
+#preview-title { overflow-wrap: anywhere; }
+#selection { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--muted); font-size: 13px; min-height: 30px; margin-top: 12px; }
+#selection strong { color: var(--text); overflow-wrap: anywhere; }
+#selection .external { margin-left: auto; }
 #preview .actions { margin-top: 12px; }
 dialog .primary { background: var(--accent); color: #071b1a; border-color: var(--accent); }
 dialog .primary:hover { background: #8aebd6; }
@@ -241,13 +248,17 @@ dialog .primary:hover { background: #8aebd6; }
     .illustration { height: 58px; }
     .actions { font-size: 13px; gap: 5px; }
     .actions button { padding: 8px; }
+    #selection { min-height: 3em; }
     dialog { padding: 12px; }
 }
 @media (max-width: 550px) {
     #search { flex: 1 1 calc(100% - 44px); }
-    .counter { margin-right: auto; }
-    .counter svg { display: block; }
+    .counter { margin-inline: auto; }
     #popup { max-height: calc(100dvh - 102px); }
+}
+@media (max-width: 410px) {
+    .toolbar button svg { display: none; }
+    .toolbar button { font-size: 12px; padding-inline: 5px; }
 }
 @media (max-width: 350px) {
     .toolbar { padding-inline: 4px; }
@@ -255,5 +266,6 @@ dialog .primary:hover { background: #8aebd6; }
     #search { flex-basis: 100%; }
     .availability { display: block; }
     .action, .add { max-width: 48px; }
-    .counter svg, .toolbar button svg { display: none; }
+    .toolbar { gap: 2px; }
+    .counter { padding: 0; }
 }

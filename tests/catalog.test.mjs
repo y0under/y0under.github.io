@@ -85,7 +85,8 @@ test("T17 基本32件と配布版の確認記録・取得失敗時の代替", as
         counts[key] = (counts[key] ?? 0) + 1;
     }
     assert.deepEqual(counts, { verified: 11, "提供元が埋め込みを制限": 3, "東証株の配信元が未設定": 5, unverified: 13 });
-    assert.equal(catalog.describe("NONE:XYZ"), null);
+    assert.equal(catalog.byId.has("NONE:XYZ"), false);
+    assert.equal(catalog.describe("NONE:XYZ").status, "unverified");
     assert.deepEqual(records, fallbackEvidence);
     const online = await loadCatalog(async url => new Response(await readFile(url)));
     assert.ok(!online.basic && online.byId.size >= 32);
@@ -119,4 +120,53 @@ test("T18 市場と商品区分の分離、確認結果の日付・矛盾・保�
     assert.equal(status([record, restriction]), "unverified");
     assert.equal(status([{ ...record, checkedAt: "2026-12-18", needsReview: ["XYZ:ABC"] }, record]), "unverified");
     assert.equal(status([record, { ...restriction, checkedAt: "2026-12-18" }]), "blocked");
+});
+
+test("T19 取引所付きシンボルの直接指定は候補一覧や市場数に依存しない", () => {
+    const direct = catalog.search(" ｎａｓｄａｑ：ｃｏｉｎ ");
+    assert.deepEqual(direct, ["NASDAQ:COIN"]);
+    for (const id of [...direct, "NEWEX:TEST", "HKEX:0007", "NYSE:BRK.B", "CME_MINI:ES1!"]) {
+        const item = catalog.describe(id);
+        assert.equal(item.providerSymbol, id);
+        assert.equal(item.status, "unverified");
+        assert.equal(item.direct, true);
+        assert.equal(item.currency, undefined);
+        assert.equal(item.assetType, undefined);
+        assert.equal(item.frequency, "配信頻度不明");
+        assert.equal(item.externalUrl, "");
+        assert.equal(catalog.byId.has(id), false);
+    }
+    assert.equal(catalog.describe("TSE:9999").status, "blocked");
+    assert.equal(catalog.describe("TSE:7203").reason, "提供元が埋め込みを制限");
+    assert.equal(catalog.describe("NYSE:TM").assetType, "adr");
+    assert.deepEqual(catalog.search("COIN", direct), direct);
+    assert.equal(catalog.describe("ANT"), null);
+    assert.equal(catalog.describe("SHOP"), null);
+    const restricted = createCatalog([], markets, [{ ...records[0], restricted: ["NEWEX:TEST"] }]);
+    assert.equal(restricted.describe("NEWEX:TEST").reason, "提供元が埋め込みを制限");
+    assert.deepEqual(restricted.search("nasdaq:coin"), direct);
+    assert.equal(restricted.describe(direct[0]).status, "unverified");
+    assert.equal(createCatalog([], [], []).describe("NEWEX:TEST").status, "blocked");
+});
+
+test("T20 外部シンボルの明示的な対応を優先し、不正な指定を拒否する", () => {
+    const entry = { ...seed[0], providerSymbol: "XNAS:NVDA" };
+    const index = createCatalog([entry], markets, []);
+    assert.equal(index.symbolId("XNAS:NVDA"), entry.id);
+    assert.deepEqual(index.search("XNAS:NVDA"), [entry.id]);
+    for (const raw of [null, "", "ANT", "NYSE:", "A:B:C", "X:../", "A:SPY,A:ABC",
+        "A:ABC?z=x", "A:<img>", "A:ABC\" onload=1", "https://example.com", "X:" + "A".repeat(1000)]) {
+        assert.equal(index.symbolId(raw), null);
+        assert.equal(index.describe(raw), null);
+    }
+});
+
+test("T24 配布版の和英別名とティッカー、候補を外しても使える取引所付きコード", async () => {
+    const online = await loadCatalog(async url => new Response(await readFile(url)));
+    for (const term of ["Anthropic", "アンソロピック", "あんすろぴっく", "ANT"]) {
+        assert.equal(online.search(term)[0], "NASDAQ:ANT");
+    }
+    assert.equal(online.describe("NASDAQ:ANT").status, "verified");
+    assert.equal(catalog.byId.has("NASDAQ:ANT"), false);
+    assert.equal(catalog.describe("NASDAQ:ANT").status, "verified");
 });

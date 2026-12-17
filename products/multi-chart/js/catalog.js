@@ -1,7 +1,7 @@
 import { seed, seedDate, fallbackEvidence } from "./seed.js";
-import { createIndex } from "./search.js";
+import { createIndex, normalize } from "./search.js";
 import {
-    externalLink, frequencyLabel, indexEvidence, interval, resolveAvailability, validDate, validSymbol
+    externalLink, frequencyLabel, indexEvidence, interval, provider, resolveAvailability, validDate, validSymbol
 } from "./availability.js";
 
 export function validListing(item) {
@@ -49,11 +49,44 @@ function validateMarkets(markets) {
 export function createCatalog(listings, markets, records) {
     const index = createIndex(listings);
     const settings = new Map(markets.map(m => [m.marketId + "/" + m.assetType, m]));
+    const configured = new Set(markets.map(m => m.marketId));
     const evidence = indexEvidence(records);
+    const mappings = new Map(listings.filter(item => item.providerSymbol && item.id !== item.providerSymbol)
+        .map(item => [item.providerSymbol, item.id]));
+
+    function symbolId(symbol) {
+        if (!validSymbol(symbol)) return null;
+        return mappings.get(symbol) ?? symbol;
+    }
+
+    // A qualified symbol can be tried even without local company metadata.
+    // Never guess an exchange, company, currency, instrument type or external URL.
+    function search(input, selected = []) {
+        const query = normalize(input);
+        const id = symbolId(query);
+        if (id) return [index.byId.has(query) ? query : id];
+        const results = index.search(query);
+        const direct = selected.filter(id => !index.byId.has(id) && id.split(":")[1] === query);
+        return [...direct, ...results];
+    }
+
     function describe(id, reported = false) {
-        const listing = index.byId.get(id);
-        if (!listing) return null;
-        const market = settings.get(listing.marketId + "/" + listing.assetType);
+        if (!validSymbol(id)) return null;
+        const [marketId, ticker] = id.split(":");
+        const listing = index.byId.get(id) ?? {
+            id, marketId, ticker, providerSymbol: id, name: "", direct: true
+        };
+        let market = settings.get(marketId + "/" + listing.assetType);
+        if (listing.direct) {
+            // Apply known exchange exclusions, without assigning the stock
+            // feed's update frequency to an instrument of unknown type.
+            const stock = settings.get(marketId + "/stock");
+            market = {
+                provider: stock?.provider ?? provider,
+                enabled: stock?.enabled ?? (markets.length > 0 && !configured.has(marketId)),
+                frequency: "unknown"
+            };
+        }
         const result = evidence.get([market?.provider, listing.providerSymbol, interval].join("/"));
         return {
             ...listing,
@@ -65,7 +98,7 @@ export function createCatalog(listings, markets, records) {
             marketDate: market?.checkedAt
         };
     }
-    return { ...index, describe };
+    return { ...index, describe, search, symbolId };
 }
 
 async function read(file, validate, fetcher) {
