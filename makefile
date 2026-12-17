@@ -4,9 +4,12 @@ URL  := http://$(HOST):$(PORT)/
 JEKYLL := bundle exec jekyll
 JEKYLL_SERVE := $(JEKYLL) serve --host $(HOST) --port $(PORT)
 
-.PHONY: test build serve open
+.PHONY: test preview build serve open
 
 test:
+	@node --test tests/*.test.mjs
+
+preview:
 	@$(JEKYLL_SERVE) --open-url
 
 build:
