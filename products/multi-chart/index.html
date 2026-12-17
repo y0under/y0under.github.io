@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>マルチ株価チャート | Products</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+        <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+        <symbol id="grid-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="share-icon" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-2 2-2a5 5 0 0 1 7 7l-3 3m-4 2-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+        <symbol id="full-icon" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+        <symbol id="restore-icon" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M3 15h6v6m12-6h-6v6"/></symbol>
+        <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M4 20 20 4"/></symbol>
+        <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+        <symbol id="more-icon" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.5"/></symbol>
+        <symbol id="plus-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+        <symbol id="out-icon" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></symbol>
+    </svg>
+    <header class="toolbar">
+        <a class="brand" href="../" title="Products に戻る" aria-label="Products に戻る">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M5 10v15m9-21v17m9-19v13"/>
+                <path stroke-width="5" stroke-linecap="butt" d="M5 13v8m9-13v9m9-12v7"/>
+            </svg>
+        </a>
+        <div id="search">
+            <div class="input-wrap">
+                <svg aria-hidden="true"><use href="#search-icon"/></svg>
+                <input type="search" id="query" role="combobox" autocomplete="off" spellcheck="false"
+                       aria-label="銘柄名・銘柄コード・ティッカーで検索" placeholder="銘柄名・銘柄コード・ティッカーで検索"
+                       aria-autocomplete="list" aria-expanded="false" aria-controls="options" disabled>
+                <kbd>/</kbd>
+            </div>
+            <section id="popup" hidden aria-label="銘柄検索">
+                <div class="meta"></div>
+                <div class="matches">
+                    <div role="listbox" id="options" aria-label="銘柄候補"></div>
+                    <button id="more" hidden>さらに表示</button>
+                </div>
+                <div id="detail" role="status"></div>
+            </section>
+        </div>
+        <div class="counter" title="アプリで選択した銘柄数">
+            <svg aria-hidden="true"><use href="#grid-icon"/></svg>
+            <span><strong id="count">0</strong> / 16</span>
+        </div>
+        <button id="share" disabled title="アプリで選択した銘柄の共有URLをコピー">
+            <svg aria-hidden="true"><use href="#share-icon"/></svg>共有
+        </button>
+        <button id="fullscreen"><svg aria-hidden="true"><use href="#full-icon"/></svg><span>全画面</span></button>
+    </header>
+    <aside id="notice" hidden>
+        <button class="icon" aria-label="通知を閉じる"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+        <div id="issues" role="status"></div>
+    </aside>
+    <main id="workspace">
+        <section id="empty" aria-label="銘柄の選択" hidden>
+            <div class="welcome">
+                <svg class="illustration" aria-hidden="true" viewBox="0 0 228 72">
+                    <path stroke-dasharray="2 4" class="guide" d="M0 18h228M0 36h228M0 54h228"/>
+                    <g stroke="currentColor">
+                        <path d="M44 39v18m14-29v26m14-24v34m14-26v16m14-33v29m14-42v27m14-21v29m14-16v23m14-32v26m14-37v23m14-22v15"/>
+                        <path stroke-width="7" d="M44 44v8m14-18v12m28-4v9m14-23v15m14-29v11m42-2v15m14-27v15"/>
+                        <path stroke-width="7" class="muted-bars" d="M72 35v17m56-31v14m14-4v10m42-29v7"/>
+                    </g>
+                </svg>
+                <h1><button id="start">銘柄名・銘柄コード・ティッカーで検索</button></h1>
+                <div class="meta"></div>
+                <div class="list-heading"><h2>主な銘柄</h2><span>TradingView ・ 日足</span></div>
+                <div id="picks"></div>
+            </div>
+        </section>
+        <section id="grid" aria-label="アプリで選択した銘柄"></section>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title"></h2>
+        <p>未確認の銘柄です。銘柄と日足の表示を確認してください。</p>
+        <div class="chart"></div>
+        <div class="actions">
+            <button id="cancel">閉じる</button>
+            <button id="report">表示不可だった</button>
+            <button id="confirm" class="primary">この銘柄を追加</button>
+        </div>
+    </dialog>
+    <dialog id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title"></h2>
+        <p></p>
+        <div class="actions"></div>
+    </dialog>
+    <dialog id="copy" aria-label="共有URL">
+        <label>共有URL<input readonly></label>
+        <button>閉じる</button>
+    </dialog>
+    <noscript>チャートの表示には JavaScript を有効にしてください。</noscript>
+</body>
+</html>
