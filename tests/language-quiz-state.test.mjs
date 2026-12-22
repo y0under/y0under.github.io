@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { emptyState, restore } from "../other/language-quiz/js/state.js";
+import { emptyState, restore } from "../others/language-quiz/js/state.js";
 
 const initial = emptyState(1, 3);
 const questions = [{ id: "a" }, { id: "b" }, { id: "c" }];

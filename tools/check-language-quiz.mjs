@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { validateBooks, validateQuiz } from "../other/language-quiz/js/validate.js";
-import { advertisingErrors } from "../other/language-quiz/js/amazon.js";
+import { validateBooks, validateQuiz } from "../others/language-quiz/js/validate.js";
+import { advertisingErrors } from "../others/language-quiz/js/amazon.js";
 
-const read = name => JSON.parse(readFileSync(new URL(`../other/language-quiz/data/${name}.json`, import.meta.url)));
+const read = name => JSON.parse(readFileSync(new URL(`../others/language-quiz/data/${name}.json`, import.meta.url)));
 const quiz = read("questions");
 const profiles = read("languages");
 const catalog = read("recommendations");

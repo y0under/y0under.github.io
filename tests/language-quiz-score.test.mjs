@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { diagnose, measure } from "../other/language-quiz/js/score.js";
+import { diagnose, measure } from "../others/language-quiz/js/score.js";
 
-const data = name => JSON.parse(readFileSync(new URL(`../other/language-quiz/data/${name}.json`, import.meta.url)));
+const data = name => JSON.parse(readFileSync(new URL(`../others/language-quiz/data/${name}.json`, import.meta.url)));
 const { questions } = data("questions");
 const { languages } = data("languages");
 const score = answers => diagnose(questions, languages, answers);

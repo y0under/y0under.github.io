@@ -131,7 +131,7 @@ SELECT ?marketId ?ticker ?nameJa ?nameEn WHERE {
 
 ## 100問で見つける、次に学ぶプログラミング言語
 
-[診断本体](other/language-quiz/index.html) は `other/language-quiz/` にあります。トップの Others と Articles の両方から開けます。既存の Jekyll の公開元とビルド方法を使います。
+[診断本体](others/language-quiz/index.html) は `others/language-quiz/` にあります。トップの Others と Articles の両方から開けます。既存の Jekyll の公開元とビルド方法を使います。
 
 ### 起動と検証
 
@@ -144,7 +144,7 @@ make build
 make serve
 ```
 
-[診断を開く](http://127.0.0.1:8000/other/language-quiz/)。診断だけなら `python3 -m http.server 8000 --bind 127.0.0.1` でも同じ URL から開けます。記事一覧の JSON には Jekyll のビルドが必要です。
+[診断を開く](http://127.0.0.1:8000/others/language-quiz/)。診断だけなら `python3 -m http.server 8000 --bind 127.0.0.1` でも同じ URL から開けます。記事一覧の JSON には Jekyll のビルドが必要です。
 
 ブラウザテストは `make build` 後に Google Chrome と Playwright Core で実行します。次の例では実行用のパッケージを一時ディレクトリに入れます。アプリの配信には不要です。
 
@@ -160,9 +160,9 @@ node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/i
 
 同じブラウザの `localStorage` に `language-quiz:<診断のディレクトリパス>` というキーで、設問版・採点版・設問ID別の回答・現在位置・表示画面・見直し中かどうかを記録します。中立は `0`、わからないは `null`、未回答はキーなしです。再読み込みで画面を復元します。「中断して開始画面へ」を選ぶと「続きから」で再開できます。「プライバシー」の「回答を消去」は確認後にこの診断のキーだけを削除します。
 
-- [questions.json](other/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。回答の意味や設問IDを変えたら `version` を上げます。
-- [languages.json](other/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](tests/language-quiz-score.test.mjs) を追加します。
-- **書籍と広告の変更は [recommendations.json](other/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
+- [questions.json](others/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。回答の意味や設問IDを変えたら `version` を上げます。
+- [languages.json](others/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](tests/language-quiz-score.test.mjs) を追加します。
+- **書籍と広告の変更は [recommendations.json](others/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
 
 ### 書籍を入れ替える
 

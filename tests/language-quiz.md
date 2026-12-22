@@ -4,7 +4,7 @@
 
 ## 採点の考え方
 
-[初期プロフィール](../other/language-quiz/data/languages.json) の `profile` は言語の機能、主なライブラリ、開発環境を合わせた編集上の仮説です。各軸について、通常選びにくい場合を0、十分使える場合を0.5、主な用途や特に強い場合を1とし、標準機能や道具の充実度、準備の手間をもとに中間値を置いています。例えばブラウザで直接試せる JavaScript は1、事前の変換が必要な TypeScript は0.95です。数値は測定値や成功確率を表しません。
+[初期プロフィール](../others/language-quiz/data/languages.json) の `profile` は言語の機能、主なライブラリ、開発環境を合わせた編集上の仮説です。各軸について、通常選びにくい場合を0、十分使える場合を0.5、主な用途や特に強い場合を1とし、標準機能や道具の充実度、準備の手間をもとに中間値を置いています。例えばブラウザで直接試せる JavaScript は1、事前の変換が必要な TypeScript は0.95です。数値は測定値や成功確率を表しません。
 
 | 章 | 前半5問で重視したこと | 後半5問で重視したこと |
 |---|---|---|
@@ -19,7 +19,7 @@
 | チーム開発 | 静的な参照検索と一括変更を使いやすい Java、TypeScript など | Java のクラス、テスト、実行環境を活用できる Java、Scala、Kotlin |
 | 配布と拡張 | 依存の少ないコマンドを単体配布しやすい Go と Rust | 式の変換を自分で定義できる Common Lisp のマクロ。Rust や Scala の構文拡張も考慮 |
 
-[採点処理](../other/language-quiz/js/score.js) では回答値に設問の向きを掛け、有効回答の平均を2で割った値を `x`、有効回答数を5で割った値を `c` とします。中立は有効、わからないは集計から外します。有効回答なしでは両方0です。
+[採点処理](../others/language-quiz/js/score.js) では回答値に設問の向きを掛け、有効回答の平均を2で割った値を `x`、有効回答数を5で割った値を `c` とします。中立は有効、わからないは集計から外します。有効回答なしでは両方0です。
 
 1. 目的群（1〜5章）と好み群（6〜10章）のそれぞれで、各軸の `c × x × (2p − 1)` を足し、群の `Σ(c × |x|)` で割ります。
 2. 目的群に0.7、好み群に0.3の重みを使います。分母が0の群を除外して残りを正規化します。両群とも除外されたときは Python を入門候補とし、個別理由と次点を出しません。
@@ -61,6 +61,6 @@
 
 ### 書誌と確認範囲
 
-[書誌一覧](../other/language-quiz/data/recommendations.json) に39冊の出版社URLを記録し、書誌と目次を照合しました。英語は Scala 3 対応の3冊と Common Lisp の実践・発展向け2冊です。別ページも参照したものは、[C++入門書の目次](https://ebook.sbcr.jp/product/4797394634)、[Scala Cookbook のISBN記載箇所](https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/preface01.html)、[Scalaの関数型プログラミングの章別説明](https://livebook.manning.com/learn/functional-programming-in-scala-second-edition) をデータにも残しました。
+[書誌一覧](../others/language-quiz/data/recommendations.json) に39冊の出版社URLを記録し、書誌と目次を照合しました。英語は Scala 3 対応の3冊と Common Lisp の実践・発展向け2冊です。別ページも参照したものは、[C++入門書の目次](https://ebook.sbcr.jp/product/4797394634)、[Scala Cookbook のISBN記載箇所](https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/preface01.html)、[Scalaの関数型プログラミングの章別説明](https://livebook.manning.com/learn/functional-programming-in-scala-second-edition) をデータにも残しました。
 
 Amazon.co.jpの版・形式との照合、ASINと確認日の入力は全39冊で未実施です。流通在庫の実査、実広告のクリック、スマートフォン実機やスクリーンリーダーでの読み上げ、公開後の検証は行っていません。画面幅とタッチ操作は Chrome のエミュレーションで確認しました。
