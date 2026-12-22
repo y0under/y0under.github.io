@@ -27,6 +27,9 @@ export function validateQuiz(questionData, languageData) {
         return Object.keys(axes);
     });
     requireData(unique(axes) && unique(questions.map(q => q.id)) && unique(questions.map(q => q.text)), "軸・設問ID・設問文の重複");
+    for (const [id, hint] of Object.entries(questionData.hints ?? {})) {
+        requireData(questions.some(q => q.id === id) && filled(hint), `${id}: 補足が不正です`);
+    }
     questions.forEach((q, i) => {
         requireText(q, ["id", "axis", "text"], i + 1);
         requireData(q.chapter === Math.floor(i / 10) + 1 && Object.hasOwn(chapters[q.chapter - 1].axes, q.axis)
@@ -62,6 +65,8 @@ export function validateBooks({ recommendations, books }, languages) {
         requireData(Array.isArray(book.authors) && book.authors.length && book.authors.every(filled), `${id}: 著者が不正です`);
         requireData(validIsbn(book.isbn13), `${id}: ISBN-13 が不正です`);
         requireLink(book.publisherUrl, id);
+        if (book.contentsUrl) requireLink(book.contentsUrl, id);
+        if (book.isbnSourceUrl) requireLink(book.isbnSourceUrl, id);
     }
     requireData(unique(Object.values(books).map(book => book.isbn13)), "同一ISBNの書誌は共有してください");
     requireData(Object.keys(recommendations).length === languages.length, "推薦の言語数が不正です");

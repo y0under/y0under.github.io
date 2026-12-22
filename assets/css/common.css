@@ -52,6 +52,19 @@ a {
     object-fit: cover;
 }
 
+.card > img[src$="language-quiz/desk.svg"] {
+    object-fit: contain;
+    background: #f5faf9;
+    padding: 12px;
+}
+
+.site-disclosure {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+    font-size: 0.9rem;
+}
+
 .card-content {
     padding: 16px;
 }

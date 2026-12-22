@@ -15,7 +15,7 @@ async function loadArticles() {
 }
 
 function createArticleCard(article) {
-    const path = `${article.slug}/`;
+    const path = article.url || `${article.slug}/`;
     const card = document.createElement("a");
     card.className = "card";
     card.href = path;

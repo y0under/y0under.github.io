@@ -64,15 +64,15 @@
       "verifiedOn": null
     },
     "javascript-practice": {
-      "title": "初めてのJavaScript",
-      "edition": "第3版",
+      "title": "7大ゲームの作り方を完全マスター！ ゲームアルゴリズムまるごと図鑑",
+      "edition": "2022年版",
       "authors": [
-        "Ethan Brown"
+        "廣瀬豪"
       ],
-      "publisher": "オライリー・ジャパン",
-      "publisherUrl": "https://www.oreilly.co.jp/books/9784873117836/",
-      "isbn13": "9784873117836",
-      "prerequisite": "変数と関数の初歩",
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12609-4",
+      "isbn13": "9784297126094",
+      "prerequisite": "HTMLとJavaScriptの初歩",
       "asin": null,
       "manualUrl": null,
       "verifiedOn": null
@@ -232,18 +232,19 @@
       "prerequisite": "プログラミング未経験から",
       "asin": null,
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": null,
+      "contentsUrl": "https://ebook.sbcr.jp/product/4797394634"
     },
     "cpp-practice": {
-      "title": "ゲームプログラマのためのC++",
-      "edition": "2011年版",
+      "title": "ゲーム開発で学ぶC++入門 クリエイター直伝 創造力を高める知識と実践技法",
+      "edition": "2026年版",
       "authors": [
-        "マイケル・ディックハイザー"
+        "廣瀬豪"
       ],
-      "publisher": "SBクリエイティブ",
-      "publisherUrl": "https://www.sbcr.jp/product/4797366761/",
-      "isbn13": "9784797366761",
-      "prerequisite": "中級。クラスと参照の基礎",
+      "publisher": "インプレス",
+      "publisherUrl": "https://book.impress.co.jp/books/1124101031",
+      "isbn13": "9784295023906",
+      "prerequisite": "変数と条件分岐の初歩",
       "asin": null,
       "manualUrl": null,
       "verifiedOn": null
@@ -263,16 +264,14 @@
       "verifiedOn": null
     },
     "rust-intro": {
-      "title": "実践Rust入門",
-      "edition": "2019年版",
+      "title": "コンセプトから理解するRust",
+      "edition": "2022年版",
       "authors": [
-        "κeen",
-        "河野達也",
-        "小松礼人"
+        "原旅人"
       ],
       "publisher": "技術評論社",
-      "publisherUrl": "https://gihyo.jp/book/2019/978-4-297-10559-4",
-      "isbn13": "9784297105594",
+      "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12562-2",
+      "isbn13": "9784297125622",
       "prerequisite": "ほかの言語での開発経験",
       "asin": null,
       "manualUrl": null,
@@ -367,14 +366,14 @@
       "verifiedOn": null
     },
     "swift-practice": {
-      "title": "iOS/macOS UIフレームワーク SwiftUIプログラミング",
-      "edition": "2020年版",
+      "title": "詳細！SwiftUI iPhoneアプリ開発入門ノート",
+      "edition": "2022年版・iOS 16／Xcode 14対応",
       "authors": [
-        "掌田津耶乃"
+        "大重美幸"
       ],
-      "publisher": "秀和システム",
-      "publisherUrl": "https://www.shuwasystem.co.jp/book/9784798061931.html",
-      "isbn13": "9784798061931",
+      "publisher": "ソーテック社",
+      "publisherUrl": "https://www.sotechsha.co.jp/pc/html/1312.htm",
+      "isbn13": "9784800713124",
       "prerequisite": "Swiftの変数と関数の基礎",
       "asin": null,
       "manualUrl": null,
@@ -457,13 +456,13 @@
     },
     "haskell-practice": {
       "title": "プログラミングHaskell",
-      "edition": "日本語版・2009年",
+      "edition": "第2版",
       "authors": [
         "Graham Hutton"
       ],
-      "publisher": "オーム社",
-      "publisherUrl": "https://www.ohmsha.co.jp/book/9784274067815.html",
-      "isbn13": "9784274067815",
+      "publisher": "ラムダノート",
+      "publisherUrl": "https://www.lambdanote.com/products/haskell",
+      "isbn13": "9784908686078",
       "prerequisite": "関数定義とリスト操作の基礎",
       "asin": null,
       "manualUrl": null,
@@ -511,7 +510,8 @@
       "prerequisite": "中上級。Scalaのコレクションの基礎",
       "asin": null,
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": null,
+      "isbnSourceUrl": "https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/preface01.html"
     },
     "scala-depth": {
       "title": "Functional Programming in Scala",
@@ -527,7 +527,8 @@
       "prerequisite": "中上級。JavaまたはScalaでの開発経験",
       "asin": null,
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": null,
+      "contentsUrl": "https://livebook.manning.com/learn/functional-programming-in-scala-second-edition"
     },
     "common-lisp-intro": {
       "title": "Land of Lisp",
@@ -603,8 +604,8 @@
       {
         "bookId": "javascript-practice",
         "role": "practice",
-        "why": "小さなアプリの例で、配列の値が画面に反映される過程を追えます。開発環境の説明は刊行時のものです。",
-        "when": "一つの操作から複数の表示を変えたくなったら。"
+        "why": "ブラウザのミニゲームを改造しながら、キー入力や時間の経過に応じて絵を動かす練習ができます。",
+        "when": "クリックで動く画面から、連続した動きに挑戦するとき。"
       },
       {
         "bookId": "javascript-depth",
@@ -683,8 +684,8 @@
       {
         "bookId": "cpp-practice",
         "role": "practice",
-        "why": "コンテナとメモリ割り当ての章を手掛かりに、点の格納方法を変えて実行時間を比べられます。旧規格の例を含みます。",
-        "when": "描画に使うデータが増えてきたら。"
+        "why": "迷路やアクションゲームを通じ、座標の計算が画面の動きに変わる過程を追えます。",
+        "when": "点の位置を数値で求めたあと、画面にも描いてみたいとき。"
       },
       {
         "bookId": "cpp-depth",
@@ -697,8 +698,8 @@
       {
         "bookId": "rust-intro",
         "role": "intro",
-        "why": "主要な文法を一巡してから所有権を学べます。開発ツールの手順は現行の公式資料も参照しましょう。",
-        "when": "Rustで初めて値を関数に渡すとき。"
+        "why": "関数に値を渡す例で、データの持ち主が変わるときと、一時的に借りるときの違いを学べます。",
+        "when": "初めてRustの所有権に触れるとき。"
       },
       {
         "bookId": "rust-practice",
@@ -743,8 +744,8 @@
       {
         "bookId": "swift-practice",
         "role": "practice",
-        "why": "文字入力やボタンの例を組み替えて自分の画面を作れます。古いAPIは現在の資料で読み替えましょう。",
-        "when": "表示だけの画面に入力や操作を加えるとき。"
+        "why": "ボタンやリストを使い、入力した値を別の画面でも使う仕組みを試せます。開発環境の違いは現在の公式資料で補いましょう。",
+        "when": "一つの画面に収まらないアプリを作るとき。"
       },
       {
         "bookId": "swift-depth",
@@ -783,8 +784,8 @@
       {
         "bookId": "haskell-practice",
         "role": "practice",
-        "why": "短い構文解析の部品を組み合わせ、入力した数式をプログラムが扱える形に変換できます。",
-        "when": "式の木を作り、入力も自動化したくなったら。"
+        "why": "式の構造を型で表し、文字列を読み取る小さな関数をつないで数式を解析する練習ができます。",
+        "when": "式の木を自分で作り、入力も自動化したくなったら。"
       },
       {
         "bookId": "haskell-depth",
