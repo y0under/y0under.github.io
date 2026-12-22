@@ -17,9 +17,9 @@
       "publisherUrl": "https://book.impress.co.jp/books/1122101165",
       "isbn13": "9784295016366",
       "prerequisite": "プログラミング未経験から",
-      "asin": null,
+      "asin": "4295016365",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "python-practice": {
       "title": "退屈なことはPythonにやらせよう",
@@ -31,9 +31,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814401529/",
       "isbn13": "9784814401529",
       "prerequisite": "繰り返しとリストの基礎",
-      "asin": null,
+      "asin": "4814401523",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "python-depth": {
       "title": "Pythonによるデータ分析入門",
@@ -45,9 +45,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814400195/",
       "isbn13": "9784814400195",
       "prerequisite": "関数と辞書を使えること",
-      "asin": null,
+      "asin": "4814400195",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "javascript-intro": {
       "title": "1冊ですべて身につくJavaScript入門講座",
@@ -59,9 +59,9 @@
       "publisherUrl": "https://www.sbcr.jp/product/4815615758/",
       "isbn13": "9784815615758",
       "prerequisite": "HTMLとCSSの初歩",
-      "asin": null,
+      "asin": "4815615756",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "javascript-practice": {
       "title": "7大ゲームの作り方を完全マスター！ ゲームアルゴリズムまるごと図鑑",
@@ -73,9 +73,9 @@
       "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12609-4",
       "isbn13": "9784297126094",
       "prerequisite": "HTMLとJavaScriptの初歩",
-      "asin": null,
+      "asin": "4297126095",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "javascript-depth": {
       "title": "JavaScript",
@@ -87,9 +87,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784873119700/",
       "isbn13": "9784873119700",
       "prerequisite": "短いスクリプトを書いた経験",
-      "asin": null,
+      "asin": "4873119707",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "typescript-intro": {
       "title": "プロを目指す人のためのTypeScript入門",
@@ -101,9 +101,9 @@
       "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12747-3",
       "isbn13": "9784297127473",
       "prerequisite": "変数や条件分岐の基礎",
-      "asin": null,
+      "asin": "4297127474",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "typescript-practice": {
       "title": "TypeScriptとReact/Next.jsでつくる 実践Webアプリケーション開発",
@@ -117,9 +117,9 @@
       "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12916-3",
       "isbn13": "9784297129163",
       "prerequisite": "HTMLとTypeScriptの基本文法",
-      "asin": null,
+      "asin": "4297129167",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "typescript-depth": {
       "title": "Effective TypeScript",
@@ -131,48 +131,48 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814401093/",
       "isbn13": "9784814401093",
       "prerequisite": "型を使った実装経験",
-      "asin": null,
+      "asin": "4814401094",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "java-intro": {
       "title": "スッキリわかるJava入門",
-      "edition": "第4版",
+      "edition": "第5版",
       "authors": [
         "中山清喬",
         "国本大悟"
       ],
       "publisher": "インプレス",
-      "publisherUrl": "https://book.impress.co.jp/books/1123101044",
-      "isbn13": "9784295017936",
+      "publisherUrl": "https://book.impress.co.jp/books/1125101174",
+      "isbn13": "9784295024422",
       "prerequisite": "プログラミング未経験から",
-      "asin": null,
+      "asin": "4295024422",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "java-practice": {
       "title": "スッキリわかるサーブレット＆JSP入門",
-      "edition": "第4版",
+      "edition": "第5版",
       "authors": [
         "国本大悟"
       ],
       "publisher": "インプレス",
-      "publisherUrl": "https://book.impress.co.jp/books/1123101133",
-      "isbn13": "9784295018780",
+      "publisherUrl": "https://book.impress.co.jp/books/1125101121",
+      "isbn13": "9784295023753",
       "prerequisite": "Javaのクラスとメソッドの基礎",
-      "asin": null,
+      "asin": "4295023752",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "java-depth": {
       "title": "スッキリわかるJava入門 実践編",
-      "edition": "第4版",
+      "edition": "第5版",
       "authors": [
         "中山清喬"
       ],
       "publisher": "インプレス",
-      "publisherUrl": "https://book.impress.co.jp/books/1123101106",
-      "isbn13": "9784295018452",
+      "publisherUrl": "https://book.impress.co.jp/books/1125101175",
+      "isbn13": "9784295024439",
       "prerequisite": "オブジェクト指向と例外処理の基礎",
       "asin": null,
       "manualUrl": null,
@@ -188,9 +188,9 @@
       "publisherUrl": "https://www.sbcr.jp/product/4815647957/",
       "isbn13": "9784815647957",
       "prerequisite": "未経験から。作例はWindows向け",
-      "asin": null,
+      "asin": "481564795X",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "csharp-practice": {
       "title": "Unityの教科書",
@@ -202,9 +202,9 @@
       "publisherUrl": "https://www.sbcr.jp/product/4815628192/",
       "isbn13": "9784815628192",
       "prerequisite": "Unity 6を動かせる環境",
-      "asin": null,
+      "asin": "481562819X",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "csharp-depth": {
       "title": "C#クックブック",
@@ -216,9 +216,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814400188/",
       "isbn13": "9784814400188",
       "prerequisite": "クラスやコレクションを使った経験",
-      "asin": null,
+      "asin": "4814400187",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "cpp-intro": {
       "title": "新・明解C++入門",
@@ -230,9 +230,9 @@
       "publisherUrl": "https://www.sbcr.jp/product/4797394634/",
       "isbn13": "9784797394634",
       "prerequisite": "プログラミング未経験から",
-      "asin": null,
+      "asin": "4797394633",
       "manualUrl": null,
-      "verifiedOn": null,
+      "verifiedOn": "2026-12-22",
       "contentsUrl": "https://ebook.sbcr.jp/product/4797394634"
     },
     "cpp-practice": {
@@ -245,9 +245,9 @@
       "publisherUrl": "https://book.impress.co.jp/books/1124101031",
       "isbn13": "9784295023906",
       "prerequisite": "変数と条件分岐の初歩",
-      "asin": null,
+      "asin": "4295023906",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "cpp-depth": {
       "title": "Effective Modern C++",
@@ -259,9 +259,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784873117362/",
       "isbn13": "9784873117362",
       "prerequisite": "中上級。テンプレートの基礎",
-      "asin": null,
+      "asin": "4873117364",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "rust-intro": {
       "title": "コンセプトから理解するRust",
@@ -273,9 +273,9 @@
       "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12562-2",
       "isbn13": "9784297125622",
       "prerequisite": "ほかの言語での開発経験",
-      "asin": null,
+      "asin": "4297125625",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "rust-practice": {
       "title": "Rustの練習帳",
@@ -287,9 +287,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814400584/",
       "isbn13": "9784814400584",
       "prerequisite": "Rustの基本文法と端末操作",
-      "asin": null,
+      "asin": "4814400586",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "rust-depth": {
       "title": "プログラミングRust",
@@ -303,9 +303,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784873119786/",
       "isbn13": "9784873119786",
       "prerequisite": "関数や構造体を使った開発経験",
-      "asin": null,
+      "asin": "4873119782",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "go-intro": {
       "title": "初めてのGo言語",
@@ -317,9 +317,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784814401192/",
       "isbn13": "9784814401192",
       "prerequisite": "ほかの言語で関数を書いた経験",
-      "asin": null,
+      "asin": "4814401191",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "go-practice": {
       "title": "Go言語プログラミングエッセンス",
@@ -331,9 +331,9 @@
       "publisherUrl": "https://gihyo.jp/book/2025/978-4-297-15114-0",
       "isbn13": "9784297151140",
       "prerequisite": "Goの文法とパッケージの基礎",
-      "asin": null,
+      "asin": "4297151146",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "go-depth": {
       "title": "Go言語による並行処理",
@@ -345,9 +345,9 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784873118468/",
       "isbn13": "9784873118468",
       "prerequisite": "Goの関数とチャネルの初歩",
-      "asin": null,
+      "asin": "4873118468",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "swift-intro": {
       "title": "SwiftUI対応 たった2日でマスターできる iPhoneアプリ開発集中講座",
@@ -375,9 +375,9 @@
       "publisherUrl": "https://www.sotechsha.co.jp/pc/html/1312.htm",
       "isbn13": "9784800713124",
       "prerequisite": "Swiftの変数と関数の基礎",
-      "asin": null,
+      "asin": "4800713129",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "swift-depth": {
       "title": "Swiftポケットリファレンス",
@@ -390,9 +390,9 @@
       "publisherUrl": "https://gihyo.jp/book/2024/978-4-297-14190-5",
       "isbn13": "9784297141905",
       "prerequisite": "SwiftUIで画面を作った経験",
-      "asin": null,
+      "asin": "4297141906",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "kotlin-intro": {
       "title": "基本から楽しく開発するAndroidアプリ",
@@ -404,9 +404,9 @@
       "publisherUrl": "https://gihyo.jp/book/2026/978-4-297-15378-6",
       "isbn13": "9784297153786",
       "prerequisite": "Android開発未経験から",
-      "asin": null,
+      "asin": "4297153785",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "kotlin-practice": {
       "title": "みんなのKotlin 現場で役立つ最新ノウハウ！",
@@ -422,9 +422,9 @@
       "publisherUrl": "https://gihyo.jp/book/2020/978-4-297-10917-2",
       "isbn13": "9784297109172",
       "prerequisite": "Kotlinの基本文法。Java経験があると便利",
-      "asin": null,
+      "asin": "4297109174",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "kotlin-depth": {
       "title": "詳解 Jetpack Compose",
@@ -436,9 +436,9 @@
       "publisherUrl": "https://gihyo.jp/book/2024/978-4-297-14488-3",
       "isbn13": "9784297144883",
       "prerequisite": "Kotlinで簡単な画面を作った経験",
-      "asin": null,
+      "asin": "4297144883",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "haskell-intro": {
       "title": "すごいHaskellたのしく学ぼう！",
@@ -450,9 +450,9 @@
       "publisherUrl": "https://www.ohmsha.co.jp/book/9784274068850.html",
       "isbn13": "9784274068850",
       "prerequisite": "ほかの言語で関数を書いた経験",
-      "asin": null,
+      "asin": "4274068854",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "haskell-practice": {
       "title": "プログラミングHaskell",
@@ -464,23 +464,24 @@
       "publisherUrl": "https://www.lambdanote.com/products/haskell",
       "isbn13": "9784908686078",
       "prerequisite": "関数定義とリスト操作の基礎",
-      "asin": null,
+      "asin": "4908686076",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "haskell-depth": {
-      "title": "関数プログラミング入門 Haskellで学ぶ原理と技法",
-      "edition": "日本語版・2012年",
+      "title": "Haskellによる関数プログラミングの思考法",
+      "edition": "日本語版・Kindle版（2022年配信）",
       "authors": [
         "Richard Bird"
       ],
-      "publisher": "オーム社",
-      "publisherUrl": "https://www.ohmsha.co.jp/book/9784274068966.html",
-      "isbn13": "9784274068966",
-      "prerequisite": "再帰関数と数学の記号に慣れていること",
-      "asin": null,
+      "publisher": "ドワンゴ（アスキードワンゴ）",
+      "publisherUrl": "https://www.kadokawa.co.jp/product/302207000885/",
+      "isbn13": "9784048930536",
+      "prerequisite": "再帰関数とリスト操作の基礎",
+      "asin": "B0B6YV92NG",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22",
+      "isbnSourceUrl": "https://www.kadokawa.co.jp/product/301701000339/"
     },
     "scala-intro": {
       "title": "Beginning Scala 3",
@@ -494,9 +495,9 @@
       "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4842-7422-4",
       "isbn13": "9781484274217",
       "prerequisite": "中級。JavaまたはKotlinの基礎",
-      "asin": null,
+      "asin": "1484274210",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "scala-practice": {
       "title": "Scala Cookbook",
@@ -508,9 +509,9 @@
       "publisherUrl": "https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/",
       "isbn13": "9781492051541",
       "prerequisite": "中上級。Scalaのコレクションの基礎",
-      "asin": null,
+      "asin": "1492051543",
       "manualUrl": null,
-      "verifiedOn": null,
+      "verifiedOn": "2026-12-22",
       "isbnSourceUrl": "https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/preface01.html"
     },
     "scala-depth": {
@@ -525,9 +526,9 @@
       "publisherUrl": "https://www.manning.com/books/functional-programming-in-scala-second-edition",
       "isbn13": "9781617299582",
       "prerequisite": "中上級。JavaまたはScalaでの開発経験",
-      "asin": null,
+      "asin": "1617299588",
       "manualUrl": null,
-      "verifiedOn": null,
+      "verifiedOn": "2026-12-22",
       "contentsUrl": "https://livebook.manning.com/learn/functional-programming-in-scala-second-edition"
     },
     "common-lisp-intro": {
@@ -540,23 +541,23 @@
       "publisherUrl": "https://www.oreilly.co.jp/books/9784873115870/",
       "isbn13": "9784873115870",
       "prerequisite": "関数と条件分岐の初歩",
-      "asin": null,
+      "asin": "4873115876",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "common-lisp-practice": {
       "title": "Practical Common Lisp",
-      "edition": "第1版・英語・ペーパーバック",
+      "edition": "第1版・英語・ハードカバー",
       "authors": [
         "Peter Seibel"
       ],
       "publisher": "Apress",
       "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4302-0017-8",
-      "isbn13": "9781430211617",
+      "isbn13": "9781590592397",
       "prerequisite": "中級。リストと関数の基礎",
-      "asin": null,
+      "asin": "1590592395",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "common-lisp-depth": {
       "title": "Common Lisp Recipes",
@@ -568,9 +569,9 @@
       "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4842-1176-2",
       "isbn13": "9781484211779",
       "prerequisite": "中上級。Common Lispの読み書きができること",
-      "asin": null,
+      "asin": "1484211774",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     }
   },
   "recommendations": {
@@ -790,8 +791,8 @@
       {
         "bookId": "haskell-depth",
         "role": "depth",
-        "why": "木やリストを扱う関数の性質から、変換前後で計算の意味が変わらない理由に取り組めます。",
-        "when": "動いたコードの正しさや効率を考えたくなったら。"
+        "why": "等式を一つずつ使って関数を書き換え、計算結果を保ちながら処理を減らす方法を学べます。",
+        "when": "式を簡約するプログラムが、どんな入力でも値を変えないと説明したくなったら。"
       }
     ],
     "scala": [
