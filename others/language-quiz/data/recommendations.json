@@ -174,9 +174,9 @@
       "publisherUrl": "https://book.impress.co.jp/books/1125101175",
       "isbn13": "9784295024439",
       "prerequisite": "オブジェクト指向と例外処理の基礎",
-      "asin": null,
+      "asin": "4295024430",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "csharp-intro": {
       "title": "確かな力が身につく C#「超」入門",
@@ -350,20 +350,20 @@
       "verifiedOn": "2026-12-22"
     },
     "swift-intro": {
-      "title": "SwiftUI対応 たった2日でマスターできる iPhoneアプリ開発集中講座",
-      "edition": "Xcode 16／iOS 18／Swift 6.0対応",
+      "title": "Coding Assistant対応 iPhoneアプリ開発集中講座",
+      "edition": "iOS 27／Xcode 27対応",
       "authors": [
         "藤治仁",
         "小林加奈子",
         "小林由憲"
       ],
       "publisher": "ソシム",
-      "publisherUrl": "https://www.socym.co.jp/book/1489",
-      "isbn13": "9784802614894",
+      "publisherUrl": "https://www.socym.co.jp/book/1566",
+      "isbn13": "9784802615662",
       "prerequisite": "初学者向け。MacとXcodeを用意",
-      "asin": null,
+      "asin": "4802615663",
       "manualUrl": null,
-      "verifiedOn": null
+      "verifiedOn": "2026-12-22"
     },
     "swift-practice": {
       "title": "詳細！SwiftUI iPhoneアプリ開発入門ノート",

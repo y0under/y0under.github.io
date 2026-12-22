@@ -63,10 +63,10 @@
 
 [書誌一覧](../others/language-quiz/data/recommendations.json) に39冊の出版社URLを記録し、書誌と目次を照合しました。英語は Scala 3 対応の3冊と Common Lisp の実践・発展向け2冊です。別ページも参照したものは、[C++入門書の目次](https://ebook.sbcr.jp/product/4797394634)、[Scala Cookbook のISBN記載箇所](https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/preface01.html)、[Scalaの関数型プログラミングの章別説明](https://livebook.manning.com/learn/functional-programming-in-scala-second-edition) をデータにも残しました。
 
-2026年12月22日の手動確認結果から37冊のASINと確認日を登録しました。商品URLに含まれる検索語や追跡用のパラメーターは保存せず、表示時にASINと設定IDからリンクを生成します。Chrome で13言語の診断結果を開き、全39冊の書名・版・出版社リンク、37件の広告URLと開示文を確認しました。
+2026年12月22日の手動確認結果から全39冊のASINと確認日を登録しました。商品URLに含まれる検索語や追跡用のパラメーターは保存せず、表示時にASINと設定IDからリンクを生成します。Chrome で13言語の診断結果を開き、全39冊の書名・版・出版社リンク、広告URLと開示文を確認しました。
 
-- Javaの3冊は[インプレスの第5版](https://book.impress.co.jp/category/series/sukkiri/index.php)に更新しました。『スッキリわかるJava入門 実践編』の確認URLが通常の入門書と同一だったため、実践編の広告は保留しています。
-- Swiftの入門書は[Xcode 16対応版](https://www.socym.co.jp/book/1489)です。確認URLはXcode 27対応版だったため、広告は保留しています。
+- Javaの3冊は[インプレスの第5版](https://book.impress.co.jp/category/series/sukkiri/index.php)に更新しました。[実践編](https://book.impress.co.jp/books/1125101175)は再確認した商品URLを使い、通常の入門書とASINが異なることを確認しました。
+- Swiftの入門書は[『Coding Assistant対応 iPhoneアプリ開発集中講座』のiOS 27／Xcode 27対応版](https://www.socym.co.jp/book/1566)です。
 - 『Haskellによる関数プログラミングの思考法』は[電子版](https://www.kadokawa.co.jp/product/302207000885/)のASINを使い、書誌用のISBNと目次は[紙版](https://www.kadokawa.co.jp/product/301701000339/)を参照しています。
 - 『Practical Common Lisp』は確認した商品に合わせ、[ハードカバー版のISBN](https://link.springer.com/book/10.1007/978-1-4302-0017-8)を記録しました。
 
