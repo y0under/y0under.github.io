@@ -171,6 +171,19 @@ node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/i
 3. `recommendations` の言語IDごとに `intro`、`practice`、`depth` の順で異なる3作品を指定します。版違い・形式違いの重複がないか目視して、それぞれの推薦理由を `why`、読む時期を `when` に書きます。紹介料、在庫や広告設定は選書と順位に使いません。
 4. `node tools/check-language-quiz.mjs` で設問とプロフィールの整合性、書誌、ISBNのチェックディジット、役割順、リンクの形式を検証します。書誌の実在やリンク先の内容は自動検証の対象外です。
 
+### Amazonの商品URLを一覧で確認する
+
+次のコマンドで現在の推薦書籍を1冊1行にした入力用HTMLを作成します。生成したファイルはブラウザで直接開けます。
+
+```sh
+node tools/amazon-review.mjs > "$TMPDIR/amazon-review.html"
+open "$TMPDIR/amazon-review.html"
+```
+
+「Amazonで検索」で書名・版・形式を確認し、商品URLを貼り付けると「あり」が選択されます。見つからなければ「なし」、保留する場合は「未確認」を選びます。入力は同じブラウザの同じファイルで再開できます。「確認結果を保存」で途中の入力も含めて `amazon-review.json` をダウンロードできます。URLの形式に問題がある行は確認日が空になります。
+
+この一覧はローカル作業用です。公開用の `recommendations.json` は自動更新されません。
+
 ### 公開と任意のAmazon広告
 
 広告設定は有効で、公開用IDと運営者名を設定済みです。書籍ごとに確認済みのASINと確認日が揃うと広告リンクが表示されます。`node tools/check-language-quiz.mjs` で設定の状態とリンク表示対象の冊数を確認できます。

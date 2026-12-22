@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>推薦書籍のAmazon URL確認</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #122e46; font: 15px/1.6 system-ui, sans-serif; }
+    main, .bar { width: min(1200px, 94%); margin: auto; }
+    header { position: sticky; top: 0; background: white; border-bottom: 1px solid #d5e4e6; z-index: 1; }
+    .bar, nav, .options, label { display: flex; align-items: center; gap: 12px; }
+    .bar { flex-wrap: wrap; padding: 14px 0; }
+    h1 { font-size: 20px; margin: 0 auto 0 0; }
+    #count { font-weight: bold; font-variant-numeric: tabular-nums; }
+    button, input { font: inherit; color: inherit; }
+    button { background: #006e65; color: white; font-weight: bold; border: 0; border-radius: 7px; padding: 10px 18px; cursor: pointer; }
+    a { color: #006e65; text-underline-offset: 3px; }
+    a:hover { color: #123752; }
+    main { padding-bottom: 64px; }
+    nav { flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 24px; }
+    h2 { margin: 20px 0 0; padding: 7px 12px; background: #eaf6f4; color: #055d57; font-size: 16px; scroll-margin-top: 100px; }
+    article { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(240px, 1fr); gap: 12px 24px; align-items: center; padding: 14px 12px; border-bottom: 1px solid #d5e4e6; }
+    article:focus-within { background: #f6fafb; }
+    .book { overflow-wrap: anywhere; }
+    .number { font: bold 13px monospace; color: #536a79; margin-right: 10px; }
+    .edition { white-space: normal; font-size: 14px; margin-left: 8px; }
+    .info, #storage, .error { font-size: 13px; color: #536a79; }
+    .links { display: flex; gap: 16px; font-size: 14px; margin-top: 3px; }
+    .links a:first-child { font-weight: bold; }
+    label { min-height: 44px; gap: 5px; cursor: pointer; white-space: nowrap; }
+    label:has(:checked) { font-weight: bold; color: #006e65; }
+    input[type=radio] { margin: 0; width: 17px; height: 17px; accent-color: #00786c; }
+    input[type=url] { width: 100%; min-height: 44px; border: 1px solid #9baeb7; padding: 8px 12px; border-radius: 6px; }
+    :focus-visible { outline: 3px solid #1873c8; outline-offset: 2px; }
+    .error, #storage.warning { color: #a0331d; }
+    input[aria-invalid=true] { border-color: #a0331d; }
+    @media (max-width: 950px) {
+        article { grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+        .book { grid-row: span 2; }
+    }
+    @media (max-width: 720px) {
+        h1 { width: 100%; font-size: 18px; }
+        .bar { gap: 6px 12px; padding: 8px 0; justify-content: space-between; }
+        #storage { order: 1; width: 100%; }
+        article { grid-template-columns: 100%; padding: 14px 4px 18px; }
+        h2 { scroll-margin-top: 155px; }
+        input[type=url] { font-size: 16px; }
+    }
+</style>
+<header>
+    <div class="bar">
+        <h1>推薦書籍のAmazon URL確認</h1>
+        <span id="storage" role="status"></span>
+        <span id="count" aria-live="polite"></span>
+        <button id="download">確認結果を保存</button>
+    </div>
+</header>
+<main>
+    <p>書名・版・形式（紙／Kindle）を確認し、商品URLを貼り付けてください。貼り付けると「あり」が選ばれます。見つからない本は「なし」を選んでください。</p>
+    <nav aria-label="言語ごとに移動"></nav>
+    <div id="rows"></div>
+</main>
+<template id="row">
+    <article>
+        <div class="book">
+            <span class="number"></span><strong></strong><span class="edition"></span>
+            <div class="info"></div>
+            <div class="links">
+                <a class="search" target="_blank" rel="noopener noreferrer">Amazonで検索 ↗</a>
+                <a class="publisher" target="_blank" rel="noopener noreferrer">出版社 ↗</a>
+            </div>
+        </div>
+        <div class="options" role="radiogroup">
+            <label><input type="radio" value="未確認">未確認</label>
+            <label><input type="radio" value="あり">あり</label>
+            <label><input type="radio" value="なし">なし</label>
+        </div>
+        <div>
+            <input type="url" placeholder="商品URLを貼り付け" autocomplete="off" spellcheck="false">
+            <div class="error" aria-live="polite"></div>
+        </div>
+    </article>
+</template>
+<script id="books" type="application/json">@@BOOKS@@</script>
+<script>
+    const books = JSON.parse(document.querySelector("#books").textContent);
+    const rows = document.querySelector("#rows");
+    const storage = document.querySelector("#storage");
+    const key = "language-quiz:amazon-review:v1";
+    let saved = {};
+    try {
+        saved = JSON.parse(localStorage.getItem(key)) ?? {};
+    } catch {
+        warnStorage();
+    }
+
+    function warnStorage() {
+        storage.className = "warning";
+        storage.textContent = "自動保存できません。閉じる前に確認結果を保存してください。";
+    }
+
+    function updateCount() {
+        const done = entries.filter(entry => entry.checkedOn).length;
+        document.querySelector("#count").textContent = done + " / " + books.length + " 冊";
+    }
+
+    function save() {
+        updateCount();
+        try {
+            localStorage.setItem(key, JSON.stringify(Object.fromEntries(entries.map(e => [e.bookId, e]))));
+            storage.textContent = "このブラウザに保存済み";
+            storage.className = "";
+        } catch {
+            warnStorage();
+        }
+    }
+
+    const entries = books.map(({ bookId, language, title, edition, authors, publisher, isbn13, publisherUrl }, index) => {
+        if (books[index - 1]?.language !== language) {
+            const heading = document.createElement("h2");
+            heading.id = "group-" + index;
+            heading.textContent = language;
+            rows.append(heading);
+            const link = document.createElement("a");
+            link.href = "#" + heading.id;
+            link.textContent = language;
+            document.querySelector("nav").append(link);
+        }
+
+        const row = document.querySelector("#row").content.firstElementChild.cloneNode(true);
+        const find = selector => row.querySelector(selector);
+        find(".number").textContent = String(index + 1).padStart(2, "0");
+        find("strong").textContent = title;
+        find(".edition").textContent = edition;
+        find(".info").textContent = authors.join("、") + " ／ " + publisher + " ／ ISBN " + isbn13;
+        find(".search").href = "https://www.amazon.co.jp/s?k=" + isbn13;
+        find(".publisher").href = publisherUrl;
+        find(".options").setAttribute("aria-label", title + "のURLの有無");
+        const input = find("input[type=url]");
+        input.setAttribute("aria-label", title + "の商品URL");
+        const error = find(".error");
+        error.id = "error-" + index;
+        input.setAttribute("aria-describedby", error.id);
+
+        const draft = saved[bookId];
+        const entry = { bookId, title, edition, isbn13, status: "未確認", url: "", checkedOn: null };
+        if (draft?.isbn13 === isbn13 && draft.edition === edition && typeof draft.url === "string"
+            && ["未確認", "あり", "なし"].includes(draft.status)) {
+            entry.status = draft.status;
+            entry.url = draft.url;
+            entry.checkedOn = draft.checkedOn;
+        }
+        input.value = entry.url;
+        const radios = row.querySelectorAll("input[type=radio]");
+        function sync() {
+            for (const radio of radios) radio.checked = radio.value === entry.status;
+            const invalid = entry.status === "あり" && !/^https:\/\/www\.amazon\.co\.jp\/(?:[^/?#]+\/)?(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/.test(entry.url);
+            error.textContent = invalid ? "Amazon.co.jpの商品ページのURLを入力してください。" : "";
+            input.setAttribute("aria-invalid", String(invalid));
+            return !invalid && entry.status !== "未確認";
+        }
+        function change(status) {
+            entry.status = status;
+            if (status !== "あり") input.value = "";
+            entry.url = input.value.trim();
+            entry.checkedOn = sync() ? new Date().toLocaleDateString("sv-SE") : null;
+            save();
+        }
+        for (const radio of radios) {
+            radio.name = bookId;
+            radio.onchange = () => change(radio.value);
+        }
+        input.oninput = () => change(input.value.trim() ? "あり" : "未確認");
+        sync();
+        rows.append(row);
+        return entry;
+    });
+
+    updateCount();
+    if (!storage.textContent) storage.textContent = "このブラウザに自動保存";
+    document.querySelector("#download").onclick = () => {
+        const file = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "amazon-review.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+</script>
+</html>
