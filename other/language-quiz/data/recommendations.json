@@ -1,0 +1,837 @@
+{
+  "amazon": {
+    "enabled": false,
+    "associateTag": "",
+    "operatorName": "",
+    "disclosure": "Amazon のアソシエイトとして、{operatorName}は適格販売により収入を得ています。"
+  },
+  "books": {
+    "python-intro": {
+      "title": "スッキリわかるPython入門",
+      "edition": "第2版",
+      "authors": [
+        "国本大悟",
+        "須藤秋良"
+      ],
+      "publisher": "インプレス",
+      "publisherUrl": "https://book.impress.co.jp/books/1122101165",
+      "isbn13": "9784295016366",
+      "prerequisite": "プログラミング未経験から",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "python-practice": {
+      "title": "退屈なことはPythonにやらせよう",
+      "edition": "第3版",
+      "authors": [
+        "Al Sweigart"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814401529/",
+      "isbn13": "9784814401529",
+      "prerequisite": "繰り返しとリストの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "python-depth": {
+      "title": "Pythonによるデータ分析入門",
+      "edition": "第3版",
+      "authors": [
+        "Wes McKinney"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814400195/",
+      "isbn13": "9784814400195",
+      "prerequisite": "関数と辞書を使えること",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "javascript-intro": {
+      "title": "1冊ですべて身につくJavaScript入門講座",
+      "edition": "2023年版",
+      "authors": [
+        "Mana"
+      ],
+      "publisher": "SBクリエイティブ",
+      "publisherUrl": "https://www.sbcr.jp/product/4815615758/",
+      "isbn13": "9784815615758",
+      "prerequisite": "HTMLとCSSの初歩",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "javascript-practice": {
+      "title": "初めてのJavaScript",
+      "edition": "第3版",
+      "authors": [
+        "Ethan Brown"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873117836/",
+      "isbn13": "9784873117836",
+      "prerequisite": "変数と関数の初歩",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "javascript-depth": {
+      "title": "JavaScript",
+      "edition": "第7版",
+      "authors": [
+        "David Flanagan"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873119700/",
+      "isbn13": "9784873119700",
+      "prerequisite": "短いスクリプトを書いた経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "typescript-intro": {
+      "title": "プロを目指す人のためのTypeScript入門",
+      "edition": "2022年版",
+      "authors": [
+        "鈴木僚太"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12747-3",
+      "isbn13": "9784297127473",
+      "prerequisite": "変数や条件分岐の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "typescript-practice": {
+      "title": "TypeScriptとReact/Next.jsでつくる 実践Webアプリケーション開発",
+      "edition": "2022年版",
+      "authors": [
+        "手島拓也",
+        "吉田健人",
+        "高林佳稀"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2022/978-4-297-12916-3",
+      "isbn13": "9784297129163",
+      "prerequisite": "HTMLとTypeScriptの基本文法",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "typescript-depth": {
+      "title": "Effective TypeScript",
+      "edition": "第2版",
+      "authors": [
+        "Dan Vanderkam"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814401093/",
+      "isbn13": "9784814401093",
+      "prerequisite": "型を使った実装経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "java-intro": {
+      "title": "スッキリわかるJava入門",
+      "edition": "第4版",
+      "authors": [
+        "中山清喬",
+        "国本大悟"
+      ],
+      "publisher": "インプレス",
+      "publisherUrl": "https://book.impress.co.jp/books/1123101044",
+      "isbn13": "9784295017936",
+      "prerequisite": "プログラミング未経験から",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "java-practice": {
+      "title": "スッキリわかるサーブレット＆JSP入門",
+      "edition": "第4版",
+      "authors": [
+        "国本大悟"
+      ],
+      "publisher": "インプレス",
+      "publisherUrl": "https://book.impress.co.jp/books/1123101133",
+      "isbn13": "9784295018780",
+      "prerequisite": "Javaのクラスとメソッドの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "java-depth": {
+      "title": "スッキリわかるJava入門 実践編",
+      "edition": "第4版",
+      "authors": [
+        "中山清喬"
+      ],
+      "publisher": "インプレス",
+      "publisherUrl": "https://book.impress.co.jp/books/1123101106",
+      "isbn13": "9784295018452",
+      "prerequisite": "オブジェクト指向と例外処理の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "csharp-intro": {
+      "title": "確かな力が身につく C#「超」入門",
+      "edition": "第4版",
+      "authors": [
+        "北村愛実"
+      ],
+      "publisher": "SBクリエイティブ",
+      "publisherUrl": "https://www.sbcr.jp/product/4815647957/",
+      "isbn13": "9784815647957",
+      "prerequisite": "未経験から。作例はWindows向け",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "csharp-practice": {
+      "title": "Unityの教科書",
+      "edition": "Unity 6完全対応版",
+      "authors": [
+        "北村愛実"
+      ],
+      "publisher": "SBクリエイティブ",
+      "publisherUrl": "https://www.sbcr.jp/product/4815628192/",
+      "isbn13": "9784815628192",
+      "prerequisite": "Unity 6を動かせる環境",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "csharp-depth": {
+      "title": "C#クックブック",
+      "edition": "2023年版",
+      "authors": [
+        "Joe Mayo"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814400188/",
+      "isbn13": "9784814400188",
+      "prerequisite": "クラスやコレクションを使った経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "cpp-intro": {
+      "title": "新・明解C++入門",
+      "edition": "2017年版",
+      "authors": [
+        "柴田望洋"
+      ],
+      "publisher": "SBクリエイティブ",
+      "publisherUrl": "https://www.sbcr.jp/product/4797394634/",
+      "isbn13": "9784797394634",
+      "prerequisite": "プログラミング未経験から",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "cpp-practice": {
+      "title": "ゲームプログラマのためのC++",
+      "edition": "2011年版",
+      "authors": [
+        "マイケル・ディックハイザー"
+      ],
+      "publisher": "SBクリエイティブ",
+      "publisherUrl": "https://www.sbcr.jp/product/4797366761/",
+      "isbn13": "9784797366761",
+      "prerequisite": "中級。クラスと参照の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "cpp-depth": {
+      "title": "Effective Modern C++",
+      "edition": "日本語版・C++11/14対応",
+      "authors": [
+        "Scott Meyers"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873117362/",
+      "isbn13": "9784873117362",
+      "prerequisite": "中上級。テンプレートの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "rust-intro": {
+      "title": "実践Rust入門",
+      "edition": "2019年版",
+      "authors": [
+        "κeen",
+        "河野達也",
+        "小松礼人"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2019/978-4-297-10559-4",
+      "isbn13": "9784297105594",
+      "prerequisite": "ほかの言語での開発経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "rust-practice": {
+      "title": "Rustの練習帳",
+      "edition": "2024年版",
+      "authors": [
+        "Ken Youens-Clark"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814400584/",
+      "isbn13": "9784814400584",
+      "prerequisite": "Rustの基本文法と端末操作",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "rust-depth": {
+      "title": "プログラミングRust",
+      "edition": "第2版",
+      "authors": [
+        "Jim Blandy",
+        "Jason Orendorff",
+        "Leonora F. S. Tindall"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873119786/",
+      "isbn13": "9784873119786",
+      "prerequisite": "関数や構造体を使った開発経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "go-intro": {
+      "title": "初めてのGo言語",
+      "edition": "第2版",
+      "authors": [
+        "Jon Bodner"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784814401192/",
+      "isbn13": "9784814401192",
+      "prerequisite": "ほかの言語で関数を書いた経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "go-practice": {
+      "title": "Go言語プログラミングエッセンス",
+      "edition": "改訂新版",
+      "authors": [
+        "mattn"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2025/978-4-297-15114-0",
+      "isbn13": "9784297151140",
+      "prerequisite": "Goの文法とパッケージの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "go-depth": {
+      "title": "Go言語による並行処理",
+      "edition": "2018年版",
+      "authors": [
+        "Katherine Cox-Buday"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873118468/",
+      "isbn13": "9784873118468",
+      "prerequisite": "Goの関数とチャネルの初歩",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "swift-intro": {
+      "title": "SwiftUI対応 たった2日でマスターできる iPhoneアプリ開発集中講座",
+      "edition": "Xcode 16／iOS 18／Swift 6.0対応",
+      "authors": [
+        "藤治仁",
+        "小林加奈子",
+        "小林由憲"
+      ],
+      "publisher": "ソシム",
+      "publisherUrl": "https://www.socym.co.jp/book/1489",
+      "isbn13": "9784802614894",
+      "prerequisite": "初学者向け。MacとXcodeを用意",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "swift-practice": {
+      "title": "iOS/macOS UIフレームワーク SwiftUIプログラミング",
+      "edition": "2020年版",
+      "authors": [
+        "掌田津耶乃"
+      ],
+      "publisher": "秀和システム",
+      "publisherUrl": "https://www.shuwasystem.co.jp/book/9784798061931.html",
+      "isbn13": "9784798061931",
+      "prerequisite": "Swiftの変数と関数の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "swift-depth": {
+      "title": "Swiftポケットリファレンス",
+      "edition": "改訂第3版",
+      "authors": [
+        "WINGSプロジェクト 片渕彼富",
+        "山田祥寛"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2024/978-4-297-14190-5",
+      "isbn13": "9784297141905",
+      "prerequisite": "SwiftUIで画面を作った経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "kotlin-intro": {
+      "title": "基本から楽しく開発するAndroidアプリ",
+      "edition": "2026年版",
+      "authors": [
+        "松尾源"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2026/978-4-297-15378-6",
+      "isbn13": "9784297153786",
+      "prerequisite": "Android開発未経験から",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "kotlin-practice": {
+      "title": "みんなのKotlin 現場で役立つ最新ノウハウ！",
+      "edition": "2020年版",
+      "authors": [
+        "愛澤萌",
+        "荒谷光",
+        "仙波拓",
+        "木原快",
+        "前川裕一"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2020/978-4-297-10917-2",
+      "isbn13": "9784297109172",
+      "prerequisite": "Kotlinの基本文法。Java経験があると便利",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "kotlin-depth": {
+      "title": "詳解 Jetpack Compose",
+      "edition": "2024年版",
+      "authors": [
+        "臼井篤志"
+      ],
+      "publisher": "技術評論社",
+      "publisherUrl": "https://gihyo.jp/book/2024/978-4-297-14488-3",
+      "isbn13": "9784297144883",
+      "prerequisite": "Kotlinで簡単な画面を作った経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "haskell-intro": {
+      "title": "すごいHaskellたのしく学ぼう！",
+      "edition": "日本語版・2012年",
+      "authors": [
+        "Miran Lipovaca"
+      ],
+      "publisher": "オーム社",
+      "publisherUrl": "https://www.ohmsha.co.jp/book/9784274068850.html",
+      "isbn13": "9784274068850",
+      "prerequisite": "ほかの言語で関数を書いた経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "haskell-practice": {
+      "title": "プログラミングHaskell",
+      "edition": "日本語版・2009年",
+      "authors": [
+        "Graham Hutton"
+      ],
+      "publisher": "オーム社",
+      "publisherUrl": "https://www.ohmsha.co.jp/book/9784274067815.html",
+      "isbn13": "9784274067815",
+      "prerequisite": "関数定義とリスト操作の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "haskell-depth": {
+      "title": "関数プログラミング入門 Haskellで学ぶ原理と技法",
+      "edition": "日本語版・2012年",
+      "authors": [
+        "Richard Bird"
+      ],
+      "publisher": "オーム社",
+      "publisherUrl": "https://www.ohmsha.co.jp/book/9784274068966.html",
+      "isbn13": "9784274068966",
+      "prerequisite": "再帰関数と数学の記号に慣れていること",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "scala-intro": {
+      "title": "Beginning Scala 3",
+      "edition": "第3版・英語",
+      "authors": [
+        "David Pollak",
+        "Vishal Layka",
+        "Andres Sacco"
+      ],
+      "publisher": "Apress",
+      "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4842-7422-4",
+      "isbn13": "9781484274217",
+      "prerequisite": "中級。JavaまたはKotlinの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "scala-practice": {
+      "title": "Scala Cookbook",
+      "edition": "第2版・英語",
+      "authors": [
+        "Alvin Alexander"
+      ],
+      "publisher": "O’Reilly Media",
+      "publisherUrl": "https://www.oreilly.com/library/view/scala-cookbook-2nd/9781492051534/",
+      "isbn13": "9781492051541",
+      "prerequisite": "中上級。Scalaのコレクションの基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "scala-depth": {
+      "title": "Functional Programming in Scala",
+      "edition": "第2版・英語",
+      "authors": [
+        "Michael Pilquist",
+        "Rúnar Bjarnason",
+        "Paul Chiusano"
+      ],
+      "publisher": "Manning Publications",
+      "publisherUrl": "https://www.manning.com/books/functional-programming-in-scala-second-edition",
+      "isbn13": "9781617299582",
+      "prerequisite": "中上級。JavaまたはScalaでの開発経験",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "common-lisp-intro": {
+      "title": "Land of Lisp",
+      "edition": "日本語版・2013年",
+      "authors": [
+        "Conrad Barski"
+      ],
+      "publisher": "オライリー・ジャパン",
+      "publisherUrl": "https://www.oreilly.co.jp/books/9784873115870/",
+      "isbn13": "9784873115870",
+      "prerequisite": "関数と条件分岐の初歩",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "common-lisp-practice": {
+      "title": "Practical Common Lisp",
+      "edition": "第1版・英語・ペーパーバック",
+      "authors": [
+        "Peter Seibel"
+      ],
+      "publisher": "Apress",
+      "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4302-0017-8",
+      "isbn13": "9781430211617",
+      "prerequisite": "中級。リストと関数の基礎",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    },
+    "common-lisp-depth": {
+      "title": "Common Lisp Recipes",
+      "edition": "第1版・英語",
+      "authors": [
+        "Edmund Weitz"
+      ],
+      "publisher": "Apress",
+      "publisherUrl": "https://link.springer.com/book/10.1007/978-1-4842-1176-2",
+      "isbn13": "9781484211779",
+      "prerequisite": "中上級。Common Lispの読み書きができること",
+      "asin": null,
+      "manualUrl": null,
+      "verifiedOn": null
+    }
+  },
+  "recommendations": {
+    "python": [
+      {
+        "bookId": "python-intro",
+        "role": "intro",
+        "why": "変数に値を入れるところから、繰り返しを一つの関数にまとめるところまで練習できます。",
+        "when": "まず自分で短い計算を書いてみたいとき。"
+      },
+      {
+        "bookId": "python-practice",
+        "role": "practice",
+        "why": "ファイル操作とExcelの章を組み合わせれば、手元の表をまとめる作業に応用できます。",
+        "when": "一つの表を処理できて、複数のファイルでも試したくなったら。"
+      },
+      {
+        "bookId": "python-depth",
+        "role": "depth",
+        "why": "pandas のグループ集計を使って、費目別の合計を月別や曜日別にも展開できます。",
+        "when": "表の欠損や集計の条件が増えたら。"
+      }
+    ],
+    "javascript": [
+      {
+        "bookId": "javascript-intro",
+        "role": "intro",
+        "why": "ボタンを押したときの動作を学び、静かなページに自分で動きを付けられます。",
+        "when": "初めてページに操作を加えるとき。"
+      },
+      {
+        "bookId": "javascript-practice",
+        "role": "practice",
+        "why": "小さなアプリの例で、配列の値が画面に反映される過程を追えます。開発環境の説明は刊行時のものです。",
+        "when": "一つの操作から複数の表示を変えたくなったら。"
+      },
+      {
+        "bookId": "javascript-depth",
+        "role": "depth",
+        "why": "オブジェクトや非同期処理の仕組みを調べ、表示が予想と違う理由を掘り下げられます。",
+        "when": "処理の順番や値の扱いに疑問が出たら。"
+      }
+    ],
+    "typescript": [
+      {
+        "bookId": "typescript-intro",
+        "role": "intro",
+        "why": "オブジェクトの型を学ぶと、タスクの名前や状態を一まとまりにして扱えます。",
+        "when": "JavaScript に型を付けてみたいとき。"
+      },
+      {
+        "bookId": "typescript-practice",
+        "role": "practice",
+        "why": "画面の部品に渡すデータを型で決め、アプリ全体を組み立てる過程を追えます。依存する部品の版は書籍に合わせましょう。",
+        "when": "型を付けたデータを画面に表示したくなったら。"
+      },
+      {
+        "bookId": "typescript-depth",
+        "role": "depth",
+        "why": "推論に任せられる型と明示する型を見分け、自分のコードを短く保つ練習ができます。",
+        "when": "型を直すたびに別の場所でエラーが出始めたら。"
+      }
+    ],
+    "java": [
+      {
+        "bookId": "java-intro",
+        "role": "intro",
+        "why": "配列やメソッドからクラスへと進み、貸出記録のようなデータに操作を持たせる考え方が学べます。",
+        "when": "初めてJavaを動かすとき。"
+      },
+      {
+        "bookId": "java-practice",
+        "role": "practice",
+        "why": "フォームの入力がサーバーに届き、別の画面で表示されるまでを追えます。",
+        "when": "コンソールで動くプログラムをWebから使いたくなったら。"
+      },
+      {
+        "bookId": "java-depth",
+        "role": "depth",
+        "why": "ファイルやデータベースを使った保存の仕方を比較し、用途に合うものを選べます。",
+        "when": "記録を再起動後にも残したくなったら。"
+      }
+    ],
+    "csharp": [
+      {
+        "bookId": "csharp-intro",
+        "role": "intro",
+        "why": "文法の学習から画面のあるアプリ作りまで、Visual Studio 2026 の操作と一緒に進められます。",
+        "when": "初めてC#で変数や条件を使うとき。"
+      },
+      {
+        "bookId": "csharp-practice",
+        "role": "practice",
+        "why": "当たり判定と画面表示を組み合わせて、得点計算を実際に遊べる場面に持ち込めます。",
+        "when": "動くものを画面に置いて試したくなったら。"
+      },
+      {
+        "bookId": "csharp-depth",
+        "role": "depth",
+        "why": "条件でデータを選ぶ LINQ や、処理を待つ間も画面を動かす非同期処理を例題で調べられます。",
+        "when": "データの種類や処理の数が増えたら。"
+      }
+    ],
+    "cpp": [
+      {
+        "bookId": "cpp-intro",
+        "role": "intro",
+        "why": "入出力、関数、クラスを順に練習し、座標の値を一つの型にまとめる準備ができます。",
+        "when": "初めてコンパイルして結果を見るとき。"
+      },
+      {
+        "bookId": "cpp-practice",
+        "role": "practice",
+        "why": "コンテナとメモリ割り当ての章を手掛かりに、点の格納方法を変えて実行時間を比べられます。旧規格の例を含みます。",
+        "when": "描画に使うデータが増えてきたら。"
+      },
+      {
+        "bookId": "cpp-depth",
+        "role": "depth",
+        "why": "スマートポインタとムーブの使い方を比べ、データの持ち主を明確にする練習ができます。",
+        "when": "コピーの負担やオブジェクトの寿命が気になったら。"
+      }
+    ],
+    "rust": [
+      {
+        "bookId": "rust-intro",
+        "role": "intro",
+        "why": "主要な文法を一巡してから所有権を学べます。開発ツールの手順は現行の公式資料も参照しましょう。",
+        "when": "Rustで初めて値を関数に渡すとき。"
+      },
+      {
+        "bookId": "rust-practice",
+        "role": "practice",
+        "why": "使い慣れた小さなコマンドを組み直し、入力が空の場合や読み込みに失敗した場合も試せます。",
+        "when": "文字列を読み取って加工できるようになったら。"
+      },
+      {
+        "bookId": "rust-depth",
+        "role": "depth",
+        "why": "借用と参照の規則を、メモリ上で値が生きている期間と結び付けて整理できます。",
+        "when": "借用のエラーを根本から理解したくなったら。"
+      }
+    ],
+    "go": [
+      {
+        "bookId": "go-intro",
+        "role": "intro",
+        "why": "基本文法からエラー処理までを読み、値とエラーを一緒に返す習慣を身につけられます。",
+        "when": "初めてGoの関数を組み立てるとき。"
+      },
+      {
+        "bookId": "go-practice",
+        "role": "practice",
+        "why": "コマンドとWebアプリの両方を作り、入力の受け取り方がどう変わるかを比べられます。",
+        "when": "一つの関数を人が使える道具にしたくなったら。"
+      },
+      {
+        "bookId": "go-depth",
+        "role": "depth",
+        "why": "複数の処理をどうつないで終了させるかを考え、待ち続ける不具合の原因を追えます。",
+        "when": "同時に複数の依頼を処理したくなったら。"
+      }
+    ],
+    "swift": [
+      {
+        "bookId": "swift-intro",
+        "role": "intro",
+        "why": "じゃんけんの例で、ボタン操作と表示の変化を結び付けながらSwiftの文法を学べます。",
+        "when": "Xcodeに初めて触れるとき。"
+      },
+      {
+        "bookId": "swift-practice",
+        "role": "practice",
+        "why": "文字入力やボタンの例を組み替えて自分の画面を作れます。古いAPIは現在の資料で読み替えましょう。",
+        "when": "表示だけの画面に入力や操作を加えるとき。"
+      },
+      {
+        "bookId": "swift-depth",
+        "role": "depth",
+        "why": "状態の受け渡し方や非同期処理を目的から引き、いくつかの書き方を使い分けられます。",
+        "when": "画面をまたいで同じ情報を扱いたくなったら。"
+      }
+    ],
+    "kotlin": [
+      {
+        "bookId": "kotlin-intro",
+        "role": "intro",
+        "why": "小さなゲームを動かしながら、Kotlinの関数が画面上の動作につながる様子を確かめられます。",
+        "when": "Android Studioで初めてアプリを作るとき。"
+      },
+      {
+        "bookId": "kotlin-practice",
+        "role": "practice",
+        "why": "Androidの例でJavaの処理をKotlinに移す練習ができます。環境設定は現在の公式資料を併用しましょう。",
+        "when": "既存のコードを読み替えたり、テストを追加したりするとき。"
+      },
+      {
+        "bookId": "kotlin-depth",
+        "role": "depth",
+        "why": "画面の状態をどこに持たせるかを整理し、項目を絞り込んでも選択を保つ設計に役立てられます。",
+        "when": "部品が増えて画面の更新を追いにくくなったら。"
+      }
+    ],
+    "haskell": [
+      {
+        "bookId": "haskell-intro",
+        "role": "intro",
+        "why": "再帰や高階関数を小さな例で試し、関数を別の関数に渡す感覚をつかめます。",
+        "when": "対話環境で型やリストの扱いに慣れるとき。"
+      },
+      {
+        "bookId": "haskell-practice",
+        "role": "practice",
+        "why": "短い構文解析の部品を組み合わせ、入力した数式をプログラムが扱える形に変換できます。",
+        "when": "式の木を作り、入力も自動化したくなったら。"
+      },
+      {
+        "bookId": "haskell-depth",
+        "role": "depth",
+        "why": "木やリストを扱う関数の性質から、変換前後で計算の意味が変わらない理由に取り組めます。",
+        "when": "動いたコードの正しさや効率を考えたくなったら。"
+      }
+    ],
+    "scala": [
+      {
+        "bookId": "scala-intro",
+        "role": "intro",
+        "why": "使い慣れたクラスと関数を組み合わせて、Scala 3 のコレクションに移る足掛かりを作れます。",
+        "when": "Javaなどから初めてScala 3に移るとき。"
+      },
+      {
+        "bookId": "scala-practice",
+        "role": "practice",
+        "why": "Scala 3 の変換やグループ化の例を引き、手元の注文データに合う操作を選べます。",
+        "when": "集計の種類や入力形式を増やしたくなったら。"
+      },
+      {
+        "bookId": "scala-depth",
+        "role": "depth",
+        "why": "Scala 3 の演習を通じ、外部とのやり取りを計算から切り離して検証しやすくする方法を学べます。",
+        "when": "データ加工の関数を小さく分けて再利用したくなったら。"
+      }
+    ],
+    "common-lisp": [
+      {
+        "bookId": "common-lisp-intro",
+        "role": "intro",
+        "why": "ゲームの状態をリストで表し、Common Lispで式を評価しながら変更を試す流れに慣れられます。",
+        "when": "初めて対話環境でリストを動かすとき。"
+      },
+      {
+        "bookId": "common-lisp-practice",
+        "role": "practice",
+        "why": "既存のマクロが作る制御の流れを調べ、自作の構文で式をいつ評価するかを決められます。",
+        "when": "式と答えを表示するマクロを自分で設計するとき。"
+      },
+      {
+        "bookId": "common-lisp-depth",
+        "role": "depth",
+        "why": "式を読み込む仕組みと印字する仕組みを別々に調べ、記号がどう解釈されるかを追えます。",
+        "when": "同じ式でも読み込み方や表示が変わる理由を知りたくなったら。"
+      }
+    ]
+  }
+}
