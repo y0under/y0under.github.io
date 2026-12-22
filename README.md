@@ -128,3 +128,55 @@ SELECT ?marketId ?ticker ?nameJa ?nameEn WHERE {
 このリポジトリの既存の Jekyll 公開元を維持します。サイト全体を `make build` し、`_site/products/multi-chart/` に HTML、CSS、JS、JSON が揃うことを確認します。`_config.yml` で変換ツールとテストは生成対象から除外しています。
 公開するときは通常のサイト更新と同じ手順で[現在の公開元](https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)に反映します。
 配信後は Products からの遷移、サブパスへの直接アクセス、共有クエリ付き再読み込み、相対パスの取得、実チャートと帰属表示を確認してください。秘密鍵や取得元ファイルは配置しません。
+
+## 100問で見つける、次に学ぶプログラミング言語
+
+[診断本体](other/language-quiz/index.html) は `other/language-quiz/` にあります。トップの Others と Articles の両方から開けます。既存の Jekyll の公開元とビルド方法を使います。
+
+### 起動と検証
+
+リポジトリのルートで実行します。通常のデータ検証と単体テストには Node.js だけを使います。
+
+```sh
+node tools/check-language-quiz.mjs
+make test
+make build
+make serve
+```
+
+[診断を開く](http://127.0.0.1:8000/other/language-quiz/)。診断だけなら `python3 -m http.server 8000 --bind 127.0.0.1` でも同じ URL から開けます。記事一覧の JSON には Jekyll のビルドが必要です。
+
+ブラウザテストは `make build` 後に Google Chrome と Playwright Core で実行します。次の例では実行用のパッケージを一時ディレクトリに入れます。アプリの配信には不要です。
+
+```sh
+quiz_tools=$(mktemp -d)
+npm install --prefix "$quiz_tools" --no-audit --no-fund playwright-core@1.66.0
+node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"
+```
+
+`_site/` のファイルをブラウザ内でサブパスに割り当てるため、テスト用のサーバー起動は不要です。架空の広告設定は公開対象外の `tests/` 内だけで使い、外部通信があればテストが失敗します。[13通りの回答例、採点の根拠と検証記録](tests/language-quiz.md) を参照してください。
+
+### 回答の保存と設定の更新
+
+同じブラウザの `localStorage` に `language-quiz:<診断のディレクトリパス>` というキーで、設問版・採点版・設問ID別の回答・現在位置・表示画面・見直し中かどうかを記録します。中立は `0`、わからないは `null`、未回答はキーなしです。再読み込みで画面を復元します。「中断して開始画面へ」を選ぶと「続きから」で再開できます。「プライバシー」の「回答を消去」は確認後にこの診断のキーだけを削除します。
+
+- [questions.json](other/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。回答の意味や設問IDを変えたら `version` を上げます。
+- [languages.json](other/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](tests/language-quiz-score.test.mjs) を追加します。
+- **書籍と広告の変更は [recommendations.json](other/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
+
+### 書籍を入れ替える
+
+1. 出版社の書誌と目次で書名、版、著者、出版社、ISBN-13、対象読者を人が照合します。版表示がない本は刊行年を記載します。英語の本は言語と難易度を明示します。
+2. `books` に書籍IDごとに書誌を格納します。`publisherUrl` には出版社の書誌ページを入れます。目次やISBNの根拠が別ページなら `contentsUrl` や `isbnSourceUrl` も記録できます。同じ本を別言語で使う場合は同じ書籍IDを参照します。版や形式を変更したら、以前の `asin`、`verifiedOn`、`manualUrl` はすべて `null` に戻します。
+3. `recommendations` の言語IDごとに `intro`、`practice`、`depth` の順で異なる3作品を指定します。版違い・形式違いの重複がないか目視して、それぞれの推薦理由を `why`、読む時期を `when` に書きます。紹介料、在庫や広告設定は選書と順位に使いません。
+4. `node tools/check-language-quiz.mjs` で設問とプロフィールの整合性、書誌、ISBNのチェックディジット、役割順、リンクの形式を検証します。書誌の実在やリンク先の内容は自動検証の対象外です。
+
+### 公開と任意のAmazon広告
+
+初期設定では広告を無効にし、39冊ともASINと確認日は未設定です。無料の診断、推薦理由、制作課題、書籍の解説を中心に運営してください。公開前に [GitHub Pages の制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits) と [GitHub での広告に関する規定](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-github-での広告) を確認します。広告収益や商取引の促進を主目的にする場合は、用途に合うホスティング先を選びます。独自ドメインだけではホストの利用条件は変わりません。
+
+1. 広告を使う場合、実際の公開URLを Amazon アソシエイト側の登録サイトに反映します。ドメインやパスの変更時も見直してください。[運営規約](https://affiliate.amazon.co.jp/help/operating/agreement) と [申請の審査](https://affiliate.amazon.co.jp/help/node/topic/G7MJTPEP9NC3YKMG) で掲載可否や申請要件を確認します。この診断1ページで審査に通る保証はありません。
+2. `amazon.enabled` はまだ `false` にしておきます。`operatorName` に公開用の運営者名、`associateTag` に発行された公開リンク用IDを入力し、[開示の案内](https://affiliate.amazon.co.jp/help/node/topic/GHQNZAU6669EZS98) とプライバシー表示を確認します。`disclosure` の `{operatorName}` は表示時に置換されます。規約の文言が変わった場合は `js/amazon.js` の検証条件とテストも見直します。公開JSONに秘密鍵や認証情報を置かないでください。
+3. 各商品の Amazon.co.jp 商品詳細ページで書名・版・紙か電子かを人が照合します。確認できた本だけ `asin` に半角英大文字と数字で10文字の文字列を、`verifiedOn` に確認日を `YYYY-MM-DD` で入れます。先頭の0を保持し、ISBNからの推測はしません。
+4. 通常は `manualUrl` を `null` にして [テキストリンクの形式](https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC) で自動生成します。個別指定にはリンク作成ツールの長い商品URLを使えます。HTTPS、厳密に `www.amazon.co.jp`、認証情報・非標準ポートなし、`dp/` または `gp/product/` 直後のASINが一致し、設定したIDの `tag` が1個のURLに限ります。短縮・転送URLは使えません。手動URLが不正な場合はその本の広告だけが消えます。検証コマンドに書籍IDと原因が出ます。
+5. `amazon.enabled` を `true` にして上記の検証・テスト・ビルドを再実行します。ローカルで書籍欄の広告表示、運営者名、リンク先と `rel` 属性を確認します。広告リンクは結果画面の書籍欄だけに表示します。診断の全画面とサイトのトップ、Others、Articles のフッターにも開示文が表示されます。実広告はテストでクリックしません。停止するには `enabled` を `false` に戻します。

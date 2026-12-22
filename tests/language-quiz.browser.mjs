@@ -10,7 +10,12 @@ const key = "language-quiz:/project/other/language-quiz/";
 const site = new URL("../_site/", import.meta.url);
 const read = file => JSON.parse(readFileSync(new URL("other/language-quiz/data/" + file + ".json", site)));
 const { questions } = read("questions");
-const testCatalog = read("recommendations");
+const noAds = read("recommendations");
+noAds.amazon.enabled = false;
+const testCatalog = structuredClone(noAds);
+for (const book of Object.values(testCatalog.books)) {
+    Object.assign(book, { asin: null, verifiedOn: null, manualUrl: null });
+}
 Object.assign(testCatalog.amazon, { enabled: true, associateTag: "test-22", operatorName: "テスト運営" });
 Object.assign(testCatalog.books["python-intro"], { asin: "0123456AB9", verifiedOn: "2026-01-31" });
 
@@ -28,7 +33,7 @@ await context.route("**/*", async route => {
     let file = request.slice(root.length).split("?")[0];
     if (file.endsWith("/") || !file) file += "index.html";
     if (blocked && file.endsWith(blocked)) return route.fulfill({ status: 503 });
-    if (ads && file.endsWith("recommendations.json")) return route.fulfill({ json: testCatalog });
+    if (file.endsWith("recommendations.json")) return route.fulfill({ json: ads ? testCatalog : noAds });
     const path = new URL(file, site).pathname;
     return existsSync(path) ? route.fulfill({ path }) : route.fulfill({ status: 404 });
 });
@@ -180,6 +185,30 @@ try {
     assert.match(await find("h1.question").innerText(), /第1問/);
     assert.equal(await saved(), null);
     assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [axis, expected, runner] of [[null, "Python", ""], ["jvm", "Java", "Scala"]]) {
+        const answers = Object.fromEntries(questions.map(q => [q.id, q.axis === axis ? q.direction * 2 : null]));
+        await put(JSON.stringify({ ...complete, answers }));
+        await page.reload();
+        await find(".book").first().waitFor();
+        await checkWidth();
+        assert.equal(await find(".result h1").innerText(), expected);
+        assert.equal(await find(".book").count(), 3);
+        assert.equal(await find(".reasoning li").count(), 0);
+        if (runner) {
+            assert.ok((await find(".runner").innerText()).includes(runner));
+            assert.match(await find(".summary").innerText(), /一般的な特徴/);
+        } else {
+            assert.match(await find(".fallback").innerText(), /回答から好みを絞れなかったため、入門候補としてPythonを紹介します/);
+            assert.equal(await find(".runner").count(), 0);
+        }
+    }
+    await press("保存と回答の消去");
+    page.once("dialog", dialog => dialog.accept());
+    await press("回答を消去");
+    assert.equal(await saved(), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
+    done("all unknown, close runner, privacy controls and 390px results");
     for (const raw of ["{", JSON.stringify({ ...complete, scoreVersion: 0 })]) {
         await put(raw);
         await page.reload();
