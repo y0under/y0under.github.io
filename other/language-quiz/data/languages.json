@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "languages": [
+    {
+      "id": "python",
+      "name": "Python",
+      "summary": "表の整理や集計を、短いコードで自動化できます。",
+      "profile": {
+        "automation": 1,
+        "analysis": 1,
+        "browser": 0.2,
+        "server": 0.8,
+        "ios": 0.1,
+        "android": 0.1,
+        "game": 0.4,
+        "graphics": 0.2,
+        "systems": 0.2,
+        "symbols": 0.8,
+        "functional": 0.5,
+        "interactive": 1,
+        "types": 0.4,
+        "safety": 0.8,
+        "speed": 0.3,
+        "layout": 0.1,
+        "refactor": 0.5,
+        "jvm": 0.1,
+        "binary": 0.3,
+        "syntax": 0.2
+      },
+      "reasons": {
+        "automation": "標準の pathlib や csv で、フォルダの中の表を順番に読み込んでまとめられます。",
+        "analysis": "pandas で集計した表を、そのままグラフにして傾向を確かめられます。",
+        "interactive": "対話画面で一行ずつ試し、うまくいった処理だけをファイルに残せます。",
+        "symbols": "SymPy を使うと、文字を含む数式の展開や簡約を試せます。",
+        "server": "Django を使い、フォームから受け取った記録をデータベースに保存できます。"
+      },
+      "caution": "同じ名前のライブラリでも版によって動きが変わります。作品ごとに仮想環境を作りましょう。",
+      "project": {
+        "title": "レシートを費目別に集計する",
+        "input": "食費,320 ／ 交通費,180 ／ 食費,450（1行に1件）",
+        "goal": "各行を読み込み、「食費 770円」「交通費 180円」と合計を表示できたら完成です。",
+        "resource": "Python チュートリアル",
+        "url": "https://docs.python.org/ja/3/tutorial/"
+      }
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "summary": "ブラウザで動く画面を、手元ですぐ試せます。",
+      "profile": {
+        "automation": 0.7,
+        "analysis": 0.4,
+        "browser": 1,
+        "server": 0.8,
+        "ios": 0.4,
+        "android": 0.4,
+        "game": 0.6,
+        "graphics": 0.5,
+        "systems": 0.1,
+        "symbols": 0.3,
+        "functional": 0.6,
+        "interactive": 0.9,
+        "types": 0.2,
+        "safety": 0.8,
+        "speed": 0.5,
+        "layout": 0.2,
+        "refactor": 0.4,
+        "jvm": 0.1,
+        "binary": 0.3,
+        "syntax": 0.1
+      },
+      "reasons": {
+        "browser": "ページのボタンや入力欄を直接操作でき、ブラウザだけで動きを確かめられます。",
+        "interactive": "ブラウザの開発者ツールで、表示中のページに対して一行ずつ実行できます。",
+        "game": "Canvas に絵を描き、キー操作に合わせて動かすゲームを配れます。",
+        "automation": "Node.js でファイルを読み書きし、画面と同じ言語で繰り返し作業を減らせます。"
+      },
+      "caution": "クリックに応じて動く処理と、後から完了する通信の順序を分けて考えましょう。",
+      "project": {
+        "title": "持ち物チェックリストを作る",
+        "input": "「財布」「鍵」「水筒」の3項目",
+        "goal": "項目を押すとチェックが切り替わり、残りの個数がすぐに更新されれば完成です。",
+        "resource": "MDN の JavaScript 学習ガイド",
+        "url": "https://developer.mozilla.org/ja/docs/Learn_web_development/Core/Scripting"
+      }
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "summary": "画面に渡すデータの間違いを、実行前に見つけられます。",
+      "profile": {
+        "automation": 0.6,
+        "analysis": 0.4,
+        "browser": 0.95,
+        "server": 0.9,
+        "ios": 0.5,
+        "android": 0.5,
+        "game": 0.5,
+        "graphics": 0.5,
+        "systems": 0.1,
+        "symbols": 0.3,
+        "functional": 0.7,
+        "interactive": 0.6,
+        "types": 0.9,
+        "safety": 0.8,
+        "speed": 0.5,
+        "layout": 0.2,
+        "refactor": 1,
+        "jvm": 0.1,
+        "binary": 0.3,
+        "syntax": 0.2
+      },
+      "reasons": {
+        "browser": "JavaScript の画面に型を少しずつ足して、ボタンや入力欄が扱う値を整理できます。",
+        "types": "文字列と数値の取り違えや、値がない場合の扱いをエディタで確認できます。",
+        "refactor": "型をたどって、部品の名前を変えたときに直すべき画面を探せます。",
+        "server": "画面とサーバーで同じ注文データの型を共有できます。",
+        "functional": "配列を絞る関数と変換する関数を、受け渡す型を確認しながら組み合わせられます。"
+      },
+      "caution": "型の情報は実行時に消えます。外から届いた値は別に検査しましょう。",
+      "project": {
+        "title": "状態別にタスクを数える",
+        "input": "「買い物・未着手」「掃除・完了」「読書・未着手」",
+        "goal": "未着手2件、完了1件と表示し、定義にない状態を書くと型エラーになれば完成です。",
+        "resource": "TypeScript 公式入門（英語）",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      }
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "summary": "既存のJava資産を生かしながら、規模の大きなサービスを育てられます。",
+      "profile": {
+        "automation": 0.4,
+        "analysis": 0.6,
+        "browser": 0.2,
+        "server": 1,
+        "ios": 0.1,
+        "android": 0.7,
+        "game": 0.5,
+        "graphics": 0.3,
+        "systems": 0.3,
+        "symbols": 0.4,
+        "functional": 0.5,
+        "interactive": 0.5,
+        "types": 0.8,
+        "safety": 0.8,
+        "speed": 0.8,
+        "layout": 0.3,
+        "refactor": 1,
+        "jvm": 1,
+        "binary": 0.4,
+        "syntax": 0.1
+      },
+      "reasons": {
+        "jvm": "すでにあるJavaのクラスやテストを同じ開発環境で使い続けられます。",
+        "server": "Spring などを使うと、リクエストの受付とデータ保存を分けて実装できます。",
+        "refactor": "IDE の名前変更や使用箇所の検索で、多くのファイルにまたがる変更を追えます。",
+        "types": "引数や戻り値の型を決めておくと、呼び出し側の間違いをコンパイル時に見つけられます。"
+      },
+      "caution": "最初から大きな枠組みを導入すると処理の流れが隠れます。小さなクラス一つから始めましょう。",
+      "project": {
+        "title": "図書室の貸出記録を管理する",
+        "input": "「貸出 A01」「貸出 A01」「返却 A01」",
+        "goal": "二度目の貸出だけを断り、返却後にはA01が貸出可能と表示されれば完成です。",
+        "resource": "Dev.java のチュートリアル（英語）",
+        "url": "https://dev.java/learn/"
+      }
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "summary": "Unity の画面とコードを行き来して、ゲームの遊び心地を調整できます。",
+      "profile": {
+        "automation": 0.5,
+        "analysis": 0.5,
+        "browser": 0.5,
+        "server": 0.9,
+        "ios": 0.6,
+        "android": 0.6,
+        "game": 1,
+        "graphics": 0.7,
+        "systems": 0.4,
+        "symbols": 0.4,
+        "functional": 0.7,
+        "interactive": 0.5,
+        "types": 0.9,
+        "safety": 0.8,
+        "speed": 0.8,
+        "layout": 0.5,
+        "refactor": 0.9,
+        "jvm": 0.1,
+        "binary": 0.7,
+        "syntax": 0.2
+      },
+      "reasons": {
+        "game": "Unity で配置したキャラクターに C# の処理を付け、動きや当たり判定をすぐに試せます。",
+        "graphics": "Unity のメッシュをコードから編集し、頂点の位置と見え方の関係を試せます。",
+        "server": "ASP.NET Core で小さな受付処理から Web サービスを組み立てられます。",
+        "refactor": ".NET の開発ツールで、複数のプロジェクトをまたいだ参照を追えます。",
+        "functional": "LINQ で絞り込みや集計を順につなぎ、ゲームの表示処理から分離できます。"
+      },
+      "caution": "Unity と通常の .NET では使える機能に差があります。使う環境の対応バージョンを確認しましょう。",
+      "project": {
+        "title": "コイン集めの得点を計算する",
+        "input": "金、銀、銀、金（順に1枚ずつ取得）",
+        "goal": "金は5点、銀は1点として、取得のたびに得点が変わり最後に12点を表示できれば完成です。",
+        "resource": "Microsoft Learn の C# 入門",
+        "url": "https://learn.microsoft.com/ja-jp/dotnet/csharp/tour-of-csharp/tutorials/"
+      }
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "summary": "3D描画の計算からメモリの使い方まで細かく調整できます。",
+      "profile": {
+        "automation": 0.3,
+        "analysis": 0.6,
+        "browser": 0.3,
+        "server": 0.6,
+        "ios": 0.4,
+        "android": 0.5,
+        "game": 0.9,
+        "graphics": 1,
+        "systems": 1,
+        "symbols": 0.4,
+        "functional": 0.5,
+        "interactive": 0.2,
+        "types": 0.8,
+        "safety": 0.2,
+        "speed": 1,
+        "layout": 1,
+        "refactor": 0.7,
+        "jvm": 0.2,
+        "binary": 0.8,
+        "syntax": 0.5
+      },
+      "reasons": {
+        "graphics": "描画用のライブラリに頂点データを渡し、座標の変換から表示までを段階的に組み立てられます。",
+        "layout": "構造体や連続した配列で、座標の並べ方やメモリの使い方を設計できます。",
+        "speed": "コピーする範囲や計算の順番を変え、処理時間を比べられます。",
+        "game": "ゲームエンジンの内部に近い部分まで手を入れ、描画や物理計算を調整できます。",
+        "systems": "機器が扱うバイト列や OS の機能に直接触れるコードを書けます。"
+      },
+      "caution": "参照先が先に消えると不具合の原因になります。まずは vector など、後片付けを任せられる道具を使いましょう。",
+      "project": {
+        "title": "点の重心と、そこから最も遠い点を探す",
+        "input": "座標の一覧 (0, 0), (3, 0), (0, 6)",
+        "goal": "座標を読み込み、重心 (1, 2) と最も遠い点 (0, 6) を表示できたら完成です。",
+        "resource": "Microsoft Learn の標準 C++ 入門",
+        "url": "https://learn.microsoft.com/ja-jp/cpp/windows/walkthrough-creating-a-standard-cpp-program-cpp?view=msvc-170"
+      }
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "summary": "機器に近い処理を、メモリの扱いを検査しながら書けます。",
+      "profile": {
+        "automation": 0.5,
+        "analysis": 0.5,
+        "browser": 0.4,
+        "server": 0.8,
+        "ios": 0.3,
+        "android": 0.3,
+        "game": 0.6,
+        "graphics": 0.8,
+        "systems": 1,
+        "symbols": 0.5,
+        "functional": 0.8,
+        "interactive": 0.2,
+        "types": 1,
+        "safety": 1,
+        "speed": 1,
+        "layout": 0.9,
+        "refactor": 0.8,
+        "jvm": 0.1,
+        "binary": 0.9,
+        "syntax": 0.8
+      },
+      "reasons": {
+        "safety": "所有権と借用の検査で、解放後の参照や同時書き込みの危険を安全な Rust コードで防げます。",
+        "systems": "基本ソフトに近い処理でも、データをどこまで使えるかをコンパイラと確認できます。",
+        "types": "失敗する可能性を Result という型で表せるので、正常な値と区別して処理できます。",
+        "speed": "データをコピーせずに借りる方法を選び、実行時の負担を抑えられます。",
+        "layout": "連続したメモリに値を置く Vec などを使い、確保する容量を指定できます。",
+        "binary": "Cargo でビルドして、小さなコマンドを実行ファイルにまとめられます。",
+        "syntax": "マクロを使うと、繰り返すコードに自分で短い書き方を用意できます。"
+      },
+      "caution": "所有権のエラーに出会ったら、値を持つ処理と一時的に借りる処理を紙に書き分けてみましょう。",
+      "project": {
+        "title": "壊れた行に強い数値集計ツールを作る",
+        "input": "12、abc、8（1行に1件）",
+        "goal": "数値でない行で停止せず、「合計20、読み飛ばし1件」と報告できれば完成です。",
+        "resource": "The Rust Programming Language（英語）",
+        "url": "https://doc.rust-lang.org/book/"
+      }
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "summary": "小さなWebサーバーや、配りやすいコマンドを作れます。",
+      "profile": {
+        "automation": 0.7,
+        "analysis": 0.4,
+        "browser": 0.2,
+        "server": 1,
+        "ios": 0.2,
+        "android": 0.2,
+        "game": 0.4,
+        "graphics": 0.3,
+        "systems": 0.7,
+        "symbols": 0.3,
+        "functional": 0.4,
+        "interactive": 0.2,
+        "types": 0.8,
+        "safety": 0.8,
+        "speed": 0.8,
+        "layout": 0.6,
+        "refactor": 0.8,
+        "jvm": 0.1,
+        "binary": 1,
+        "syntax": 0.1
+      },
+      "reasons": {
+        "server": "標準の net/http だけで、リクエストに応じて値を返すサーバーを書けます。",
+        "binary": "標準機能だけで作ったコマンドは、配布先に合わせて一つの実行ファイルにできます。",
+        "automation": "ファイルを処理する道具を作り、Go が入っていない端末にも配れます。",
+        "speed": "複数の処理を並行して動かし、待ち時間を減らす工夫を試せます。",
+        "systems": "標準パッケージでファイルやネットワーク接続を直接扱えます。"
+      },
+      "caution": "並行処理を増やす前に、エラーが出たときの終了方法を決めておきましょう。",
+      "project": {
+        "title": "時刻を返す小さなサーバーを作る",
+        "input": "ブラウザから /time?city=tokyo にアクセス",
+        "goal": "東京の現在時刻を返し、未対応の都市を指定すると案内文を返せば完成です。",
+        "resource": "A Tour of Go（英語）",
+        "url": "https://go.dev/tour/"
+      }
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "summary": "Apple の開発環境で、iPhone の画面と動きを組み立てられます。",
+      "profile": {
+        "automation": 0.5,
+        "analysis": 0.3,
+        "browser": 0.1,
+        "server": 0.5,
+        "ios": 1,
+        "android": 0.1,
+        "game": 0.6,
+        "graphics": 0.7,
+        "systems": 0.6,
+        "symbols": 0.3,
+        "functional": 0.7,
+        "interactive": 0.7,
+        "types": 0.9,
+        "safety": 0.9,
+        "speed": 0.8,
+        "layout": 0.6,
+        "refactor": 0.8,
+        "jvm": 0.1,
+        "binary": 0.5,
+        "syntax": 0.6
+      },
+      "reasons": {
+        "ios": "Apple の Xcode と SwiftUI を使い、iPhone 向けの画面をプレビューしながら作れます。",
+        "graphics": "Apple の Metal と組み合わせ、立体の描画に必要なデータを用意できます。",
+        "interactive": "Playground で短い処理を試してから、アプリの部品として使えます。",
+        "types": "値がないかもしれない場所を Optional で表し、取り出す前に扱い方を決められます。"
+      },
+      "caution": "iPhone 本体で試す前に、手元の Mac で使える Xcode と対応する OS を確認しましょう。",
+      "project": {
+        "title": "水分補給を記録する画面を作る",
+        "input": "「1杯追加」を3回、「リセット」を1回タップ",
+        "goal": "表示が0杯から3杯まで増え、リセットで0杯に戻れば完成です。",
+        "resource": "Apple の SwiftUI チュートリアル（英語）",
+        "url": "https://developer.apple.com/tutorials/swiftui"
+      }
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "summary": "Android の画面を作りながら、Java の部品も使えます。",
+      "profile": {
+        "automation": 0.5,
+        "analysis": 0.5,
+        "browser": 0.4,
+        "server": 0.8,
+        "ios": 0.5,
+        "android": 1,
+        "game": 0.5,
+        "graphics": 0.4,
+        "systems": 0.3,
+        "symbols": 0.4,
+        "functional": 0.8,
+        "interactive": 0.6,
+        "types": 0.9,
+        "safety": 0.8,
+        "speed": 0.7,
+        "layout": 0.3,
+        "refactor": 0.9,
+        "jvm": 0.95,
+        "binary": 0.4,
+        "syntax": 0.6
+      },
+      "reasons": {
+        "android": "Android Studio と Jetpack Compose を使い、Android 端末でタップに反応する画面を作れます。",
+        "jvm": "Java で書かれた既存のクラスを Kotlin から呼び出せるので、機能単位で導入できます。",
+        "types": "値が空になり得る場所を型で区別し、使う前に処理の漏れを確かめられます。",
+        "functional": "リストの絞り込みや変換をつないで、画面に表示する項目を組み立てられます。",
+        "refactor": "Android Studio の参照検索や名前変更を使い、複数の画面にまたがる変更を追えます。"
+      },
+      "caution": "画面の再作成で入力を失わないように、何をどこに保存するかを先に決めましょう。",
+      "project": {
+        "title": "買い物リストに絞り込みを付ける",
+        "input": "牛乳、パン、りんごを登録してパンを購入済みにする",
+        "goal": "「未購入のみ」で2件に絞れ、解除すると3件に戻れば完成です。",
+        "resource": "Android Developers の Compose 入門",
+        "url": "https://developer.android.com/courses/android-basics-compose/course?hl=ja"
+      }
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "summary": "計算と入出力を型で分け、小さな関数を組み合わせられます。",
+      "profile": {
+        "automation": 0.4,
+        "analysis": 0.5,
+        "browser": 0.2,
+        "server": 0.6,
+        "ios": 0.1,
+        "android": 0.1,
+        "game": 0.3,
+        "graphics": 0.3,
+        "systems": 0.4,
+        "symbols": 1,
+        "functional": 1,
+        "interactive": 0.8,
+        "types": 1,
+        "safety": 0.9,
+        "speed": 0.6,
+        "layout": 0.3,
+        "refactor": 0.7,
+        "jvm": 0.1,
+        "binary": 0.7,
+        "syntax": 0.6
+      },
+      "reasons": {
+        "functional": "ファイルを読む部分を IO という型で示し、値を計算する関数と分けて組み立てられます。",
+        "types": "関数の入力と出力がつながるかを、実行前に確かめられます。",
+        "symbols": "数式を木の形で表し、足し算や掛け算など形ごとに変換の規則を書けます。",
+        "interactive": "対話環境 GHCi に関数を読み込み、途中の値や型を確認できます。"
+      },
+      "caution": "式は値が必要になってから計算されることがあります。小さな例を GHCi で観察しましょう。",
+      "project": {
+        "title": "木で表した足し算と掛け算を簡約する",
+        "input": "Add (Mul (Var \"x\") (Num 1)) (Num 0)",
+        "goal": "式の枝を順にたどり、1を掛ける部分と0を足す部分を取り除いて x を表示できたら完成です。",
+        "resource": "GHCup の Haskell 入門（英語）",
+        "url": "https://www.haskell.org/ghcup/steps/"
+      }
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "summary": "Java のライブラリと関数型の書き方を組み合わせてデータを加工できます。",
+      "profile": {
+        "automation": 0.4,
+        "analysis": 0.9,
+        "browser": 0.4,
+        "server": 0.8,
+        "ios": 0.1,
+        "android": 0.3,
+        "game": 0.3,
+        "graphics": 0.2,
+        "systems": 0.2,
+        "symbols": 0.7,
+        "functional": 0.9,
+        "interactive": 0.8,
+        "types": 0.9,
+        "safety": 0.8,
+        "speed": 0.7,
+        "layout": 0.3,
+        "refactor": 0.8,
+        "jvm": 1,
+        "binary": 0.4,
+        "syntax": 0.8
+      },
+      "reasons": {
+        "analysis": "注文の一覧を月ごとにグループ分けし、グループごとの合計を関数で表せます。",
+        "jvm": "Java の日時や数値のライブラリを Scala のコレクション操作から直接使えます。",
+        "functional": "元の一覧を残しながら、絞り込みや変換を関数でつなげられます。",
+        "syntax": "拡張メソッドで、対象のデータに合った読みやすい操作を追加できます。",
+        "types": "選択肢を型でまとめておくと、場合分けの漏れを実行前に確認できます。",
+        "interactive": "Scala の対話環境で、データを変換する式を一段階ずつ試せます。"
+      },
+      "caution": "Scala 2 と 3 で書き方が変わる箇所があります。まずは Scala 3 用の例で試しましょう。",
+      "project": {
+        "title": "Java の日時ライブラリで注文を月別集計する",
+        "input": "2026-04-03 500 ／ 2026-04-20 300 ／ 2026-05-01 200",
+        "goal": "java.time で日付を読み取り、4月800円、5月200円にまとめられたら完成です。",
+        "resource": "Scala 3 Book（英語）",
+        "url": "https://docs.scala-lang.org/scala3/book/introduction.html"
+      }
+    },
+    {
+      "id": "common-lisp",
+      "name": "Common Lisp",
+      "summary": "対話環境で式を組み替え、自分用の構文を作れます。",
+      "profile": {
+        "automation": 0.6,
+        "analysis": 0.4,
+        "browser": 0.1,
+        "server": 0.5,
+        "ios": 0.1,
+        "android": 0.1,
+        "game": 0.4,
+        "graphics": 0.3,
+        "systems": 0.4,
+        "symbols": 1,
+        "functional": 0.7,
+        "interactive": 1,
+        "types": 0.3,
+        "safety": 0.7,
+        "speed": 0.7,
+        "layout": 0.4,
+        "refactor": 0.5,
+        "jvm": 0.1,
+        "binary": 0.6,
+        "syntax": 1
+      },
+      "reasons": {
+        "syntax": "繰り返す書き方をマクロにまとめ、自分の作業に合う構文を定義できます。",
+        "interactive": "対話環境でデータを残したまま関数を再定義し、変更をすぐに試せます。",
+        "symbols": "プログラムの式自体をリストとして扱い、記号の並びを変換できます。",
+        "functional": "関数を値として渡し、リストの各要素に同じ変換を適用できます。"
+      },
+      "caution": "マクロで同じ式を何度も実行しないよう、展開後の形を macroexpand-1 で確かめましょう。",
+      "project": {
+        "title": "式と答えを一緒に表示するマクロを作る",
+        "input": "対話環境で (show (+ 2 3)) を実行",
+        "goal": "元の式 (+ 2 3) と答えの 5 を表示し、式の計算が一度だけ行われれば完成です。",
+        "resource": "Common-Lisp.net の入門ガイド（英語）",
+        "url": "https://www.common-lisp.net/downloads"
+      }
+    }
+  ]
+}
