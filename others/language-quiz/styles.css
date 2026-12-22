@@ -264,7 +264,7 @@ dt { font-weight: 700; }
 .edition, .byline { font-size: .87rem; margin-top: 6px; }
 .why { padding-top: 18px; font-size: .96rem; }
 .book dl, .book a { font-size: .9rem; }
-.book .actions { margin-top: auto; }
+.book a { align-self: flex-start; margin-top: auto; }
 .external { display: inline-flex; align-items: center; min-height: 44px; }
 .end { margin-top: 36px; justify-content: center; }
 @media (hover: hover) {

@@ -20,15 +20,6 @@ export function renderBooks(section, catalog, id, retry) {
     for (const { bookId, role, why, when } of recommendations[id]) {
         const book = books[bookId];
         const card = element("article", "book");
-        const links = element("div", "actions");
-        links.append(link("出版社で見る ↗", book.publisherUrl));
-        const url = getAmazonUrl(book, amazon);
-        if (url) {
-            hasAds = true;
-            const ad = link("Amazon.co.jpで見る（広告）", url);
-            ad.rel = "sponsored nofollow noopener";
-            links.append(ad);
-        }
         card.append(
             element("span", "eyebrow", roles[role]),
             element("h3", "", book.title),
@@ -36,8 +27,14 @@ export function renderBooks(section, catalog, id, retry) {
             element("p", "byline", book.authors.join("、") + " 著 ／ " + book.publisher),
             element("p", "why", why),
             descriptions([["前提知識", book.prerequisite], ["読む時期", when]]),
-            links,
         );
+        const url = getAmazonUrl(book, amazon);
+        if (url) {
+            hasAds = true;
+            const ad = link("Amazon.co.jpで見る", url);
+            ad.rel = "sponsored nofollow noopener";
+            card.append(ad);
+        }
         list.append(card);
     }
     if (hasAds) {

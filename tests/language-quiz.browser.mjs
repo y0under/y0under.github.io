@@ -132,7 +132,8 @@ try {
     assert.equal(new Set(titles).size, 3);
     assert.equal(await find('a[href*="amazon"]').count(), 0);
     assert.equal(await find(".ad-info").count(), 0);
-    assert.equal(await find(".book .external").count(), 3);
+    assert.equal(await find(".book a").count(), 0);
+    assert.ok((await find(".book .byline").first().innerText()).includes(noAds.books["python-intro"].publisher));
     await checkWidth();
     done("100 questions, resume at 37, 99 locked, edit #100, result and 3 books");
 
@@ -152,6 +153,8 @@ try {
     assert.equal(await find(".result h1").innerText(), "Python");
     assert.equal(await find(".reasoning").innerText(), resultText);
     assert.equal(await find(".ad-info").count(), 2);
+    assert.match(await find(".ad-info").first().innerText(), /^広告｜/);
+    assert.deepEqual(await find(".book a").allTextContents(), ["Amazon.co.jpで見る"]);
     assert.ok(await find("#disclosure").isVisible());
     assert.match(await find("#disclosure").innerText(), /テスト運営/);
     assert.equal(await find("a[rel~=sponsored]").getAttribute("rel"), "sponsored nofollow noopener");
