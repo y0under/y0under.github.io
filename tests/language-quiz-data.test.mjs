@@ -64,6 +64,13 @@ test("leading zero is preserved, checked manual links take precedence", () => {
     }
 });
 
+test("two different books cannot share the same Amazon product", () => {
+    const copy = { ...book, manualUrl: `https://www.amazon.co.jp/dp/${book.asin}?tag=test-22` };
+    const errors = advertisingErrors({ amazon, books: { intro: book, depth: copy } });
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /depth: intro と ASIN 0123456AB9 が重複/);
+});
+
 test("untrusted or mismatched links suppress just that ad and report a reason", () => {
     const domain = "https://www.amazon.co.jp";
     const product = "/dp/0123456AB9?tag=test-22";

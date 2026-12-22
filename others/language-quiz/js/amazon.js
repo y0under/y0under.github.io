@@ -54,11 +54,18 @@ export function getAmazonUrl(book, amazon) {
 // Keep advertising errors separate from bibliographic validation.
 export function advertisingErrors({ amazon, books }) {
     const errors = [];
+    const byAsin = new Map();
     if (amazon?.enabled && !disclosureText(amazon)) errors.push("広告ID、運営者名、開示文を確認してください");
     for (const [id, book] of Object.entries(books)) {
         if (book.asin === null && book.verifiedOn === null && book.manualUrl == null) continue;
         const { error } = checkProduct(book, amazon ?? {});
-        if (error) errors.push(`${id}: ${error}`);
+        if (error) {
+            errors.push(`${id}: ${error}`);
+        } else if (byAsin.has(book.asin)) {
+            errors.push(`${id}: ${byAsin.get(book.asin)} と ASIN ${book.asin} が重複しています`);
+        } else {
+            byAsin.set(book.asin, id);
+        }
     }
     return errors;
 }
