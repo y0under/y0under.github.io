@@ -173,10 +173,12 @@ node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/i
 
 ### 公開と任意のAmazon広告
 
-初期設定では広告を無効にし、39冊ともASINと確認日は未設定です。無料の診断、推薦理由、制作課題、書籍の解説を中心に運営してください。公開前に [GitHub Pages の制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits) と [GitHub での広告に関する規定](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-github-での広告) を確認します。広告収益や商取引の促進を主目的にする場合は、用途に合うホスティング先を選びます。独自ドメインだけではホストの利用条件は変わりません。
+広告設定は有効で、公開用IDと運営者名を設定済みです。書籍ごとに確認済みのASINと確認日が揃うと広告リンクが表示されます。`node tools/check-language-quiz.mjs` で設定の状態とリンク表示対象の冊数を確認できます。
+
+無料の診断、推薦理由、制作課題、書籍の解説を中心に運営してください。公開前に [GitHub Pages の制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits) と [GitHub での広告に関する規定](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-github-での広告) を確認します。広告収益や商取引の促進を主目的にする場合は、用途に合うホスティング先を選びます。独自ドメインだけではホストの条件は変わりません。
 
 1. 広告を使う場合、実際の公開URLを Amazon アソシエイト側の登録サイトに反映します。ドメインやパスの変更時も見直してください。[運営規約](https://affiliate.amazon.co.jp/help/operating/agreement) と [申請の審査](https://affiliate.amazon.co.jp/help/node/topic/G7MJTPEP9NC3YKMG) で掲載可否や申請要件を確認します。この診断1ページで審査に通る保証はありません。
-2. `amazon.enabled` はまだ `false` にしておきます。`operatorName` に公開用の運営者名、`associateTag` に発行された公開リンク用IDを入力し、[開示の案内](https://affiliate.amazon.co.jp/help/node/topic/GHQNZAU6669EZS98) とプライバシー表示を確認します。`disclosure` の `{operatorName}` は表示時に置換されます。規約の文言が変わった場合は `js/amazon.js` の検証条件とテストも見直します。公開JSONに秘密鍵や認証情報を置かないでください。
+2. 運営者やIDを変更するときは一度 `amazon.enabled` を `false` にします。`operatorName` に公開用の運営者名、`associateTag` に発行された公開リンク用IDを入力し、[開示の案内](https://affiliate.amazon.co.jp/help/node/topic/GHQNZAU6669EZS98) とプライバシー表示を確認します。`disclosure` の `{operatorName}` は表示時に置換されます。規約の文言が変わった場合は `js/amazon.js` の検証条件とテストも見直します。公開JSONに秘密鍵や認証情報を置かないでください。
 3. 各商品の Amazon.co.jp 商品詳細ページで書名・版・紙か電子かを人が照合します。確認できた本だけ `asin` に半角英大文字と数字で10文字の文字列を、`verifiedOn` に確認日を `YYYY-MM-DD` で入れます。先頭の0を保持し、ISBNからの推測はしません。
 4. 通常は `manualUrl` を `null` にして [テキストリンクの形式](https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC) で自動生成します。個別指定にはリンク作成ツールの長い商品URLを使えます。HTTPS、厳密に `www.amazon.co.jp`、認証情報・非標準ポートなし、`dp/` または `gp/product/` 直後のASINが一致し、設定したIDの `tag` が1個のURLに限ります。短縮・転送URLは使えません。手動URLが不正な場合はその本の広告だけが消えます。検証コマンドに書籍IDと原因が出ます。
 5. `amazon.enabled` を `true` にして上記の検証・テスト・ビルドを再実行します。ローカルで書籍欄の広告表示、運営者名、リンク先と `rel` 属性を確認します。広告リンクは結果画面の書籍欄だけに表示します。診断の全画面とサイトのトップ、Others、Articles のフッターにも開示文が表示されます。実広告はテストでクリックしません。停止するには `enabled` を `false` に戻します。

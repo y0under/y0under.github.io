@@ -1,8 +1,8 @@
 {
   "amazon": {
-    "enabled": false,
-    "associateTag": "",
-    "operatorName": "",
+    "enabled": true,
+    "associateTag": "ynattu003-22",
+    "operatorName": "y0_",
     "disclosure": "Amazon のアソシエイトとして、{operatorName}は適格販売により収入を得ています。"
   },
   "books": {
