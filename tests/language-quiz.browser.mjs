@@ -10,6 +10,7 @@ const key = "language-quiz:/project/others/language-quiz/";
 const site = new URL("../_site/", import.meta.url);
 const read = file => JSON.parse(readFileSync(new URL("others/language-quiz/data/" + file + ".json", site)));
 const { questions } = read("questions");
+const candidates = read("languages").languages.map(language => language.name);
 const noAds = read("recommendations");
 noAds.amazon.enabled = false;
 const testCatalog = structuredClone(noAds);
@@ -52,6 +53,10 @@ const checkWidth = async () => {
         .filter(b => b.offsetHeight > 0 && b.offsetHeight < 44).map(b => b.textContent)), []);
 };
 const books = () => find(".book h3").allTextContents();
+async function checkNoLanguageNames() {
+    const text = await find("body").innerText();
+    for (const name of candidates) assert.ok(!text.includes(name), `Premature language name: ${name}`);
+}
 const done = label => console.log("✓", label);
 
 try {
@@ -68,8 +73,10 @@ try {
     await find('a[href="../others/language-quiz/"]').click();
     await find("#start:enabled").waitFor();
     await checkWidth();
+    await checkNoLanguageNames();
     await press("診断方法");
     await find("#method[open]").waitFor();
+    await checkNoLanguageNames();
     await page.keyboard.press("Escape");
     await press("プライバシー");
     await press("閉じる");
@@ -97,6 +104,7 @@ try {
     done("tap twice, key repeat, keyboard focus, back and change");
 
     for (let i = 2; i < 99; i++) {
+        if (i >= 85 && i < 90) await checkNoLanguageNames();
         if (i === 9) assert.match(await find(".next-chapter").innerText(), /Web/);
         if (i === 37) {
             await page.reload();
@@ -114,6 +122,7 @@ try {
         await answer(i < 10 ? (questions[i].direction === 1 ? 4 : 0) : 5);
     }
     await press("回答一覧");
+    await checkNoLanguageNames();
     assert.ok(await button("結果を見る →").isDisabled());
     assert.equal(Object.keys((await saved()).answers).length, 99);
     await checkWidth();
@@ -192,7 +201,7 @@ try {
     assert.equal(await saved(), null);
     assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const [axis, expected, runner] of [[null, "Python", ""], ["jvm", "Java", "Scala"]]) {
+    for (const [axis, expected, runner] of [[null, "Python", ""], ["interop", "Java", "C#"]]) {
         const answers = Object.fromEntries(questions.map(q => [q.id, q.axis === axis ? q.direction * 2 : null]));
         await put(JSON.stringify({ ...complete, answers }));
         await page.reload();
@@ -215,6 +224,21 @@ try {
     assert.equal(await saved(), null);
     assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
     done("all unknown, close runner, privacy controls and 390px results");
+    await put(JSON.stringify({ ...complete, questionVersion: 1, scoreVersion: 1 }));
+    await page.reload();
+    await button("未回答の設問へ").waitFor();
+    assert.match(await find("#notice").innerText(), /第86〜90問/);
+    assert.equal(await find("progress").getAttribute("value"), "95");
+    assert.ok(await button("結果を見る →").isDisabled());
+    await press("未回答の設問へ");
+    for (let n = 86; n <= 90; n++) {
+        assert.ok((await find("h1.question").innerText()).includes(`第${n}問`));
+        await answer(5);
+    }
+    assert.deepEqual((await saved()).answers, complete.answers);
+    await press("結果を見る →");
+    assert.equal(await find(".result h1").innerText(), "Python");
+    done("no language names before results, 95 saved answers restored from v1");
     for (const raw of ["{", JSON.stringify({ ...complete, scoreVersion: 0 })]) {
         await put(raw);
         await page.reload();

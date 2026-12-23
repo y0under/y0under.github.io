@@ -160,7 +160,8 @@ node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/i
 
 同じブラウザの `localStorage` に `language-quiz:<診断のディレクトリパス>` というキーで、設問版・採点版・設問ID別の回答・現在位置・表示画面・見直し中かどうかを記録します。中立は `0`、わからないは `null`、未回答はキーなしです。再読み込みで画面を復元します。「中断して開始画面へ」を選ぶと「続きから」で再開できます。「プライバシー」の「回答を消去」は確認後にこの診断のキーだけを削除します。
 
-- [questions.json](others/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。回答の意味や設問IDを変えたら `version` を上げます。
+- [questions.json](others/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。具体的な言語名は結果画面で初めて表示し、設問では作りたいものや作業の好みを尋ねます。回答の意味や設問IDを変えたら `version` を上げます。
+- 設問版・採点版がともに1から2に変わるときは、[回答の復元処理](others/language-quiz/js/state.js) で第86〜90問だけを未回答に戻します。ほかの回答は引き継ぎます。
 - [languages.json](others/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](tests/language-quiz-score.test.mjs) を追加します。
 - **書籍と広告の変更は [recommendations.json](others/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
 

@@ -11,10 +11,12 @@ export function emptyState(questionVersion, scoreVersion) {
     return { questionVersion, scoreVersion, answers: {}, current: 0, screen: "home", editing: false };
 }
 
-export function restore(raw, initial, questions) {
+export function restore(raw, initial, questions, onRevision = () => {}) {
     if (raw === null) return initial;
     const saved = JSON.parse(raw);
-    if (saved?.questionVersion !== initial.questionVersion || saved.scoreVersion !== initial.scoreVersion) {
+    const fromV1 = saved?.questionVersion === 1 && saved.scoreVersion === 1
+        && initial.questionVersion === 2 && initial.scoreVersion === 2;
+    if (!fromV1 && (saved?.questionVersion !== initial.questionVersion || saved.scoreVersion !== initial.scoreVersion)) {
         throw new Error("診断が更新されたため、前のバージョンの回答は復元できません。");
     }
     const { answers, current, screen, editing } = saved;
@@ -25,6 +27,19 @@ export function restore(raw, initial, questions) {
         || typeof editing !== "boolean" || !["home", "question", "review", "result"].includes(screen)
         || (screen === "result" && Object.keys(answers).length !== questions.length)) {
         throw new Error("保存された回答を復元できませんでした。新しく診断を始められます。");
+    }
+    // Only the five interop questions changed meaning between versions 1 and 2.
+    if (fromV1) {
+        const revised = questions.filter(q => q.axis === "interop" && Object.hasOwn(answers, q.id));
+        if (revised.length) {
+            for (const q of revised) delete answers[q.id];
+            onRevision("第86〜90問を更新しました。ほかの回答は引き継ぎました。未回答の設問から再開してください。");
+            return {
+                ...initial, answers,
+                current: questions.findIndex(q => !Object.hasOwn(answers, q.id)),
+                screen: screen === "home" ? "home" : "review",
+            };
+        }
     }
     return { ...initial, answers, current, screen, editing };
 }

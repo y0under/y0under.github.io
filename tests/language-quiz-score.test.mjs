@@ -15,7 +15,7 @@ const examples = {
     python: ["automation", "analysis"],
     javascript: ["browser"],
     typescript: ["browser", "types", "refactor"],
-    java: ["jvm", "refactor"],
+    java: ["interop", "refactor"],
     csharp: ["game"],
     cpp: ["graphics", "layout"],
     rust: ["systems", "safety"],
@@ -23,7 +23,7 @@ const examples = {
     swift: ["ios"],
     kotlin: ["android"],
     haskell: ["functional", "types", "symbols"],
-    scala: ["jvm", "functional", "analysis"],
+    scala: ["interop", "functional", "analysis"],
     "common-lisp": ["syntax", "interactive", "symbols"],
 };
 

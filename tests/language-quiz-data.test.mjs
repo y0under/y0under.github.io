@@ -15,6 +15,17 @@ test("question, profile, project, ISBN and three distinct works per language", (
     assert.deepEqual(advertisingErrors(catalog), []);
 });
 
+test("question text, hints and chapter labels do not name candidate languages", () => {
+    const text = [
+        ...quiz.questions.map(q => q.text),
+        ...Object.values(quiz.hints),
+        ...quiz.chapters.flatMap(chapter => [chapter.title, ...Object.values(chapter.axes)]),
+    ].join("\n").normalize("NFKC").toLowerCase();
+    for (const name of [...profiles.languages.map(language => language.name), "Lisp", "JVM"]) {
+        assert.ok(!text.includes(name.toLowerCase()), name);
+    }
+});
+
 test("bad data does not pass validation", () => {
     const bad = structuredClone(quiz);
     bad.questions[2].direction = 0;

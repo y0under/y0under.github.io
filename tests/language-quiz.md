@@ -1,6 +1,6 @@
 # プログラミング言語診断の採点メモと検証記録
 
-2026年12月22日にローカルで検証。起動と再検証のコマンドは [README](../README.md) にあります。
+2026年12月23日にローカルで検証。起動と再検証のコマンドは [README](../README.md) にあります。
 
 ## 採点の考え方
 
@@ -16,8 +16,14 @@
 | 作り始め方 | 入出力を型で分ける Haskell、変換をつなげる Scala | 実行中の環境で式を試しやすい Common Lisp と Python |
 | 間違いの防ぎ方 | 値の種類や場合分けを実行前に調べる Rust と Haskell | 解放後の利用や同時書き込みも検査できる Rust。自動管理のある言語と手動管理の比重が大きい言語も区別 |
 | 処理の効率 | ネイティブコードとコピーの制御を生かせる C++ と Rust | 連続した領域や構造体の配置を直接扱える C++ と Rust |
-| チーム開発 | 静的な参照検索と一括変更を使いやすい Java、TypeScript など | Java のクラス、テスト、実行環境を活用できる Java、Scala、Kotlin |
+| チーム開発 | 静的な参照検索と一括変更を使いやすい Java、TypeScript など | 同じアプリの中で異なる言語のコードやデータを組み合わせる手間 |
 | 配布と拡張 | 依存の少ないコマンドを単体配布しやすい Go と Rust | 式の変換を自分で定義できる Common Lisp のマクロ。Rust や Scala の構文拡張も考慮 |
+
+第86〜90問では、機能の追加、計算部品の再利用、テストの引き継ぎ、データの受け渡し、チーム内の言語統一を尋ねます。特定の言語をすでに使っているとは仮定しません。異なる言語の部品を組み合わせる軸（`interop`）では、次の目安で適合度を設定しました。
+
+- 1 は共通の実行環境で複数の言語の部品を直接使える場合です。[Kotlin と Java](https://kotlinlang.org/docs/java-to-kotlin-interop.html)、[Scala と Java](https://docs.scala-lang.org/scala3/book/interacting-with-java.html)、[C# などの .NET 言語](https://learn.microsoft.com/en-us/dotnet/standard/language-independence)が該当します。
+- 0.9 は特定の組み合わせで既存のコードを段階的に取り込める場合です。[JavaScript と TypeScript](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html)、[Swift と Objective-C](https://developer.apple.com/documentation/swift/importing-objective-c-into-swift)を想定しています。
+- 0.5 は、[Python の ctypes](https://docs.python.org/3/library/ctypes.html) のような外部関数を呼び出す仕組みや、データを変換する処理を介して連携する想定です。
 
 [採点処理](../others/language-quiz/js/score.js) では回答値に設問の向きを掛け、有効回答の平均を2で割った値を `x`、有効回答数を5で割った値を `c` とします。中立は有効、わからないは集計から外します。有効回答なしでは両方0です。
 
@@ -35,7 +41,7 @@
 | 自動化、データ分析 | Python | Python |
 | ブラウザの画面 | JavaScript | JavaScript |
 | ブラウザの画面、型検査、大規模な改修 | TypeScript | TypeScript |
-| Java資産、大規模な改修 | Java | Java |
+| 異なる言語の連携、大規模な改修 | Java | Java |
 | ゲーム制作 | C# | C# |
 | 3D描画、メモリ配置 | C++ | C++ |
 | OSに近い処理、メモリ安全性 | Rust | Rust |
@@ -43,7 +49,7 @@
 | iPhone向け開発 | Swift | Swift |
 | Android向け開発 | Kotlin | Kotlin |
 | 関数の合成と副作用の分離、型検査、記号変換 | Haskell | Haskell |
-| Java資産、関数の合成と副作用の分離、データ分析 | Scala | Scala |
+| 異なる言語の連携、関数の合成と副作用の分離、データ分析 | Scala | Scala |
 | 独自構文、対話的な試行、記号変換 | Common Lisp | Common Lisp |
 
 ## 検証結果
@@ -51,10 +57,11 @@
 | 環境・方法 | 確認した結果 |
 |---|---|
 | Node.js 26.13.1、`node tools/check-language-quiz.mjs` | 10章、100問、20軸、13言語、39冊の整合性とISBN-13のチェックディジットを確認。広告設定のエラーなし。 |
-| `make test` | 50件合格。既存24件と診断26件。上記の例、全中立、全不明、逆向き、回答変更、片群だけの採点、同点・僅差、寄与の順、保存データ、書誌・広告の異常系、書籍間のASIN重複を含む。 |
+| `make test` | 52件合格。既存24件と診断28件。上記の例、全中立、全不明、逆向き、回答変更、片群だけの採点、同点・僅差、寄与の順、設問中の言語名の検出、旧版の回答の引き継ぎ、書誌・広告の異常系、書籍間のASIN重複を含む。 |
 | `make build` | Jekyll の safe モードで成功。配信先のHTML、CSS、SVG、ES Modules、JSONと記事一覧を確認。`tests/` と `tools/` は生成対象外。 |
 | Chrome 159.0.8154.113、Playwright Core 1.66.0 | [ブラウザテスト](language-quiz.browser.mjs) でビルド出力を `/project/` 配下に割り当てた。320px、390px、1360px幅で横スクロールなし。表示中のボタン高は44px以上。Others と Articles の両方から遷移。 |
 | 100問の通し操作 | タッチ連打と Enter 長押しで二重回答なし。Tab、Enter、Esc、戻る、修正、章末案内、37問での再開と消去取消、99問時の結果ボタン無効、100問目の修正、結果、再診断と回答消去を確認。別キーは維持。 |
+| 結果を見る前の表示と旧版からの再開 | 開始画面・診断方法・設問・見直しで候補の言語名を表示しないことを確認。旧版で全問回答済みの場合は95件を引き継ぎ、第86〜90問を回答して結果を表示できた。 |
 | 結果と障害復帰 | 全不明時の案内、同点時の次点と一般的な特徴、コピーする3行を確認。破損・版違い・保存拒否から継続できた。言語と書籍の読込失敗を別々に再現。書籍だけの失敗では課題と結果が残り、再試行で書籍も復帰。 |
 | 広告と通信 | 架空の設定で広告の有無による言語、理由、書籍順の一致、開示文、リンク属性を確認。未設定ID・運営者・ASIN、不正な日付、先頭0、自動生成、手動優先、tag不一致・重複、偽ホスト、短縮URL等は単体テストで確認。ブラウザテストで外部リクエスト0件。 |
 | Python HTTP サーバー | `_site/` を 127.0.0.1 で配信。開始画面、設問、見直し、結果のレイアウトを確認。13例とも期待した言語と3冊を表示。 |

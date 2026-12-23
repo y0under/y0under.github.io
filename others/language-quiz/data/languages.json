@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "languages": [
     {
       "id": "python",
@@ -23,7 +23,7 @@
         "speed": 0.3,
         "layout": 0.1,
         "refactor": 0.5,
-        "jvm": 0.1,
+        "interop": 0.5,
         "binary": 0.3,
         "syntax": 0.2
       },
@@ -65,7 +65,7 @@
         "speed": 0.5,
         "layout": 0.2,
         "refactor": 0.4,
-        "jvm": 0.1,
+        "interop": 0.9,
         "binary": 0.3,
         "syntax": 0.1
       },
@@ -73,7 +73,8 @@
         "browser": "ページのボタンや入力欄を直接操作でき、ブラウザだけで動きを確かめられます。",
         "interactive": "ブラウザの開発者ツールで、表示中のページに対して一行ずつ実行できます。",
         "game": "Canvas に絵を描き、キー操作に合わせて動かすゲームを配れます。",
-        "automation": "Node.js でファイルを読み書きし、画面と同じ言語で繰り返し作業を減らせます。"
+        "automation": "Node.js でファイルを読み書きし、画面と同じ言語で繰り返し作業を減らせます。",
+        "interop": "既存の画面に、TypeScript から変換した部品を少しずつ組み込めます。"
       },
       "caution": "クリックに応じて動く処理と、後から完了する通信の順序を分けて考えましょう。",
       "project": {
@@ -106,7 +107,7 @@
         "speed": 0.5,
         "layout": 0.2,
         "refactor": 1,
-        "jvm": 0.1,
+        "interop": 0.9,
         "binary": 0.3,
         "syntax": 0.2
       },
@@ -115,7 +116,8 @@
         "types": "文字列と数値の取り違えや、値がない場合の扱いをエディタで確認できます。",
         "refactor": "型をたどって、部品の名前を変えたときに直すべき画面を探せます。",
         "server": "画面とサーバーで同じ注文データの型を共有できます。",
-        "functional": "配列を絞る関数と変換する関数を、受け渡す型を確認しながら組み合わせられます。"
+        "functional": "配列を絞る関数と変換する関数を、受け渡す型を確認しながら組み合わせられます。",
+        "interop": "JavaScript で書いた部品を使い続けながら、新しい機能から型の検査を取り入れられます。"
       },
       "caution": "型の情報は実行時に消えます。外から届いた値は別に検査しましょう。",
       "project": {
@@ -129,7 +131,7 @@
     {
       "id": "java",
       "name": "Java",
-      "summary": "既存のJava資産を生かしながら、規模の大きなサービスを育てられます。",
+      "summary": "チームで担当を分け、規模の大きなサービスに少しずつ機能を追加できます。",
       "profile": {
         "automation": 0.4,
         "analysis": 0.6,
@@ -148,12 +150,12 @@
         "speed": 0.8,
         "layout": 0.3,
         "refactor": 1,
-        "jvm": 1,
+        "interop": 1,
         "binary": 0.4,
         "syntax": 0.1
       },
       "reasons": {
-        "jvm": "すでにあるJavaのクラスやテストを同じ開発環境で使い続けられます。",
+        "interop": "同じ実行環境で動く Kotlin や Scala の部品を、Java のコードから呼び出せます。",
         "server": "Spring などを使うと、リクエストの受付とデータ保存を分けて実装できます。",
         "refactor": "IDE の名前変更や使用箇所の検索で、多くのファイルにまたがる変更を追えます。",
         "types": "引数や戻り値の型を決めておくと、呼び出し側の間違いをコンパイル時に見つけられます。"
@@ -189,7 +191,7 @@
         "speed": 0.8,
         "layout": 0.5,
         "refactor": 0.9,
-        "jvm": 0.1,
+        "interop": 1,
         "binary": 0.7,
         "syntax": 0.2
       },
@@ -198,7 +200,8 @@
         "graphics": "Unity のメッシュをコードから編集し、頂点の位置と見え方の関係を試せます。",
         "server": "ASP.NET Core で小さな受付処理から Web サービスを組み立てられます。",
         "refactor": ".NET の開発ツールで、複数のプロジェクトをまたいだ参照を追えます。",
-        "functional": "LINQ で絞り込みや集計を順につなぎ、ゲームの表示処理から分離できます。"
+        "functional": "LINQ で絞り込みや集計を順につなぎ、ゲームの表示処理から分離できます。",
+        "interop": ".NET の共通の型を使うと、F# などで書いた計算処理を C# のアプリに組み込めます。"
       },
       "caution": "Unity と通常の .NET では使える機能に差があります。使う環境の対応バージョンを確認しましょう。",
       "project": {
@@ -231,7 +234,7 @@
         "speed": 1,
         "layout": 1,
         "refactor": 0.7,
-        "jvm": 0.2,
+        "interop": 0.5,
         "binary": 0.8,
         "syntax": 0.5
       },
@@ -273,7 +276,7 @@
         "speed": 1,
         "layout": 0.9,
         "refactor": 0.8,
-        "jvm": 0.1,
+        "interop": 0.5,
         "binary": 0.9,
         "syntax": 0.8
       },
@@ -317,7 +320,7 @@
         "speed": 0.8,
         "layout": 0.6,
         "refactor": 0.8,
-        "jvm": 0.1,
+        "interop": 0.5,
         "binary": 1,
         "syntax": 0.1
       },
@@ -359,7 +362,7 @@
         "speed": 0.8,
         "layout": 0.6,
         "refactor": 0.8,
-        "jvm": 0.1,
+        "interop": 0.9,
         "binary": 0.5,
         "syntax": 0.6
       },
@@ -367,7 +370,8 @@
         "ios": "Apple の Xcode と SwiftUI を使い、iPhone 向けの画面をプレビューしながら作れます。",
         "graphics": "Apple の Metal と組み合わせ、立体の描画に必要なデータを用意できます。",
         "interactive": "Playground で短い処理を試してから、アプリの部品として使えます。",
-        "types": "値がないかもしれない場所を Optional で表し、取り出す前に扱い方を決められます。"
+        "types": "値がないかもしれない場所を Optional で表し、取り出す前に扱い方を決められます。",
+        "interop": "Objective-C で書かれた部品を使いながら、新しい画面を Swift で作れます。"
       },
       "caution": "iPhone 本体で試す前に、手元の Mac で使える Xcode と対応する OS を確認しましょう。",
       "project": {
@@ -400,13 +404,13 @@
         "speed": 0.7,
         "layout": 0.3,
         "refactor": 0.9,
-        "jvm": 0.95,
+        "interop": 1,
         "binary": 0.4,
         "syntax": 0.6
       },
       "reasons": {
         "android": "Android Studio と Jetpack Compose を使い、Android 端末でタップに反応する画面を作れます。",
-        "jvm": "Java で書かれた既存のクラスを Kotlin から呼び出せるので、機能単位で導入できます。",
+        "interop": "Java で書かれた既存のクラスを Kotlin から呼び出せるので、機能単位で導入できます。",
         "types": "値が空になり得る場所を型で区別し、使う前に処理の漏れを確かめられます。",
         "functional": "リストの絞り込みや変換をつないで、画面に表示する項目を組み立てられます。",
         "refactor": "Android Studio の参照検索や名前変更を使い、複数の画面にまたがる変更を追えます。"
@@ -442,7 +446,7 @@
         "speed": 0.6,
         "layout": 0.3,
         "refactor": 0.7,
-        "jvm": 0.1,
+        "interop": 0.5,
         "binary": 0.7,
         "syntax": 0.6
       },
@@ -483,13 +487,13 @@
         "speed": 0.7,
         "layout": 0.3,
         "refactor": 0.8,
-        "jvm": 1,
+        "interop": 1,
         "binary": 0.4,
         "syntax": 0.8
       },
       "reasons": {
         "analysis": "注文の一覧を月ごとにグループ分けし、グループごとの合計を関数で表せます。",
-        "jvm": "Java の日時や数値のライブラリを Scala のコレクション操作から直接使えます。",
+        "interop": "Java の日時や数値のライブラリを Scala のコレクション操作から直接使えます。",
         "functional": "元の一覧を残しながら、絞り込みや変換を関数でつなげられます。",
         "syntax": "拡張メソッドで、対象のデータに合った読みやすい操作を追加できます。",
         "types": "選択肢を型でまとめておくと、場合分けの漏れを実行前に確認できます。",
@@ -526,7 +530,7 @@
         "speed": 0.7,
         "layout": 0.4,
         "refactor": 0.5,
-        "jvm": 0.1,
+        "interop": 0.5,
         "binary": 0.6,
         "syntax": 1
       },

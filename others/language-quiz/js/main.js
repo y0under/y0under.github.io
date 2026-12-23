@@ -41,7 +41,7 @@ function loadState() {
     }
     if (raw) {
         try {
-            state = restore(raw, state, quiz.questions);
+            state = restore(raw, state, quiz.questions, notice);
         } catch (error) {
             notice((error instanceof SyntaxError ? "保存データを読み取れませんでした。" : error.message)
                 + (storage ? "" : noStorage));
@@ -108,7 +108,8 @@ function answer(value, q) {
     const first = !answered(q);
     state.answers[q.id] = value;
     if (first) {
-        if (complete() || state.current === quiz.questions.length - 1) return review();
+        const next = quiz.questions[state.current + 1];
+        if (!next || answered(next)) return review();
         return navigate("question", state.current + 1, state.editing);
     }
     save();
@@ -252,8 +253,6 @@ async function loadCatalog() {
         const disclosure = disclosureText(data.amazon);
         byId("disclosure").textContent = disclosure;
         byId("disclosure").hidden = !disclosure;
-        const [first] = data.recommendations[profiles.languages[0].id];
-        byId("sample-books").textContent = `『${data.books[first.bookId].title}』ほか2冊`;
     } catch (error) {
         console.warn(error);
         catalog = null;
@@ -272,11 +271,7 @@ async function init() {
         return;
     }
     labels = Object.assign({}, ...quiz.chapters.map(chapter => chapter.axes));
-    const sample = profiles.languages[0];
-    byId("sample-language").textContent = sample.name;
-    byId("sample-project").textContent = sample.project.title;
     byId("count").textContent = profiles.languages.length;
-    byId("candidates").textContent = profiles.languages.map(l => l.name).join("、");
     loadState();
     byId("erase").disabled = false;
     render(true);

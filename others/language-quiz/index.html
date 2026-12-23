@@ -20,7 +20,7 @@
         </div>
     </header>
     <main class="wrap" id="main">
-        <noscript>診断にはJavaScriptが必要です。ブラウザで有効にして再読み込みしてください。</noscript>
+        <noscript>診断を始めるには、ブラウザでスクリプトの実行を許可して再読み込みしてください。</noscript>
         <div role="status" id="notice" class="notice" hidden></div>
         <div role="alert" id="failed" class="notice" hidden>
             診断データを読み込めませんでした。通信状況を確認して再試行してください。
@@ -30,7 +30,7 @@
             <section class="hero">
                 <div class="intro">
                     <h1 tabindex="-1"><span class="kicker"><strong>100</strong>問で見つける、</span>次に学ぶ<br>プログラミング言語</h1>
-                    <p>作りたいものや好みをもとに、<b id="count">13</b>言語から<br>おすすめの言語を1つ、学習本を3冊紹介します。</p>
+                    <p>作りたいものや好みをもとに、<b id="count">13</b>言語から<br>おすすめの言語と学習本3冊を紹介します。</p>
                     <div class="facts">
                         <span><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>全10章・100問</span>
                         <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>無料・登録不要</span>
@@ -53,7 +53,7 @@
                             <path d="M2 3h20v2h2v14h-2v2H2v-2H0V5h2z"/><path fill="#0e9a8e" d="M2 5h20v14H2z"/>
                             <path fill="#5bd6bf" d="M2 5h20v2H2z"/><path fill="white" d="M5 9h2v2h2v2h2v1H9v2H7v1H5v-2h2v-2H5zm7 6h6v2h-6z"/>
                         </svg>
-                        <div><h3>おすすめの言語</h3><strong id="sample-language"></strong></div>
+                        <div><h3>おすすめの理由</h3><strong>表の集計を自動化できる</strong></div>
                     </div>
                     <div>
                         <svg viewBox="0 0 24 24" class="pixel" aria-hidden="true">
@@ -61,7 +61,7 @@
                             <path d="M8 4h8v4H8z"/><path fill="#9dd6d6" d="M10 3h4v3h-4z"/>
                             <path fill="#008978" d="M8 13h2v2h2v-2h2v-2h2v2h-2v2h-2v2h-2v-2H8z"/>
                         </svg>
-                        <div><h3>週末の制作課題</h3><strong id="sample-project"></strong></div>
+                        <div><h3>週末の制作課題</h3><strong>レシートから家計簿を作る</strong></div>
                     </div>
                     <div>
                         <svg viewBox="0 0 24 24" class="pixel" aria-hidden="true">
@@ -69,7 +69,7 @@
                             <path fill="#49cec0" d="M4 4h17v4H4z"/><path fill="#ffbf4c" d="M2 11h17v3H2z"/><path fill="#f48574" d="M4 16h17v4H4z"/>
                             <path fill="#fff6d5" d="M9 5h12v2H9zM2 12h12v1H2zM10 17h11v2H10z"/>
                         </svg>
-                        <div><h3>おすすめの書籍</h3><strong id="sample-books">入門・実践・発展の3冊</strong></div>
+                        <div><h3>おすすめの書籍</h3><strong>入門・実践・発展の3冊</strong></div>
                     </div>
                 </div>
             </section>
@@ -89,7 +89,6 @@
         <h3>言語の選び方</h3>
         <p>作りたいものを7割、作業の好みを3割として、20の観点から比較します。傾向が出たグループだけを使い、同点ならあらかじめ決めた入門向けの順で紹介します。</p>
         <p>言語と主なライブラリ、開発環境を含めた編集上の目安です。適性や能力の科学的な測定は行いません。</p>
-        <h3>候補の言語</h3><p id="candidates"></p>
         <form method="dialog"><button class="secondary">閉じる</button></form>
     </dialog>
     <dialog id="privacy" aria-labelledby="privacy-title">
