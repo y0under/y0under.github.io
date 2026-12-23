@@ -1,15 +1,11 @@
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="全10章100問の無料診断。作りたいものや好みから、次に学ぶプログラミング言語と週末の制作課題、学習に役立つ3冊を紹介します。">
-    <title>100問で見つける次に学ぶプログラミング言語 | Technical Notes</title>
-    <link rel="icon" href="./mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
-    <script type="module" src="./js/main.js"></script>
-</head>
-<body>
+---
+title: "100問で見つける次に学ぶプログラミング言語 | Technical Notes"
+lang: ja
+icon: ./mark.svg
+stylesheets: [./styles.css]
+inline_privacy: true
+description: "全10章100問の無料診断。作りたいものや好みから、次に学ぶプログラミング言語と週末の制作課題、学習に役立つ3冊を紹介します。"
+---
     <header>
         <div class="wrap bar">
             <a class="brand" href="../../index.html"><img src="./mark.svg" width="36" height="32" alt="">Technical Notes</a>
@@ -94,9 +90,9 @@
     <dialog id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">プライバシーと保存</h2>
         <p>回答・現在位置・画面・診断のバージョンを、この端末のこのブラウザの localStorage に保存します。回答は外部に送信しません。別の端末やブラウザには引き継がれません。</p>
+        <p>{% include analytics-notice.html %}</p>
         <p>共有端末では同じブラウザを使う人も回答を閲覧できます。「回答を消去」や「最初から」で、この診断の保存内容だけを消せます。ブラウザの設定やデータの消去で記録が失われることもあります。</p>
         <p>「結果をコピー」に含まれるのは言語名、説明、開始ページのURLだけです。外部リンクを開くと、リンク先でIPアドレスやCookieなどの情報が取得される場合があります。</p>
         <form method="dialog"><button class="secondary">閉じる</button><button class="link" type="button" id="erase" disabled>回答を消去</button></form>
     </dialog>
-</body>
-</html>
+    <script type="module" src="./js/main.js"></script>

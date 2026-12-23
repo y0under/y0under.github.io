@@ -1,14 +1,6 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | escape }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
-    <meta name="description" content="{{ page.description | escape }}">
-    <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
-</head>
-<body>
+---
+layout: default
+---
     <header>
         <a class="home-link" href="{{ '/articles/' | relative_url }}">記事一覧</a>
     </header>
@@ -28,5 +20,3 @@
             {{ content }}
         </article>
     </main>
-</body>
-</html>

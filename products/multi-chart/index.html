@@ -1,14 +1,11 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <title lang="en">Multi-Stock Charts | Products</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script type="module" src="./js/main.js"></script>
-</head>
-<body>
+---
+title: "Multi-Stock Charts | Products"
+lang: ja
+title_lang: en
+color_scheme: dark
+stylesheets: [./styles.css]
+inline_privacy: true
+---
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
         <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
         <symbol id="grid-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
@@ -74,6 +71,10 @@
                 <div class="meta"></div>
                 <div class="list-heading"><h2>主な銘柄</h2><span>TradingView ・ 日足</span></div>
                 <div id="picks"></div>
+                <details class="analytics-notice">
+                    <summary>アクセス解析について</summary>
+                    <p>{% include analytics-notice.html %}</p>
+                </details>
             </div>
         </section>
         <section id="grid" aria-label="アプリで選択した銘柄"></section>
@@ -100,5 +101,4 @@
         <button>閉じる</button>
     </dialog>
     <noscript>チャートの表示には JavaScript を有効にしてください。</noscript>
-</body>
-</html>
+    <script type="module" src="./js/main.js"></script>

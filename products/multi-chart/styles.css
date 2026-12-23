@@ -146,6 +146,9 @@ h1 { font-size: clamp(15px, 2.7vw, 21px); font-weight: 600; letter-spacing: .035
 #start { padding: 0; white-space: normal; }
 #start:hover { color: var(--accent); background: transparent; }
 .welcome summary { margin: auto; }
+.analytics-notice { margin-top: 20px; color: var(--muted); font-size: 12px; }
+.analytics-notice summary { width: fit-content; cursor: pointer; }
+.analytics-notice p { margin-top: 8px; line-height: 1.8; }
 .list-heading { justify-content: space-between; padding: 0 3px; margin: 36px 0 11px; color: var(--muted); font-size: 12px; }
 .list-heading h2 { font-weight: 500; font-size: 13px; color: #c7d2e0; }
 #picks { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }

@@ -65,6 +65,21 @@ a {
     font-size: 0.9rem;
 }
 
+.analytics-notice {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 24px;
+    color: #555;
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.analytics-notice a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .card-content {
     padding: 16px;
 }

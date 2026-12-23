@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'ja' | escape }}">
+<head>
+    <meta charset="utf-8">
+    {% include analytics.html %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.color_scheme %}<meta name="color-scheme" content="{{ page.color_scheme | escape }}">{% endif %}
+    {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+    <title{% if page.title_lang %} lang="{{ page.title_lang | escape }}"{% endif %}>{{ page.title | default: site.title | escape }}{% if page.collection == 'articles' %} | {{ site.title | escape }}{% endif %}</title>
+    {% if page.icon %}<link rel="icon" href="{{ page.icon | escape }}" type="image/svg+xml">{% endif %}
+    {% for stylesheet in page.stylesheets %}
+    <link rel="stylesheet" href="{{ stylesheet | escape }}">
+    {% else %}
+    <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+    {% endfor %}
+    {% if page.collection == 'articles' %}
+    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
+    {% endif %}
+</head>
+<body>
+{{ content }}
+    {% unless page.inline_privacy %}
+    <p class="analytics-notice" lang="ja">{% include analytics-notice.html %}</p>
+    {% endunless %}
+</body>
+</html>

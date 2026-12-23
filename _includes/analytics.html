@@ -1,0 +1,19 @@
+{% if jekyll.environment == "production" and site.gtm_id %}
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        // Keep shared chart symbols out of analytics without changing the app's URL.
+        for (const [field, value] of [["page_location", location.href], ["page_referrer", document.referrer]]) {
+            if (!value) continue;
+            const url = new URL(value);
+            if (url.searchParams.has("symbols") || url.searchParams.has("tvwidgetsymbol")) {
+                url.searchParams.delete("symbols");
+                url.searchParams.delete("tvwidgetsymbol");
+                gtag("set", field, url.href);
+            }
+        }
+        gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id={{ site.gtm_id | escape }}"></script>
+{% endif %}

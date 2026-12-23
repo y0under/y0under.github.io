@@ -18,6 +18,30 @@ published_on: "2026-12-09"
 
 日付が未定なら `published_on` を空欄にできます。Jekyll が記事ページと記事一覧用の `articles/index.json` を生成します。
 
+## ページを追加する
+
+新しい HTML や Markdown のページには、ファイルの先頭に `---` で囲んだフロントマターを置き、続けて本文を書きます。例えば `others/example/index.html` は次のように作成できます。
+
+```html
+---
+title: "ページのタイトル"
+lang: ja
+---
+<main>
+    <h1>ページのタイトル</h1>
+</main>
+```
+
+[`_config.yml`](_config.yml) の既定値によって [共通レイアウト](_layouts/default.html) が適用されます。記事も [記事レイアウト](_layouts/article.html) を通して共通レイアウトを使います。新しいレイアウトにも `layout: default` を指定してください。各ページに `<head>` や計測タグを書く必要はありません。フロントマターのない HTML は Jekyll がそのままコピーするため、`make build` のタグ検査で検出します。
+
+通常は `assets/css/common.css` が読み込まれます。独自の CSS を使う場合は、フロントマターに `stylesheets: [./styles.css]` のように出力ページからの相対パスを指定します。ページ内にアクセス解析の説明を置くときは `inline_privacy: true` を指定し、表示場所に `{% include analytics-notice.html %}` を追加します。JSON など HTML 以外のファイルを Liquid で生成する場合は `layout: null` を指定します。
+
+### Google タグ マネージャー
+
+コンテナ ID は [`_config.yml`](_config.yml) の `gtm_id` で管理します。[`_includes/analytics.html`](_includes/analytics.html) は `JEKYLL_ENV=production` のビルド時だけ、各ページの `<head>` に [GTM のタグ](https://support.google.com/tagmanager/answer/14847097?hl=ja) を出力します。通常の `make preview` と `make serve` では読み込みません。`make build` は開発用と本番用の両方の HTML を検査し、もう一方の環境の出力には一時ディレクトリを使います。
+
+GTM 管理画面で [Google アナリティクスの送信先とトリガー](https://support.google.com/tagmanager/answer/9442095?hl=ja) を設定して公開します。サイト側では診断の回答・結果や独自イベントをデータレイヤーに送りません。チャートの共有に使う `symbols` と `tvwidgetsymbol` は、計測用のページ URL と参照元 URL から取り除きます。追加のタグや自動計測での取り扱いも管理画面で確認してください。GA4 側でも [クエリパラメータのデータ除去](https://support.google.com/analytics/answer/13544947?hl=ja) を設定できます。
+
 ## ローカルでプレビューする
 
 最初に Ruby と Bundler を使って依存関係をインストールします。
@@ -44,7 +68,7 @@ make serve
 ```
 
 - `make test` は `node --test tests/*.test.mjs` を実行します。外部通信や npm パッケージのインストールは不要です。従来のブラウザを開くプレビューは `make preview` で使えます。
-- アプリ単体は `python3 -m http.server 8011 --bind 127.0.0.1 --directory products/multi-chart` と [ルートURL](http://127.0.0.1:8011/) で確認できます。
+- アプリ単体は `make build` 後に `python3 -m http.server 8011 --bind 127.0.0.1 --directory _site/products/multi-chart` と [ルートURL](http://127.0.0.1:8011/) で確認できます。
 - 動作確認に使った環境は Node.js 26.13.1、Python 3.15.2、Ruby 3.3.14、Bundler 4.1.0、Jekyll 3.10.0、Chrome 159.0.8154.60、Playwright Core 1.66.0 の WebKit 27.2 です。[確認項目と結果](tests/multi-chart.md)を参照してください。
 
 ### 操作と保存
@@ -144,7 +168,7 @@ make build
 make serve
 ```
 
-[診断を開く](http://127.0.0.1:8000/others/language-quiz/)。診断だけなら `python3 -m http.server 8000 --bind 127.0.0.1` でも同じ URL から開けます。記事一覧の JSON には Jekyll のビルドが必要です。
+[診断を開く](http://127.0.0.1:8000/others/language-quiz/)。`make build` 後に `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site` でも同じ URL から開けます。
 
 ブラウザテストは `make build` 後に Google Chrome と Playwright Core で実行します。次の例では実行用のパッケージを一時ディレクトリに入れます。アプリの配信には不要です。
 

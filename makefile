@@ -14,6 +14,7 @@ preview:
 
 build:
 	@$(JEKYLL) build --safe
+	@bundle exec ruby tests/analytics.rb
 
 serve:
 	@$(JEKYLL_SERVE)
