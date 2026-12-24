@@ -7,7 +7,7 @@
 ```markdown
 ---
 title: "記事のタイトル"
-description: "一覧に表示する概要"
+description: "記事の内容と、読者が学べることをまとめた説明文"
 published_on: "2026-12-09"
 ---
 
@@ -16,7 +16,7 @@ published_on: "2026-12-09"
 ここに本文を書きます。
 ```
 
-日付が未定なら `published_on` を空欄にできます。Jekyll が記事ページと記事一覧用の `articles/index.json` を生成します。
+公開日は `"YYYY-MM-DD"` の形式にそろえます。日付が未定なら `published_on` を空欄にできます。Jekyll が記事ページと[記事一覧](articles/index.html)を生成し、公開日の新しい順にリンクを並べます。既存の `articles/index.json` も引き続き出力します。著者を明記する場合は `author` に表示名を指定すると、記事と構造化データの両方に反映されます。
 
 ## ページを追加する
 
@@ -25,6 +25,7 @@ published_on: "2026-12-09"
 ```html
 ---
 title: "ページのタイトル"
+description: "このページで何ができるのかを具体的に説明します。"
 lang: ja
 ---
 <main>
@@ -35,6 +36,21 @@ lang: ja
 [`_config.yml`](_config.yml) の既定値によって [共通レイアウト](_layouts/default.html) が適用されます。記事も [記事レイアウト](_layouts/article.html) を通して共通レイアウトを使います。新しいレイアウトにも `layout: default` を指定してください。各ページに `<head>` や計測タグを書く必要はありません。フロントマターのない HTML は Jekyll がそのままコピーするため、`make build` のタグ検査で検出します。
 
 通常は `assets/css/common.css` が読み込まれます。独自の CSS を使う場合は、フロントマターに `stylesheets: [./styles.css]` のように出力ページからの相対パスを指定します。ページ内にアクセス解析の説明を置くときは `inline_privacy: true` を指定し、表示場所に `{% include analytics-notice.html %}` を追加します。JSON など HTML 以外のファイルを Liquid で生成する場合は `layout: null` を指定します。
+
+### 検索結果とSNSでの表示
+
+[`_includes/seo.html`](_includes/seo.html) が `title` にサイト名を付け、`description` をページの説明に使います。ページごとに内容の分かる固有のタイトルと説明を書いてください。内部リンクは `/others/` のように、ディレクトリの末尾に `/` を付けます。
+
+- 正規URL、OGP、Xのカード、[構造化データ](_includes/structured-data.html)は共通レイアウトから出力します。サイトを移転する場合は [`_config.yml`](_config.yml) の `url` を更新します。
+- [サイトマップ](sitemap.xml)にはHTMLページと記事が自動で入ります。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、サイトマップからも外れます。URLを知っている人は引き続き閲覧できます。
+- 共有画像は[サイト共通のPNG](assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。既存の3枚を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。
+- `make build` は生成したHTMLの正規URL、メタデータ、共有画像、JSON-LD、主要な内部リンク、サイトマップと `robots.txt` の整合性を検査します。
+
+### Google Search Console
+
+1. [Search Console](https://search.google.com/search-console/) で `https://y0under.github.io/` のURLプレフィックスプロパティを選択します。未登録なら追加します。
+2. [所有権の確認](https://support.google.com/webmasters/answer/9008080?hl=ja)にHTMLタグを使う場合は、Googleが発行したタグの `content` の値だけを `_config.yml` の `google_site_verification` に設定します。本番ビルドのトップページに確認タグが出ます。公開後に確認を実行し、確認済みになっても設定を残します。
+3. 公開後に `https://y0under.github.io/sitemap.xml` が開けることを確認し、[サイトマップ レポート](https://support.google.com/webmasters/answer/7451001?hl=ja)から送信します。各ページの登録状況は[URL検査](https://support.google.com/webmasters/answer/9012289?hl=ja)で確認できます。
 
 ### Google タグ マネージャー
 

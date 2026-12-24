@@ -15,6 +15,7 @@ preview:
 build:
 	@$(JEKYLL) build --safe
 	@bundle exec ruby tests/analytics.rb
+	@bundle exec ruby tests/seo.rb
 
 serve:
 	@$(JEKYLL_SERVE)

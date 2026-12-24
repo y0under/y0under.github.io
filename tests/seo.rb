@@ -1,0 +1,86 @@
+require "cgi"
+require "jekyll"
+require "json"
+require "rexml/document"
+
+config = Jekyll.configuration("safe" => true, "quiet" => true)
+root = config.fetch("destination")
+base = config.fetch("url").chomp("/") + config["baseurl"].to_s.chomp("/") + "/"
+raise "公開URLを確認してください" unless base.start_with?("https://")
+
+def one_value(head, pattern, url)
+  matches = head.scan(pattern).flatten
+  unless matches.size == 1 && !matches.first.strip.empty?
+    raise "#{url} で #{pattern.source} を1件取得できません"
+  end
+  CGI.unescapeHTML(matches.first)
+end
+
+links = {}
+indexable = []
+articles = []
+Dir.glob("**/*.{html,htm}", base: root).each do |path|
+  url = Addressable::URI.join(base, path.sub(%r{(^|/)index\.html$}, '\1')).normalize.to_s
+  html = File.read(File.join(root, path))
+  head = html[/<head>.*?<\/head>/m] || raise("#{url} にheadがありません")
+  title = one_value(head, %r{<title>(.*?)</title>}m, url)
+  canonical = one_value(head, /<link rel="canonical" href="([^"]+)"/, url)
+  raise "#{url} の正規URLが不正です" unless canonical == url
+  meta = lambda do |name|
+    one_value(head, /<meta (?:name|property)="#{Regexp.escape(name)}" content="([^"]*)"/, url)
+  end
+  description = meta.call("description")
+  verification = config["google_site_verification"].to_s
+  if url == base && Jekyll.env == "production" && !verification.empty?
+    raise "所有権の確認タグが不正です" unless meta.call("google-site-verification") == verification
+  elsif head.include?('name="google-site-verification"')
+    raise "#{url} に不要な所有権の確認タグがあります"
+  end
+  image = meta.call("og:image")
+  unless image.start_with?(base) && File.file?(File.join(root, image.delete_prefix(base)))
+    raise "#{url} の共有画像が見つかりません"
+  end
+  { "og:url" => url, "og:title" => title, "og:description" => description,
+    "twitter:title" => title, "twitter:description" => description,
+    "twitter:card" => "summary_large_image", "twitter:image" => image }.each do |name, value|
+    raise "#{url} の #{name} が不正です" unless meta.call(name) == value
+  end
+
+  data = JSON.parse(head[%r{<script type="application/ld\+json">(.*?)</script>}m, 1].to_s)
+  nodes = data.fetch("@graph").to_h { |node| [node.fetch("@type"), node] }
+  if url == base
+    raise "サイトのURLが不正です" unless nodes.fetch("WebSite")["url"] == base
+  else
+    items = nodes.fetch("BreadcrumbList").fetch("itemListElement")
+    unless items.first["item"] == base && items.last["item"] == url &&
+           items.map { |item| item["position"] } == (1..items.size).to_a
+      raise "#{url} のパンくずが不正です"
+    end
+  end
+  if html.include?("<article>")
+    raise "#{url} の og:type が不正です" unless meta.call("og:type") == "article"
+    article = nodes.fetch("Article")
+    unless article["mainEntityOfPage"] == url && article["description"] == description &&
+           article["datePublished"] == html[/<time datetime="([^"]+)"/, 1]
+      raise "#{url} の記事データが不正です"
+    end
+    articles << url
+  end
+  links[url] = html.scan(/<a\b[^>]*\bhref="([^"]+)"/).flatten.map do |href|
+    Addressable::URI.join(url, CGI.unescapeHTML(href)).normalize.to_s
+  end
+  indexable << url unless head.include?('name="robots" content="noindex"')
+end
+
+missing = articles - links.fetch(base + "articles/")
+raise "記事一覧にリンクがありません #{missing}" unless missing.empty?
+%w[others/language-quiz/ products/multi-chart/ articles/designed-by-contract/].each do |path|
+  raise "トップから #{path} に移動できません" unless links.fetch(base).include?(base + path) && links.key?(base + path)
+end
+
+map = REXML::Document.new(File.read(File.join(root, "sitemap.xml")))
+locations = map.get_elements("urlset/url/loc").map(&:text)
+raise "サイトマップと正規URLの一覧が一致しません" unless locations.sort == indexable.sort
+robots = File.read(File.join(root, "robots.txt"))
+raise "robots.txt のサイトマップURLが不正です" unless robots.lines.map(&:strip).include?("Sitemap: #{base}sitemap.xml")
+puts "SEO検証完了（#{indexable.size}ページ、メタデータ・構造化データ・内部リンク・サイトマップ）"
