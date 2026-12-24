@@ -157,6 +157,10 @@ main { flex: 1; }
 .pixel { fill: var(--ink); width: 42px; height: 42px; shape-rendering: crispEdges; flex: none; }
 .sample h3 { font-size: .84rem; color: var(--muted); margin-bottom: 4px; }
 .sample strong { font-size: 1rem; line-height: 1.55; display: block; text-wrap: balance; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding-block: 12px; }
+.faq summary::marker { color: var(--teal); }
+.faq p { max-width: 44em; padding-bottom: 16px; color: var(--muted); }
 footer { flex-wrap: wrap; justify-content: space-between; padding-block: 16px; border-top: 1px solid var(--line); }
 footer a { text-decoration: none; }
 footer .link { font-size: inherit; color: inherit; font-weight: 500; }

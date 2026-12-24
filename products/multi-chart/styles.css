@@ -143,8 +143,9 @@ kbd { border: 1px solid #384556; padding: 0 5px; border-radius: 4px; font-size: 
 .guide { stroke: #304050; stroke-width: 1; }
 .muted-bars { stroke: #758ba6; }
 h1 { font-size: clamp(15px, 2.7vw, 21px); font-weight: 600; letter-spacing: .035em; margin: 9px 0 8px; }
-#start { padding: 0; white-space: normal; }
-#start:hover { color: var(--accent); background: transparent; }
+.welcome > p { color: var(--muted); line-height: 1.7; text-wrap: balance; }
+#start { color: var(--accent); font-weight: 600; min-height: 44px; white-space: normal; }
+#start:hover { text-decoration: underline; text-underline-offset: .25em; background: transparent; }
 .welcome summary { margin: auto; }
 .analytics-notice { margin-top: 20px; color: var(--muted); font-size: 12px; }
 .analytics-notice summary { width: fit-content; cursor: pointer; }

@@ -1,15 +1,29 @@
 ---
-title: "Articles | Technical Notes"
-lang: en
+title: "プログラミングとソフトウェア設計の技術記事"
+description: "プログラミングとソフトウェア設計に関する記事の一覧です。契約による設計の考え方や実装上の注意点を、具体的なコード例とともに紹介します。"
 stylesheets: [../assets/css/common.css]
 ---
-    <header>
-        <a class="home-link" href="../index.html">Home</a>
+    <header lang="en">
+        <a class="home-link" href="../">Home</a>
         <h1>Articles</h1>
     </header>
-    <main>
-        <p id="article-status" role="status" hidden></p>
-        <div id="article-list" class="card-grid"></div>
+    <main id="article-list" class="card-grid">
+        {% assign articles = site.articles | sort: "published_on", "first" | reverse %}
+        {% for article in articles %}
+        <a class="card" href="..{{ article.url | escape }}">
+            {% if article.thumbnail %}
+            <img src="..{{ article.url | escape }}{{ article.thumbnail | escape }}" alt="{{ article.imageAlt | escape }}" loading="lazy">
+            {% else %}
+            <img src="../assets/images/placeholder.svg" alt="" loading="lazy">
+            {% endif %}
+            <div class="card-content">
+                <h2>{{ article.title | escape }}</h2>
+                {% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}
+                {% assign published_on = article.published_on | date: "%Y-%m-%d" | default: "" %}
+                {% if published_on != "" %}<time datetime="{{ published_on }}">{{ published_on }}</time>{% endif %}
+            </div>
+        </a>
+        {% endfor %}
+        {% include quiz-card.html href="../others/language-quiz/" %}
     </main>
     <script type="module" src="../others/language-quiz/js/site-footer.js"></script>
-    <script src="../assets/js/articles.js" defer></script>

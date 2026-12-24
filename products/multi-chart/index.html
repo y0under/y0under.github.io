@@ -1,7 +1,7 @@
 ---
-title: "Multi-Stock Charts | Products"
+title: "株価チャートを最大16銘柄まで同時表示・比較（Multi-Stock Charts）"
+description: "複数の株価チャートを1画面に並べて比較できます。銘柄名・銘柄コード・ティッカーで検索し、最大16銘柄を同時表示。選んだ銘柄の組み合わせをURLで共有できます。"
 lang: ja
-title_lang: en
 color_scheme: dark
 stylesheets: [./styles.css]
 inline_privacy: true
@@ -57,7 +57,7 @@ inline_privacy: true
         <div id="issues" role="status"></div>
     </aside>
     <main id="workspace">
-        <section id="empty" aria-label="銘柄の選択" hidden>
+        <section id="empty" aria-label="銘柄の選択">
             <div class="welcome">
                 <svg class="illustration" aria-hidden="true" viewBox="0 0 228 72">
                     <path stroke-dasharray="2 4" class="guide" d="M0 18h228M0 36h228M0 54h228"/>
@@ -67,7 +67,10 @@ inline_privacy: true
                         <path stroke-width="7" class="muted-bars" d="M72 35v17m56-31v14m14-4v10m42-29v7"/>
                     </g>
                 </svg>
-                <h1><button id="start">銘柄名・銘柄コード・ティッカーで検索</button></h1>
+                <h1>株価チャートを並べて比較</h1>
+                <p>最大16銘柄を同時に表示できます。選んだ銘柄はURLで共有できます。</p>
+                <button id="start" disabled>銘柄名・銘柄コード・ティッカーで検索</button>
+                <noscript>チャートの表示にはJavaScriptを有効にしてください。</noscript>
                 <div class="meta"></div>
                 <div class="list-heading"><h2>主な銘柄</h2><span>TradingView ・ 日足</span></div>
                 <div id="picks"></div>
@@ -77,7 +80,7 @@ inline_privacy: true
                 </details>
             </div>
         </section>
-        <section id="grid" aria-label="アプリで選択した銘柄"></section>
+        <section id="grid" aria-label="アプリで選択した銘柄" hidden></section>
     </main>
     <div id="toast" role="status" aria-live="polite"></div>
     <dialog id="preview" aria-labelledby="preview-title">

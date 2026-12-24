@@ -63,12 +63,12 @@ try {
     console.log("Chrome", browser.version());
     await page.goto(root);
     assert.deepEqual(await find(".home-grid .card h2").allTextContents(), ["Articles", "Products", "Others"]);
-    await find('a[href="others/index.html"]').click();
+    await find('.home-grid .card[href="others/"]').click();
     await find('a[href="./language-quiz/"]').click();
     await find("#start:enabled").waitFor();
     assert.equal(page.url(), url);
     await find("footer a").click();
-    assert.equal(page.url(), root + "others/index.html");
+    assert.equal(page.url(), root + "others/");
     await page.goto(root + "articles/");
     await find('a[href="../others/language-quiz/"]').click();
     await find("#start:enabled").waitFor();

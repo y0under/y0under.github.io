@@ -44,4 +44,15 @@
 .home-note p {
     margin: 0;
     color: #555;
+    line-height: 1.85;
+}
+
+.home-note a {
+    color: #235778;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.home-note a:hover {
+    text-decoration-thickness: 2px;
 }

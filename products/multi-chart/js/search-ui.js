@@ -189,6 +189,7 @@ export function setupSearch(catalog, board, choose, announce, toggleReport) {
         }
     };
     $("#start").onclick = () => input.focus();
+    $("#start").disabled = false;
     function outside(event) {
         if (!$("#search").contains(event.target)) close();
     }

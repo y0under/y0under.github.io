@@ -1,19 +1,13 @@
 ---
-title: "Others | Technical Notes"
-lang: en
+title: "無料診断・その他のコンテンツ"
+description: "学習のきっかけになる無料診断を紹介します。プログラミング言語診断では、100問の回答から次に学ぶ言語と週末に試せる制作課題、学習本を提案します。"
 stylesheets: [../assets/css/common.css]
 ---
-    <header>
-        <a class="home-link" href="../index.html">Home</a>
+    <header lang="en">
+        <a class="home-link" href="../">Home</a>
         <h1>Others</h1>
     </header>
     <main class="card-grid">
-        <a class="card" href="./language-quiz/" lang="ja">
-            <div class="card-content">
-                <h2>100問で見つける次に学ぶプログラミング言語</h2>
-                <p>全10章の無料診断です。おすすめの言語と週末の制作課題および学習に役立つ3冊を紹介します。</p>
-            </div>
-            <img src="./language-quiz/desk.svg" alt="">
-        </a>
+        {% include quiz-card.html href="./language-quiz/" %}
     </main>
     <script type="module" src="./language-quiz/js/site-footer.js"></script>
