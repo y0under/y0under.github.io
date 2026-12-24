@@ -70,7 +70,9 @@ try {
     await find("footer a").click();
     assert.equal(page.url(), root + "others/");
     await page.goto(root + "articles/");
-    await find('a[href="../others/language-quiz/"]').click();
+    assert.equal(await find('a[href*="language-quiz/"]').count(), 0);
+    await find(".home-link").click();
+    await find('.home-note a[href="others/language-quiz/"]').click();
     await find("#start:enabled").waitFor();
     await checkWidth();
     await checkNoLanguageNames();
@@ -80,7 +82,7 @@ try {
     await page.keyboard.press("Escape");
     await press("プライバシー");
     await press("閉じる");
-    done("project subpath, both lists, dialogs, 320px");
+    done("project subpath, quiz in Others and home notes only, dialogs, 320px");
 
     await page.evaluate(() => localStorage.setItem("unrelated", "keep"));
     await find("#start").press("Enter");

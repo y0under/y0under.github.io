@@ -74,6 +74,13 @@ end
 
 missing = articles - links.fetch(base + "articles/")
 raise "記事一覧にリンクがありません #{missing}" unless missing.empty?
+entries = JSON.parse(File.read(File.join(root, "articles/index.json")))
+article_urls = entries.map { |entry| Addressable::URI.join(base, "articles/#{entry.fetch('slug')}/").normalize.to_s }
+raise "記事一覧のJSONと公開記事が一致しません" unless article_urls.sort == articles.sort
+quiz = base + "others/language-quiz/"
+unless links.fetch(base + "others/").count(quiz) == 1 && !links.fetch(base + "articles/").include?(quiz)
+  raise "診断のカテゴリ掲載はOthersの1件だけにしてください"
+end
 %w[others/language-quiz/ products/multi-chart/ articles/designed-by-contract/].each do |path|
   raise "トップから #{path} に移動できません" unless links.fetch(base).include?(base + path) && links.key?(base + path)
 end

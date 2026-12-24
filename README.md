@@ -171,7 +171,7 @@ SELECT ?marketId ?ticker ?nameJa ?nameEn WHERE {
 
 ## 100問で見つける、次に学ぶプログラミング言語
 
-[診断本体](others/language-quiz/index.html) は `others/language-quiz/` にあります。トップの Others と Articles の両方から開けます。既存の Jekyll の公開元とビルド方法を使います。
+[診断本体](others/language-quiz/index.html) は `others/language-quiz/` にあります。Others とトップページの更新情報から開けます。既存の Jekyll の公開元とビルド方法を使います。
 
 ### 起動と検証
 
