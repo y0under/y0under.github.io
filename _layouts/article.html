@@ -2,7 +2,11 @@
 layout: default
 ---
     <header>
-        <a class="home-link" href="{{ '/articles/' | relative_url }}">記事一覧</a>
+        <nav aria-label="パンくず">
+            <a class="home-link" href="{{ '/' | relative_url }}">Technical Notes</a>
+            <span aria-hidden="true"> / </span>
+            <a class="home-link" href="{{ '/articles/' | relative_url }}">記事一覧</a>
+        </nav>
     </header>
     <main>
         <article>
@@ -16,6 +20,7 @@ layout: default
             {% else %}
             <p>公開日未定</p>
             {% endif %}
+            {% if page.author %}<p>著者　{{ page.author | escape }}</p>{% endif %}
 
             {{ content }}
         </article>

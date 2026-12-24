@@ -1,0 +1,55 @@
+{%- capture structured_data -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% if page.url == "/" %}
+    {
+      "@type": "WebSite",
+      "name": {{ site.title | jsonify }},
+      "inLanguage": {{ language | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "description": {{ description | jsonify }}
+    }
+    {% else %}
+    {% if page.collection == "articles" %}
+    {
+      "@type": "Article",
+      "headline": {{ page.title | jsonify }},
+      "inLanguage": {{ language | jsonify }},
+      "description": {{ description | jsonify }},
+      "mainEntityOfPage": {{ canonical_url | jsonify }},
+      {% if page.published_on and page.published_on != "" %}
+      "datePublished": {{ page.published_on | date: "%Y-%m-%d" | jsonify }},
+      {% endif %}
+      {% if page.author %}
+      "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+      {% endif %}
+      {% if page.social_image %}
+      "image": {{ image_url | jsonify }},
+      {% endif %}
+      "publisher": { "@type": "Person", "name": {{ site.publisher | jsonify }} }
+    },
+    {% endif %}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ "/" | absolute_url | jsonify }} },
+        {% assign directories = page.url | split: "/" | shift | pop %}
+        {% assign path = "/" %}
+        {% assign position = 2 %}
+        {% for directory in directories %}
+          {% assign path = path | append: directory | append: "/" %}
+          {% assign parent = site.html_pages | where: "url", path | first %}
+          {% if parent.title %}
+        { "@type": "ListItem", "position": {{ position }}, "name": {{ parent.title | jsonify }}, "item": {{ path | absolute_url | jsonify }} },
+            {% assign position = position | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        { "@type": "ListItem", "position": {{ position }}, "name": {{ page.title | default: site.title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+      ]
+    }
+    {% endif %}
+  ]
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>
