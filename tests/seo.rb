@@ -2,6 +2,7 @@ require "cgi"
 require "jekyll"
 require "json"
 require "rexml/document"
+require_relative "site_pages"
 
 config = Jekyll.configuration("safe" => true, "quiet" => true)
 root = config.fetch("destination")
@@ -19,7 +20,7 @@ end
 links = {}
 indexable = []
 articles = []
-Dir.glob("**/*.{html,htm}", base: root).each do |path|
+site_pages(root).each do |path|
   url = Addressable::URI.join(base, path.sub(%r{(^|/)index\.html$}, '\1')).normalize.to_s
   html = File.read(File.join(root, path))
   head = html[/<head>.*?<\/head>/m] || raise("#{url} にheadがありません")

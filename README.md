@@ -49,8 +49,10 @@ lang: ja
 ### Google Search Console
 
 1. [Search Console](https://search.google.com/search-console/) で `https://y0under.github.io/` のURLプレフィックスプロパティを選択します。未登録なら追加します。
-2. [所有権の確認](https://support.google.com/webmasters/answer/9008080?hl=ja)にHTMLタグを使う場合は、Googleが発行したタグの `content` の値だけを `_config.yml` の `google_site_verification` に設定します。本番ビルドのトップページに確認タグが出ます。公開後に確認を実行し、確認済みになっても設定を残します。
+2. [所有権の確認](https://support.google.com/webmasters/answer/9008080?hl=ja)で「HTML ファイル」を選び、[公開先の確認ファイル](https://y0under.github.io/google877a02535384491b.html)をログインなしで開けることを確認してから「確認」を押します。確認後もリポジトリ直下のファイルを残してください。フロントマターは付けず、Googleが発行したファイル名と内容を維持します。`make build` で出力内容を検査します。
 3. 公開後に `https://y0under.github.io/sitemap.xml` が開けることを確認し、[サイトマップ レポート](https://support.google.com/webmasters/answer/7451001?hl=ja)から送信します。各ページの登録状況は[URL検査](https://support.google.com/webmasters/answer/9012289?hl=ja)で確認できます。
+
+別の所有者が「HTML タグ」方式を使う場合は、Googleが発行したタグの `content` の値を `_config.yml` の `google_site_verification` に指定すると、本番のトップページに確認タグが出力されます。
 
 ### Google タグ マネージャー
 

@@ -1,12 +1,14 @@
 # Check the generated pages, including any plain HTML that bypassed Jekyll.
 require "jekyll"
 require "tmpdir"
+require_relative "site_pages"
 
 def check_pages(directory, container_id, production:)
-  pages = Dir.glob(File.join(directory, "**", "*.{html,htm}"))
+  pages = site_pages(directory)
   raise "HTMLが生成されていません" if pages.empty?
 
-  pages.each do |file|
+  pages.each do |path|
+    file = File.join(directory, path)
     html = File.read(file)
     head = html[/<head\b[^>]*>.*?<\/head>/im] || ""
     # A post may itself contain an escaped example of an Analytics snippet.
