@@ -1,5 +1,6 @@
 // Chapter order defines the two editorial groups. Profile order breaks ties.
 const GROUP_WEIGHTS = [0.7, 0.3];
+const TIE = 1e-9;
 
 export function measure(questions, answers) {
     const axes = {};
@@ -19,7 +20,7 @@ export function measure(questions, answers) {
 // a non-transitive sort comparator for chains of near-equal scores.
 function best(rows) {
     const max = Math.max(...rows.map(row => row.score));
-    return rows.find(row => max - row.score <= 1e-9);
+    return rows.find(row => max - row.score <= TIE);
 }
 
 export function diagnose(questions, languages, answers) {
@@ -56,6 +57,7 @@ export function diagnose(questions, languages, answers) {
         .slice(0, 3);
     return {
         language, score, fallback: false, reasons,
+        tied: Math.abs(score - second.score) <= TIE,
         runner: score - second.score < 0.05 ? second.language : null,
     };
 }

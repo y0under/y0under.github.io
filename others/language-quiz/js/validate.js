@@ -54,6 +54,17 @@ export function validateQuiz(questionData, languageData) {
     }
 }
 
+export function validateQuick({ version, questionIds }, questions) {
+    requireData(Number.isInteger(version) && version > 0, "簡易版のバージョンが不正です");
+    requireData(Array.isArray(questionIds) && questionIds.length === 10 && unique(questionIds),
+        "簡易版には異なる設問が10問必要です");
+    const byId = new Map(questions.map(q => [q.id, q]));
+    return questionIds.map(id => {
+        requireData(byId.has(id), `簡易版の設問IDが不正です: ${id}`);
+        return byId.get(id);
+    });
+}
+
 function validIsbn(value) {
     if (typeof value !== "string" || !/^97[89]\d{10}$/.test(value)) return false;
     return [...value].reduce((sum, n, i) => sum + Number(n) * (i % 2 ? 3 : 1), 0) % 10 === 0;
