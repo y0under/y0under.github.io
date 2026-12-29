@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ana-domestic-100-plus",
+    "enabled": true,
+    "carrier": "ANA",
+    "route": "domestic",
+    "seats": "100-plus",
+    "maxEdgesMm": [550, 400, 250],
+    "maxSumMm": 1150,
+    "maxCombinedG": 10000,
+    "sourceUrl": "https://www.ana.co.jp/ja/jp/guide/boarding-procedures/baggage/domestic/carry-rule/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ana-domestic-under-100",
+    "enabled": true,
+    "carrier": "ANA",
+    "route": "domestic",
+    "seats": "under-100",
+    "maxEdgesMm": [450, 350, 200],
+    "maxSumMm": 1000,
+    "maxCombinedG": 10000,
+    "sourceUrl": "https://www.ana.co.jp/ja/jp/guide/boarding-procedures/baggage/domestic/carry-rule/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "jal-domestic-100-plus",
+    "enabled": true,
+    "carrier": "JAL",
+    "route": "domestic",
+    "seats": "100-plus",
+    "maxEdgesMm": [550, 400, 250],
+    "maxSumMm": 1150,
+    "maxCombinedG": 10000,
+    "sourceUrl": "https://www.jal.co.jp/jp/ja/dom/baggage/inflight/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "jal-domestic-under-100",
+    "enabled": true,
+    "carrier": "JAL",
+    "route": "domestic",
+    "seats": "under-100",
+    "maxEdgesMm": [450, 350, 200],
+    "maxSumMm": 1000,
+    "maxCombinedG": 10000,
+    "sourceUrl": "https://www.jal.co.jp/jp/ja/dom/baggage/inflight/",
+    "checkedOn": "2026-12-29"
+  }
+]

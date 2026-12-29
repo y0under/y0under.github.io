@@ -1,0 +1,243 @@
+[
+  {
+    "id": "ace-02620",
+    "enabled": true,
+    "brand": "PROTECA",
+    "series": "360G5",
+    "model": "02620",
+    "emptyG": 2500,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 24,
+        "outerMm": [450, 340, 200]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g02620-13/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-06701",
+    "enabled": true,
+    "brand": "World Traveler",
+    "series": "プリマス",
+    "model": "06701",
+    "emptyG": 3700,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 27,
+        "outerMm": [530, 360, 230]
+      },
+      {
+        "mode": "expanded",
+        "capacityL": 35,
+        "outerMm": [530, 360, 280]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g06701-04/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-05431",
+    "enabled": true,
+    "brand": "ACE",
+    "series": "フレットボード",
+    "model": "05431",
+    "emptyG": 3200,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 29,
+        "outerMm": [540, 340, 240]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g05431-06/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-09331",
+    "enabled": true,
+    "brand": "ace.",
+    "series": "HAyU セローム",
+    "model": "09331",
+    "emptyG": 2800,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 35,
+        "outerMm": [540, 360, 250]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g09331-03/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-09161",
+    "enabled": true,
+    "brand": "ACE",
+    "series": "クレスタS",
+    "model": "09161",
+    "emptyG": 3500,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 35,
+        "outerMm": [550, 350, 250]
+      },
+      {
+        "mode": "expanded",
+        "capacityL": 42,
+        "outerMm": [550, 350, 290]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g09161-04/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-01631",
+    "enabled": true,
+    "brand": "PROTECA",
+    "series": "フレスターEX2",
+    "model": "01631",
+    "emptyG": 3600,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 36,
+        "outerMm": [550, 370, 230]
+      },
+      {
+        "mode": "expanded",
+        "capacityL": 45,
+        "outerMm": [550, 370, 270]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g01631-14/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-01471",
+    "enabled": true,
+    "brand": "PROTECA",
+    "series": "マックスパス4",
+    "model": "01471",
+    "emptyG": 3600,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 40,
+        "outerMm": [500, 400, 250]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g01471-13/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-05052",
+    "enabled": true,
+    "brand": "ace.",
+    "series": "パリセイド3-F",
+    "model": "05052",
+    "emptyG": 4700,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 55,
+        "outerMm": [670, 450, 260]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g05052-02/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-05892",
+    "enabled": true,
+    "brand": "ACE",
+    "series": "ファームロード",
+    "model": "05892",
+    "emptyG": 3700,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 63,
+        "outerMm": [640, 480, 270]
+      },
+      {
+        "mode": "expanded",
+        "capacityL": 75,
+        "outerMm": [640, 480, 310]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g05892-01/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-05113",
+    "enabled": true,
+    "brand": "World Traveler",
+    "series": "サグレス2",
+    "model": "05113",
+    "emptyG": 5300,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 75,
+        "outerMm": [720, 490, 280]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g05113-02/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-01633",
+    "enabled": true,
+    "brand": "PROTECA",
+    "series": "フレスターEX2",
+    "model": "01633",
+    "emptyG": 5100,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 76,
+        "outerMm": [710, 410, 300]
+      },
+      {
+        "mode": "expanded",
+        "capacityL": 89,
+        "outerMm": [710, 410, 340]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g01633-01/",
+    "checkedOn": "2026-12-29"
+  },
+  {
+    "id": "ace-01543",
+    "enabled": true,
+    "brand": "PROTECA",
+    "series": "トライエアー",
+    "model": "01543",
+    "emptyG": 2300,
+    "includesProtrusions": true,
+    "states": [
+      {
+        "mode": "closed",
+        "capacityL": 77,
+        "outerMm": [680, 470, 290]
+      }
+    ],
+    "sourceUrl": "https://store.ace.jp/shop/g/g01543-11/",
+    "checkedOn": "2026-12-29"
+  }
+]

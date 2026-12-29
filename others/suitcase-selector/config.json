@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "estimate": {
+    "fixedL": 10,
+    "clothingL": { "light": 6, "regular": 8, "heavy": 11 },
+    "roundUpL": 5
+  },
+  "selection": { "maxExtraL": 10, "maxCards": 3 },
+  "reviewDays": { "product": 180, "cabin": 90, "link": 90 },
+  "affiliate": {
+    "enabled": false,
+    "operatorName": "",
+    "trackingId": "",
+    "linksByProductId": {}
+  }
+}
