@@ -8,9 +8,55 @@
   "selection": { "maxExtraL": 10, "maxCards": 3 },
   "reviewDays": { "product": 180, "cabin": 90, "link": 90 },
   "affiliate": {
-    "enabled": false,
-    "operatorName": "",
-    "trackingId": "",
-    "linksByProductId": {}
+    "enabled": true,
+    "operatorName": "y0_",
+    "trackingId": "ynattu003-22",
+    "linksByProductId": {
+      "ace-06701": {
+        "asin": "B0828PSVWL",
+        "url": "https://www.amazon.co.jp/dp/B0828PSVWL?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-05431": {
+        "asin": "B0CZT24Q6C",
+        "url": "https://www.amazon.co.jp/dp/B0CZT24Q6C?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-09161": {
+        "asin": "B0G255YXDR",
+        "url": "https://www.amazon.co.jp/dp/B0G255YXDR?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-01631": {
+        "asin": "B0HPSQ7PGR",
+        "url": "https://www.amazon.co.jp/dp/B0HPSQ7PGR?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-01471": {
+        "asin": "B0DBLGSB1D",
+        "url": "https://www.amazon.co.jp/dp/B0DBLGSB1D?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-05052": {
+        "asin": "B0BXNT7PYX",
+        "url": "https://www.amazon.co.jp/dp/B0BXNT7PYX?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-05892": {
+        "asin": "B0F7XMD5Q2",
+        "url": "https://www.amazon.co.jp/dp/B0F7XMD5Q2?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-05113": {
+        "asin": "B0C6151B97",
+        "url": "https://www.amazon.co.jp/dp/B0C6151B97?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      },
+      "ace-01543": {
+        "asin": "B0FTFFHDHZ",
+        "url": "https://www.amazon.co.jp/dp/B0FTFFHDHZ?tag=ynattu003-22",
+        "checkedOn": "2026-12-29"
+      }
+    }
   }
 }

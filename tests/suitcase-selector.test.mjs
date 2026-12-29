@@ -7,7 +7,8 @@ import { checkSize, checkWeight, selectRule, recommend } from "../others/suitcas
 
 const root = new URL("../others/suitcase-selector/", import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, root)));
-const config = read("config.json");
+const published = read("config.json");
+const config = { ...published, affiliate: { enabled: false, linksByProductId: {} } };
 const products = read("data/products.json");
 const cabin = read("data/cabin-rules.json");
 const date = "2026-12-29";
@@ -172,7 +173,7 @@ test("review periods count Japanese calendar days and expire independently", () 
 });
 
 test("audit enabled data, units, provenance, references, duplicates and actual catalog", () => {
-    const { errors, warnings } = audit(config, products, cabin);
+    const { errors, warnings } = audit(published, products, cabin);
     for (const warning of warnings) console.warn(warning);
     assert.deepEqual(errors, []);
     const a = sample("a");
@@ -183,6 +184,8 @@ test("audit enabled data, units, provenance, references, duplicates and actual c
     }
     assert.ok(audit(config, [a, a], rules, date).errors.length);
     assert.ok(audit(settingsWith(), [], rules, date).errors.length);
+    const duplicate = settingsWith(ad, { linksByProductId: { a: ad, b: ad } });
+    assert.match(audit(duplicate, [a, sample("b", 55)], rules, date).errors[0], /ASIN/);
     assert.ok(audit(config, [], [{ ...rule, maxCombinedG: 10 }], date).errors.length);
     assert.ok(audit({ ...config, estimate: {} }, [], [], date).errors.length);
 });

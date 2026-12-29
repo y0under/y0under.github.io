@@ -120,9 +120,12 @@ export function audit(config, products, rules, today = todayJST()) {
         (a.enabled && (!present(a.operatorName) || !present(a.trackingId))))) {
         errors.push("広告の設定・名義・ID を確認してください");
     }
+    const asins = new Map();
     for (const [id, link] of Object.entries(a?.linksByProductId ?? {})) {
         if (!Array.isArray(products) || !products.some(p => p?.id === id)) errors.push(id + " 参照先の商品がありません");
         if (!validLink(link, a.trackingId)) errors.push(id + " 広告リンクが不正です");
+        else if (asins.has(link.asin)) errors.push(id + " と " + asins.get(link.asin) + " で ASIN が重複しています");
+        else asins.set(link.asin, id);
         checkDate(id + " 広告", link?.checkedOn, "link");
     }
     return { errors, warnings };

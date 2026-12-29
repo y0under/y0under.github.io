@@ -37,7 +37,8 @@
         "outerMm": [530, 360, 280]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g06701-04/",
+    "color": "ガンメタリック",
+    "sourceUrl": "https://store.ace.jp/shop/g/g06701-02/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -55,7 +56,8 @@
         "outerMm": [540, 340, 240]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g05431-06/",
+    "color": "テラコッタ",
+    "sourceUrl": "https://store.ace.jp/shop/g/g05431-08/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -96,6 +98,7 @@
         "outerMm": [550, 350, 290]
       }
     ],
+    "color": "ブルーグリーン",
     "sourceUrl": "https://store.ace.jp/shop/g/g09161-04/",
     "checkedOn": "2026-12-29"
   },
@@ -119,7 +122,8 @@
         "outerMm": [550, 370, 270]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g01631-14/",
+    "color": "ブラック",
+    "sourceUrl": "https://store.ace.jp/shop/g/g01631-01/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -137,7 +141,8 @@
         "outerMm": [500, 400, 250]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g01471-13/",
+    "color": "ガンメタリック",
+    "sourceUrl": "https://store.ace.jp/shop/g/g01471-01/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -155,7 +160,8 @@
         "outerMm": [670, 450, 260]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g05052-02/",
+    "color": "ネイビーカーボン",
+    "sourceUrl": "https://store.ace.jp/shop/g/g05052-03/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -178,6 +184,7 @@
         "outerMm": [640, 480, 310]
       }
     ],
+    "color": "ブラック",
     "sourceUrl": "https://store.ace.jp/shop/g/g05892-01/",
     "checkedOn": "2026-12-29"
   },
@@ -196,7 +203,8 @@
         "outerMm": [720, 490, 280]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g05113-02/",
+    "color": "ミストラル",
+    "sourceUrl": "https://store.ace.jp/shop/g/g05113-15/",
     "checkedOn": "2026-12-29"
   },
   {
@@ -237,7 +245,8 @@
         "outerMm": [680, 470, 290]
       }
     ],
-    "sourceUrl": "https://store.ace.jp/shop/g/g01543-11/",
+    "color": "レッド",
+    "sourceUrl": "https://store.ace.jp/shop/g/g01543-10/",
     "checkedOn": "2026-12-29"
   }
 ]

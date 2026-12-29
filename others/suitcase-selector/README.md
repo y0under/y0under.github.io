@@ -27,7 +27,7 @@ node tests/suitcase-selector.browser.mjs "$quiz_tools/node_modules/playwright-co
 
 ## 初版の確認記録
 
-2026年12月29日に[メーカーの仕様と出典](data/products.json)を12型番、[国内線の規定](data/cabin-rules.json)を4区分確認しました。Amazon の発行済みリンクは未登録で、広告と独自イベントは初期状態で無効です。
+2026年12月29日に[メーカーの仕様と出典](data/products.json)を12型番、[国内線の規定](data/cabin-rules.json)を4区分確認しました。[広告設定](config.json)では9型番の Amazon.co.jp リンクを有効にしています。独自イベントは同意が得られるまで送信しません。
 
 標準の服、洗濯なし、追加0 L、お土産5 Lの結果です。最後の列は ANA・JAL ともに100席以上、荷物の重量は未入力で、外寸を満たす件数です。100席未満では表の5条件すべてで該当商品はありません。
 
@@ -42,6 +42,26 @@ node tests/suitcase-selector.browser.mjs "$quiz_tools/node_modules/playwright-co
 - `make test` と `make build` を実行し、仕様書の C01〜C07、A01〜A07、P01〜P06 と早見表の一致を確認しました。
 - Chrome の 320、390、430、1280 px 幅で入力、手持ちの比較、洗濯の変更と復元、対象便の切り替え、候補、条件変更、リセットを確認しました。320 px での文字200%表示、キーボード操作も検査しました。
 - 同意なし、JavaScript 無効、設定の再試行、商品未登録・取得失敗、規定の期限切れ、広告の名義・リンク・確認期限、模擬イベントの重複防止を検証しました。既存の言語診断・オーディオブック診断と一覧のブラウザテストも通過しました。
+
+### Amazon.co.jp の商品照合記録
+
+2026年12月29日に以下の掲載情報とメーカー仕様を照合しました。容量は通常時、拡張時の順です。サイト共通の名義 `y0_` とトラッキング ID `ynattu003-22` を使い、照合した ASIN から商品別の長い URL を作成しました。
+
+| 型番とメーカー仕様 | 容量（L） | 色 | ASIN | 照合に使った掲載情報 |
+| --- | ---: | --- | --- | --- |
+| [06701 プリマス](https://store.ace.jp/shop/g/g06701-02/) | 27 / 35 | ガンメタリック | `B0828PSVWL` | [価格.com](https://search.kakaku.com/ワールドトラベラー%20スーツケース/?category=0025_0005_0003) |
+| [05431 フレットボード](https://store.ace.jp/shop/g/g05431-08/) | 29 | テラコッタ | `B0CZT24Q6C` | [Doorzo](https://www.doorzo.com/tr/mall/amazon/detail/B0CZT24Q6C) |
+| [09161 クレスタS](https://store.ace.jp/shop/g/g09161-04/) | 35 / 42 | ブルーグリーン | `B0G255YXDR` | [価格.com](https://search.kakaku.com/エース%20スーツケース%E3%80%80クレスタＳ/) |
+| [01631 フレスターEX2](https://store.ace.jp/shop/g/g01631-01/) | 36 / 45 | ブラック | `B0HPSQ7PGR` | [ナビコア](https://navicore.link/posts/carry-on-suitcase-comparison/) |
+| [01471 マックスパス4](https://store.ace.jp/shop/g/g01471-01/) | 40 | ガンメタリック | `B0DBLGSB1D` | [Nomad Lab](https://www.nomad-lab.tokyo/proteca-maxpass-4-review/) |
+| [05052 パリセイド3-F](https://store.ace.jp/shop/g/g05052-03/) | 55 | ネイビーカーボン | `B0BXNT7PYX` | [10bestobaagen](https://10bestobaagen.jp/product/スーツケース-パリセイド/) |
+| [05892 ファームロード](https://store.ace.jp/shop/g/g05892-01/) | 63 / 75 | ブラック | `B0F7XMD5Q2` | [価格.com](https://search.kakaku.com/エース%20ファームロード/) |
+| [05113 サグレス2](https://store.ace.jp/shop/g/g05113-15/) | 75 | ミストラル | `B0C6151B97` | [価格.com](https://search.kakaku.com/ワールドトラベラー%20スーツケース/?category=0025_0005_0003) |
+| [01543 トライエアー](https://store.ace.jp/shop/g/g01543-10/) | 77 | レッド | `B0FTFFHDHZ` | [えらびなおし](https://erabinaoshi.jp/genres/checked-suitcase#pick-2) |
+
+Amazon.co.jp の商品詳細はこの環境から直接閲覧できないため、比較サイトなどの掲載商品とリンク先の ASIN を参照し、一部の色は掲載画像と公式の色見本で照合しました。公開前に Amazon.co.jp で選択される型番・容量・色と、アソシエイト管理画面でのリンクの有効性を再確認してください。02620（24 L）、09331（35 L）、01633（76 / 89 L）は該当する ASIN を確認できず、メーカーの仕様リンクだけを掲載しています。
+
+2026年12月30日に外部通信を遮断した Chrome で上記の早見表5条件を検査しました。初期条件の3泊4日では全3件に広告ボタンが表示されます。5〜440 L を5 L刻みで比較し、広告設定の前後で候補の型番・拡張状態・順位が一致しました。01543 は現在のカタログでは上位3件に入りません。実際の広告クリックや成果計測は行っていません。
 
 ## 計算とデータの更新
 
@@ -59,7 +79,7 @@ node tests/suitcase-selector.browser.mjs "$quiz_tools/node_modules/playwright-co
 ## 任意の広告と計測
 
 - 広告を使う場合は [Amazon の開示要件](https://affiliate.amazon.co.jp/help/node/topic/GPXFHVYZMTGPUMPE)、[運営規約](https://affiliate.amazon.co.jp/help/operating/agreement)、[プログラムポリシー](https://affiliate.amazon.co.jp/help/operating/policies)、[GitHub Pages の利用制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits)とサイトの登録状況を確認します。商取引の促進を主目的にする場合は商用利用に適した配信先を選びます。
-- `affiliate.enabled` を `false` にしてから、公開用の `operatorName` と発行済みの `trackingId` を設定します。メーカーと Amazon.co.jp の型番、容量、色、拡張条件を照合できた商品だけ、`linksByProductId` の商品 ID をキーに `asin`、`url`、`checkedOn` のオブジェクトを追加します。`https://www.amazon.co.jp/dp/<ASIN>?tag=<発行済みID>` 形式の特別リンクを追加パラメータも含めてそのまま使います。秘密鍵は置きません。
+- `affiliate.enabled` を `false` にしてから、公開用の `operatorName` と発行済みの `trackingId` を設定します。メーカーと Amazon.co.jp の型番、容量、色、拡張条件を照合できた商品だけ、`linksByProductId` の商品 ID をキーに `asin`、`url`、`checkedOn` のオブジェクトを追加します。商品データの `color` と `sourceUrl` もその色に合わせます。同じ ASIN を複数の ID に使うと検査でエラーになります。`https://www.amazon.co.jp/dp/<ASIN>?tag=<発行済みID>` 形式の特別リンクを追加パラメータも含めてそのまま使います。秘密鍵は置きません。
 - `enabled` を `true` にして検証とビルドを再実行し、開示文と広告ボタンの容量・リンク先・`rel` を確認します。対象を確認できないときは該当リンクを外します。メーカーの仕様リンク、件数、順位は広告に依存しません。
 - 既存の GTM 経由で計測する場合は同意がある間だけ `window.suitcaseAnalyticsAllowed = true` にし、撤回時には `false` に戻します。GPC または DNT が有効な場合も独自イベントを止めます。`suitcase_result` は初回・変更、容量帯、表示件数、`suitcase_own_check` は比較結果、`suitcase_no_match` は理由、`suitcase_offer_view` と `suitcase_offer_click` は商品 ID と順位だけを送ります。生の回答、広告 URL、タグを送らないよう GTM や GA4 自動計測の設定も点検します。
 

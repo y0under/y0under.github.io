@@ -110,20 +110,30 @@ export function renderProducts(container, result, request, config) {
         const liters = state.capacityL + " L";
         const volume = expanded ? "通常" + product.states[0].capacityL + " L・拡張時" + liters : liters;
         const extra = state.capacityL - targetL;
-        const why = extra ? "目安より" + extra + " Lの余裕があります。" : "帰りの目安と一致します。";
+        const mode = expanded ? "拡張時" : "通常時";
+        const why = extra ? mode + "は目安より" + extra + " Lの余裕があります。" : mode + "の容量が帰りの目安と一致します。";
+        const name = [product.brand, product.series].filter(Boolean).join(" ");
+        const heading = node("h3", product.model + " ");
+        heading.append(node("span", volume));
+        const measurements = node("p", "", "measurements");
+        measurements.append(
+            node("span", (expanded ? "拡張時の外寸 " : "外寸 ") + cm(state.outerMm)),
+            node("span", "3辺合計 " + state.outerMm.reduce((a, b) => a + b) / 10 + " cm"),
+            node("span", "本体 " + kg(product.emptyG)),
+        );
         card.append(
-            node("p", [product.brand, product.series].filter(Boolean).join(" "), "hint"),
-            node("h3", product.model + "　" + volume),
-            node("p", (expanded ? "拡張すると" : "通常時で") + why),
-            node("p", (expanded ? "拡張時の" : "") + "外寸 " + cm(state.outerMm) +
-                "（計" + state.outerMm.reduce((a, b) => a + b) / 10 + " cm）／本体 " + kg(product.emptyG)),
+            node("p", product.color ? name + " ／ " + product.color : name, "hint"),
+            heading,
+            node("p", why),
+            measurements,
         );
         if (rule) {
             showChecks(card, size, weight);
             card.append(source(rule));
         } else if (wantsCabin) card.append(node("p", "機内条件は未確認", "caution"));
         if (url) {
-            const offer = link(url, "Amazonでこの" + volume + "モデルを見る（広告）", true);
+            const offer = link(url, "", true);
+            offer.append(node("span", volume), " ", node("span", "Amazonで見る（広告）"));
             offer.dataset.product = product.id;
             offer.dataset.rank = i + 1;
             card.append(offer);

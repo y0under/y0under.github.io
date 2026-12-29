@@ -1,7 +1,9 @@
-// Run against the development build. No network, clipboard or real Amazon links.
+// Run against the development build. No network, clipboard or clicks on real Amazon links.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { todayJST } from "../others/suitcase-selector/catalog.mjs";
+import { recommend } from "../others/suitcase-selector/recommend.mjs";
 
 const { chromium } = await import(process.argv[2] ? pathToFileURL(process.argv[2]) : "playwright-core");
 const browser = await chromium.launch({ channel: "chrome" });
@@ -10,7 +12,8 @@ const url = root + "others/suitcase-selector/";
 const site = new URL("../_site/", import.meta.url);
 const read = file => JSON.parse(readFileSync(new URL("others/suitcase-selector/" + file, site)));
 const checkedOn = "2026-12-29";
-const config = { ...read("config.json"), affiliate: { enabled: false } };
+const published = read("config.json");
+const config = { ...published, affiliate: { enabled: false } };
 // Test products are independent of inventory changes, including an empty real catalog.
 const catalog = [25, 35, 40, 42, 45, 55, 75].map(capacityL => ({
     id: "test-" + capacityL, brand: "テスト", model: "型番" + capacityL, enabled: true, emptyG: 2600,
@@ -317,7 +320,7 @@ try {
     assert.equal((await events()).length, 1);
     await click("#show-products");
     await match("#offers", /Amazon のアソシエイトとして、テストは適格販売により収入を得ています。/);
-    await match(".offer", /40 L.*広告/);
+    await match(".offer", /40 L\s*Amazonで見る（広告）/);
     assert.equal(await el(".offer").getAttribute("rel"), "sponsored noopener");
     assert.equal(await el(".offer").getAttribute("href"), link.url);
     await el(".offer").scrollIntoViewIfNeeded();
@@ -353,6 +356,51 @@ try {
     await match("#cabin-check", /機内条件は未確認/);
     await count(".model", 0);
     console.log("✓ test-only ads, disclosure, view deduplication, attribution and opt-out");
+
+    // Verify the built catalog separately. Only inspect destinations, even when ads are enabled.
+    settings = published;
+    products = read("data/products.json");
+    cabin = read("data/cabin-rules.json");
+    const now = new Date();
+    await page.clock.setFixedTime(now);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await ready();
+    for (const nights of [3, 1, 2, 5, 7]) {
+        await click(nights === 3 ? "#calculate" : 'button[data-nights="' + nights + '"]');
+        await click("#show-products");
+        const targetL = Number.parseInt(await el("#target").innerText(), 10);
+        const { cards } = recommend(products, settings, { targetL }, todayJST(now));
+        await count(".model", cards.length);
+        if (cards.some(c => c.url)) {
+            assert.equal(await el("#offers > .hint").innerText(),
+                "Amazon のアソシエイトとして、" + settings.affiliate.operatorName + "は適格販売により収入を得ています。");
+        } else await count("#offers > .hint", 0);
+        for (const [index, { product, state, url }] of cards.entries()) {
+            const card = el(".model").nth(index);
+            assert.ok((await card.innerText()).includes(product.model));
+            assert.equal(await card.locator("a:not(.offer)").getAttribute("href"), product.sourceUrl);
+            const offer = card.locator(".offer");
+            assert.equal(await offer.count(), url ? 1 : 0);
+            if (!url) continue;
+            assert.ok(await offer.isVisible());
+            if (product.color) assert.ok((await card.innerText()).includes(product.color));
+            assert.equal(await offer.getAttribute("href"), url);
+            assert.equal(await offer.getAttribute("rel"), "sponsored noopener");
+            assert.equal(await offer.getAttribute("data-product"), product.id);
+            assert.equal(await offer.getAttribute("data-rank"), String(index + 1));
+            const label = await offer.textContent();
+            assert.ok(label.includes(state.capacityL + " L") && label.includes("広告"));
+            if (state.mode === "expanded") assert.ok(label.includes("通常" + product.states[0].capacityL + " L・拡張時"));
+        }
+        await layout();
+        if (nights === 3) {
+            const largeText = await page.addStyleTag({ content: "html { font-size: 200% }" });
+            await layout();
+            await largeText.evaluate(style => style.remove());
+        }
+        assert.deepEqual(await events(), []);
+    }
+    console.log("✓ published models, colors, capacity labels and destinations without navigation");
 
     page = await openPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     await page.goto(url);
