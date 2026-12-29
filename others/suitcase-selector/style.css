@@ -68,6 +68,7 @@ svg {
 }
 header { background: white; border-bottom: 1px solid var(--line); }
 nav, main, footer { width: min(92%, 1040px); margin: auto; }
+main { container-type: inline-size; }
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -260,10 +261,12 @@ footer p { margin-top: 6px; }
     .intro img { max-height: 48px; }
     .intro p { font-size: .82rem; }
 }
-@media (max-width: 19rem) {
+@container (max-width: 18rem) {
     .intro img { display: none; }
-    .stepper { flex-wrap: wrap; }
-    .choices, .dimensions { grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr)); }
+    .stepper { flex-wrap: wrap; justify-content: space-between; width: 100%; }
+    .stepper input { width: 1.55em; }
+    .stepper button { flex: none; }
+    .choices { grid-template-columns: repeat(auto-fit, minmax(min(4.25rem, 100%), 1fr)); }
     .dimensions { grid-template-columns: 1fr; }
     .unit { max-width: 100%; }
     .line select { width: 100%; }

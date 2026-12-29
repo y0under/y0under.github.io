@@ -12,6 +12,7 @@ const results = byId("results");
 const products = byId("products");
 const flight = byId("flight");
 let config, catalog, rules;
+let loading = true;
 let active = false;
 let previousInterval = null;
 let capacityOnly = false;
@@ -88,13 +89,17 @@ function syncControls() {
 }
 
 for (const input of fields) {
+    const unit = input.closest(".unit");
+    if (unit) {
+        input.setAttribute("aria-label", input.labels[0].textContent + "（" + unit.textContent.trim() + "）");
+    }
     const error = document.createElement("p");
     error.id = input.id + "-error";
     error.className = "error";
     error.setAttribute("role", "alert");
     error.hidden = true;
     input.setAttribute("aria-describedby", [input.getAttribute("aria-describedby"), error.id].filter(Boolean).join(" "));
-    (input.closest(".line") ?? input.closest(".unit")).after(error);
+    (input.closest(".line") ?? unit).after(error);
 }
 
 function readField(input, normalize) {
@@ -123,6 +128,7 @@ function readInputs(normalize) {
     const choice = name => controls[name].value === "custom" ? values[name + "-value"] : Number(controls[name].value);
     const transport = byId("transport").value;
     const cabin = transport === "cabin";
+    // Inputs have at most one decimal place. Convert tenths of kg to integer grams.
     const grams = id => values[id] == null ? null : values[id] * 10 * 100;
     return {
         nights: n, clothing: controls.clothing.value, interval: choice("interval"),
@@ -187,7 +193,7 @@ function update(commit = true) {
     const comparison = Number.isNaN(trip.capacity) ? null : compareOwn(current, trip.capacity);
     const wantsCabin = trip.transport === "cabin";
     const rule = wantsCabin && selectRule(rules, trip, config.reviewDays.cabin, today);
-    const hasOwn = comparison || trip.emptyG != null || trip.outerMm.some(mm => mm != null);
+    const hasOwn = trip.capacity != null || trip.emptyG != null || trip.outerMm.some(mm => mm != null);
     const size = hasOwn && rule && checkSize(rule, trip.outerMm, trip.includesProtrusions);
     const weight = hasOwn && rule && checkWeight(rule, trip.emptyG, trip.contentsG, trip.personalG);
     const exceeded = size?.status === "over" || weight?.status === "over";
@@ -196,15 +202,16 @@ function update(commit = true) {
         contentsG: trip.contentsG, personalG: trip.personalG };
     const cabinCheck = byId("cabin-check");
     const show = byId("show-products");
-    products.hidden = show.hidden = invalid.length > 0;
-    cabinCheck.hidden = !wantsCabin || invalid.length > 0;
+    byId("loading").hidden = !loading;
+    products.hidden = show.hidden = loading || invalid.length > 0;
+    cabinCheck.hidden = !wantsCabin || products.hidden;
     if (invalid.length || rendered !== stamp) {
         renderEstimate(trip, current, comparison);
         byId("copy-text").hidden = true;
         byId("copied").textContent = "";
         observer?.disconnect();
         rendered = "";
-        if (invalid.length) return;
+        if (products.hidden) return;
         if (wantsCabin) renderFlight(cabinCheck, rule, size, weight);
     }
     const found = recommend(catalog, config, request, today);
@@ -299,8 +306,8 @@ byId("show-products").addEventListener("click", () => {
     products.open = true;
     focusAt(byId("product-heading"));
 });
-products.addEventListener("toggle", () => {
-    if (products.open) update();
+products.querySelector("summary").addEventListener("click", () => {
+    if (!products.open) update();
 });
 products.addEventListener("click", event => {
     if (event.target.id === "capacity-only") {
@@ -341,20 +348,23 @@ document.addEventListener("visibilitychange", () => {
 });
 
 async function load(path) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
-        const response = await fetch(path, { cache: "no-cache" });
+        const response = await fetch(path, { cache: "no-cache", signal: controller.signal });
         if (response.ok) return await response.json();
     } catch {
         // Each missing resource has an independent fallback.
+    } finally {
+        clearTimeout(timer);
     }
     return null;
 }
 
 async function start() {
     byId("retry").disabled = true;
-    [config, catalog, rules] = await Promise.all([
-        load("./config.json"), load("./data/products.json"), load("./data/cabin-rules.json"),
-    ]);
+    const references = Promise.all([load("./data/products.json"), load("./data/cabin-rules.json")]);
+    config = await load("./config.json");
     const ready = validSettings(config);
     byId("retry").disabled = false;
     byId("failed").hidden = ready;
@@ -362,6 +372,10 @@ async function start() {
     conditions.hidden = false;
     document.querySelectorAll(".try").forEach(el => { el.hidden = false; });
     update();
+    // Never block the estimate on optional downloads.
+    [catalog, rules] = await references;
+    loading = false;
+    if (active) update();
 }
 
 byId("retry").addEventListener("click", start);

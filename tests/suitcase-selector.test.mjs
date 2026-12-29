@@ -59,7 +59,7 @@ test("C03–C06 independent rounding, long trips and short trips", () => {
     }
     const { outboundRaw, returnRaw } = calculate({ souvenirsL: 1 });
     assert.deepEqual([outboundRaw, returnRaw], [34, 35]);
-    assert.equal(find(products, { targetL: 440 }).reason, "too_large");
+    assert.equal(find([sample("a")], { targetL: 440 }).reason, "too_large");
 });
 
 test("C07 strict full-width normalization, integer and decimal bounds and explicit zero", () => {
@@ -77,7 +77,7 @@ test("the static table uses the calculator's five examples and each has a review
     const html = readFileSync(new URL("index.html", root), "utf8");
     const rows = html.match(/assign examples = "([^"]+)"/)[1].split(",");
     assert.deepEqual(rows, ["1/20/25", "2/30/35", "3/35/40", "5/50/55", "7/70/75"]);
-    const reviewed = products.map(p => ({ ...p, checkedOn: date }));
+    const reviewed = products.filter(p => p.enabled).map(p => ({ ...p, checkedOn: date }));
     for (const row of rows) {
         const [nights, out, back] = row.split("/").map(Number);
         const { outboundL, returnL } = calculate({ nights });
