@@ -7,9 +7,12 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const root = "http://127.0.0.1/project/";
 const url = root + "others/language-quiz/";
 const key = "language-quiz:/project/others/language-quiz/";
+const quickKey = "language-quiz:quick:/project/others/language-quiz/";
+const lastKey = "language-quiz:last:/project/others/language-quiz/";
 const site = new URL("../_site/", import.meta.url);
 const read = file => JSON.parse(readFileSync(new URL("others/language-quiz/data/" + file + ".json", site)));
 const { questions } = read("questions");
+const { questionIds } = read("quick");
 const candidates = read("languages").languages.map(language => language.name);
 const noAds = read("recommendations");
 noAds.amazon.enabled = false;
@@ -58,6 +61,271 @@ async function checkNoLanguageNames() {
     for (const name of candidates) assert.ok(!text.includes(name), `Premature language name: ${name}`);
 }
 const done = label => console.log("✓", label);
+const quickSaved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), quickKey);
+const events = () => page.evaluate(() => window.dataLayer);
+const remaining = "通常版に進む（残り90問）";
+const quickStart = () => find("#quick-start:enabled").press("Enter");
+const continueFull = () => find("#continue-full").press("Enter");
+async function prepare(full, quick, last) {
+    await page.evaluate(pairs => {
+        for (const [key, value] of pairs) {
+            if (value == null) localStorage.removeItem(key);
+            else localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+        }
+    }, [[key, full], [quickKey, quick], [lastKey, last]]);
+    await page.reload();
+}
+async function progress(value, max) {
+    assert.equal(await find("progress").getAttribute("value"), String(value));
+    assert.equal(await find("progress").getAttribute("max"), String(max));
+}
+function confirmOnce(accept, match) {
+    page.once("dialog", async dialog => {
+        assert.match(dialog.message(), match);
+        await (accept ? dialog.accept() : dialog.dismiss());
+    });
+}
+
+async function checkQuick() {
+    await page.addInitScript(() => {
+        window.dataLayer = [];
+        if (sessionStorage.getItem("testEvents")) window.languageQuizAnalyticsAllowed = true;
+    });
+    await page.setViewportSize({ width: 320, height: 760 });
+    await prepare();
+    await find("#quick-start.primary:enabled").waitFor();
+    await checkWidth();
+    assert.equal(await find("#start.secondary").innerText(), "通常版を始める（100問）");
+    await quickStart();
+    await progress(0, 10);
+    for (let i = 0; i < 10; i++) {
+        assert.equal(await find("h1.question").innerText(), questions.find(q => q.id === questionIds[i]).text);
+        assert.equal(await find(".meta b").innerText(), `簡易版　${i + 1}問目 / 全10問`);
+        assert.equal(await find(".next-chapter").count(), 0);
+        if (i === 4) {
+            await page.reload();
+            await progress(4, 10);
+            await press("中断して開始画面へ");
+            await press("簡易版を再開（4/10問回答済み）");
+            await press("← 戻る");
+            await answer(5);
+            await press("次へ →");
+        }
+        if (i === 9) {
+            await press("回答一覧");
+            assert.equal(await find(".review-item").count(), 10);
+            assert.ok(await button("結果を見る →").isDisabled());
+            await press("未回答の設問へ");
+            await page.setViewportSize({ width: 390, height: 844 });
+        }
+        await answer(i === 1 ? 4 : 2);
+    }
+    await button(remaining).waitFor();
+    assert.match(await find(".quick-result h1").innerText(), /JavaScript/);
+    assert.equal(await find(".quick-result h1").evaluate(node => document.activeElement === node), true);
+    const box = await button(remaining).boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= 844);
+    assert.equal(await find(".book, .task, .ad-info, a[rel~=sponsored]").count(), 0);
+    assert.deepEqual(await events(), []);
+    assert.equal(await saved(), null);
+    const finished = await quickSaved();
+    assert.equal(finished.answers.q021, null);
+    await press("開始画面へ");
+    assert.ok(await find("#transfer-tip").isVisible());
+    await press("通常版を始める（100問）");
+    await progress(0, 100);
+    assert.equal((await saved()).current, 0);
+    await press("中断して開始画面へ");
+    await press("簡易版の結果を見る");
+    await continueFull();
+    await progress(10, 100);
+    await press("← 戻る");
+    assert.equal(await find("#continue-full").innerText(), "通常版を再開（残り90問）");
+    await press("簡易版の回答を見直す");
+    await find(".review-item").first().press("Enter");
+    await answer(4);
+    await page.reload();
+    await press("結果に戻る");
+    assert.equal((await quickSaved()).answers.q001, 2);
+    assert.deepEqual((await saved()).answers, finished.answers);
+    await continueFull();
+    await progress(10, 100);
+    assert.equal((await saved()).current, 1);
+    assert.deepEqual(await events(), []);
+    done("10 questions, pause, back, revise, independent saves, full starts empty, mobile CTA");
+
+    await page.evaluate(() => sessionStorage.setItem("testEvents", "yes"));
+    const allNeutral = Object.fromEntries(questionIds.map(id => [id, 0]));
+    const sample = extra => ({ ...finished, answers: { ...allNeutral, ...extra }, milestone: null });
+    await prepare(null, sample({ q011: 2 }), "quick");
+    await button(remaining).waitFor();
+    assert.deepEqual(await events(), [{ event: "language_quick_result" }]);
+    await page.reload();
+    await button(remaining).waitFor();
+    assert.deepEqual(await events(), []);
+    await find("#continue-full").evaluate(b => { b.click(); b.click(); });
+    await progress(10, 100);
+    assert.deepEqual(await events(), [{ event: "language_quick_continue" }]);
+    assert.doesNotMatch(await find("#question").innerText(), /第2問/);
+    await page.reload();
+    const extra = questions.filter(q => !questionIds.includes(q.id));
+    for (const [i, q] of extra.entries()) {
+        assert.equal(await find("#question").innerText(), q.text);
+        if (q.id === "q010") assert.match(await find(".next-chapter").innerText(), /第2章/);
+        if (q.id === "q012") {
+            await progress(19, 100);
+            await press("← 戻る");
+            assert.equal((await saved()).current, 9);
+            await press("次へ →");
+        }
+        if (i === 89) {
+            await progress(99, 100);
+            await press("回答一覧");
+            assert.ok(await button("結果を見る →").isDisabled());
+            await press("未回答の設問へ");
+        }
+        await answer(q.id === "q062" ? 4 : 2);
+    }
+    await progress(100, 100);
+    assert.deepEqual(await events(), [{ event: "language_full_first_answer" }]);
+    await find(".review details").first().locator("summary").press("Enter");
+    await find(".review-item").first().press("Enter");
+    await answer(5);
+    await progress(100, 100);
+    assert.equal((await quickSaved()).answers.q001, 0);
+    await answer(2);
+    await press("見直しに戻る");
+    await press("結果を見る →");
+    await find(".book").first().waitFor();
+    assert.equal(await find(".result h1").innerText(), "TypeScript");
+    assert.deepEqual(await events(), [{ event: "language_full_first_answer" }, { event: "language_full_complete" }]);
+    const final = await saved();
+    const summary = await find(".result").innerText();
+    await page.reload();
+    await find(".book").first().waitFor();
+    assert.deepEqual(await events(), []);
+    await prepare();
+    await press("通常版を始める（100問）");
+    for (const q of questions) await answer(q.id === "q011" || q.id === "q062" ? 4 : 2);
+    await press("結果を見る →");
+    await find(".book").first().waitFor();
+    assert.deepEqual((await saved()).answers, final.answers);
+    assert.equal(await find(".result").innerText(), summary);
+    assert.deepEqual(await events(), []);
+    done("90 new answers, skip q011 and q091, review, independent edit, same result and books, one-time events");
+
+    const partial = { ...final, answers: Object.fromEntries(questions.slice(0, 37).map(q => [q.id, null])),
+        current: 37, history: [], screen: "question", fromQuick: false, milestone: null };
+    await prepare(partial, sample({ q001: 2 }), "quick");
+    await button("通常版を再開（残り63問）").waitFor();
+    assert.match(await find(".continue").innerText(), /追加されません/);
+    assert.doesNotMatch(await find(".continue").innerText(), /90問/);
+    confirmOnce(false, /37件/);
+    await press("この10問で通常版をやり直す");
+    assert.deepEqual(await saved(), partial);
+    await continueFull();
+    await progress(37, 100);
+    assert.deepEqual((await saved()).answers, partial.answers);
+    await press("中断して開始画面へ");
+    assert.equal(await find(".start .primary").innerText(), "通常版を再開（37/100問回答済み）");
+    await quickStart();
+    const other = await context.newPage();
+    await other.goto(root);
+    await other.evaluate(([k, data]) => localStorage.setItem(k, JSON.stringify(data)), [key, final]);
+    await button("通常版の結果を見る").waitFor();
+    await other.close();
+    await continueFull();
+    await find(".book").first().waitFor();
+    assert.equal(await find(".result").innerText(), summary);
+    assert.deepEqual(await events(), []);
+    await prepare(null, sample({ q001: 2 }), "quick");
+    await button(remaining).waitFor();
+    await put(JSON.stringify(partial));
+    await continueFull();
+    await button("通常版を再開（残り63問）").waitFor();
+    assert.deepEqual(await saved(), partial);
+    confirmOnce(true, /37件/);
+    await press("この10問で通常版をやり直す");
+    await progress(10, 100);
+    await answer(3);
+    assert.deepEqual(await events(), [{ event: "language_quick_result" }]);
+    await page.reload();
+    await progress(11, 100);
+    await press("中断して開始画面へ");
+    confirmOnce(true, /簡易版/);
+    await press("簡易版を最初から");
+    await progress(0, 10);
+    assert.equal(Object.keys((await saved()).answers).length, 11);
+    await press("保存と回答の消去");
+    confirmOnce(true, /簡易版と通常版/);
+    await press("回答を消去");
+    assert.equal(await saved(), null);
+    assert.equal(await quickSaved(), null);
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), lastKey), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
+    done("37 and 100 saved, live second tab, stale click, cancel, replace, restart and erase");
+
+    await page.evaluate(() => sessionStorage.removeItem("testEvents"));
+    ads = true;
+    await prepare(null, sample({ q001: 2 }), "quick");
+    await find("#disclosure").waitFor();
+    assert.equal(await find(".book, a[rel~=sponsored], .ad-info").count(), 0);
+    assert.equal(await find(".quick-result .summary").innerText(), read("languages").languages[0].reasons.automation);
+    ads = false;
+    const unknown = Object.fromEntries(questionIds.map(id => [id, null]));
+    for (const values of [allNeutral, unknown, { ...unknown, q001: 0 }]) {
+        await prepare(null, sample(values), "quick");
+        await button(remaining).waitFor();
+        assert.match(await find(".quick-result h1").innerText(), /10問では候補を絞れませんでした/);
+        assert.equal(await find(".comparison").count(), 1);
+        assert.ok(await button(remaining).isEnabled());
+        assert.deepEqual(await events(), []);
+    }
+    await page.setViewportSize({ width: 320, height: 760 });
+    await prepare(null, sample({ q001: 1, q036: 1 }), "quick");
+    assert.match(await find(".comparison").innerText(), /C\+\+ と Rust が同点/);
+    await checkWidth();
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    await checkWidth();
+    await continueFull();
+    await progress(10, 100);
+    await checkWidth();
+    await page.setViewportSize({ width: 1360, height: 900 });
+    await prepare("{", sample({ q011: 2, q016: 2 }), "quick");
+    assert.match(await find(".comparison").innerText(), /僅差/);
+    assert.match(await find("#notice").innerText(), /通常版/);
+    confirmOnce(false, /復元できない/);
+    await continueFull();
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), key), "{");
+    await prepare(partial, "{", "home");
+    await find("#quick-start:enabled").waitFor();
+    assert.match(await find("#notice").innerText(), /簡易版/);
+    await find("#start").press("Enter");
+    await progress(37, 100);
+    done("fallback, tie, narrow margin, enlarged text, corrupt full and quick saves");
+
+    blocked = "quick.json";
+    await prepare(partial, null, "home");
+    await find("#quick-error").waitFor();
+    await find("#start").press("Enter");
+    await progress(37, 100);
+    await press("中断して開始画面へ");
+    blocked = "";
+    await page.route("**/quick.json", route => route.fulfill({ json: { version: 1, questionIds: [] } }), { times: 1 });
+    await find("#quick-retry").press("Enter");
+    await find("#quick-retry:enabled").waitFor();
+    assert.ok(await find("#quick-start").isDisabled());
+    await find("#quick-retry").press("Enter");
+    await quickStart();
+    await progress(0, 10);
+    blocked = "recommendations.json";
+    await prepare(null, sample({ q001: 2 }), "quick");
+    await button(remaining).waitFor();
+    await continueFull();
+    await progress(10, 100);
+    blocked = "";
+    done("quick-only fetch and validation errors, retry, catalog failure");
+}
 
 try {
     console.log("Chrome", browser.version());
@@ -117,7 +385,7 @@ try {
             await find("#start:enabled").waitFor();
             assert.match(await find("#start").innerText(), /37\/100/);
             page.once("dialog", dialog => dialog.dismiss());
-            await press("最初から");
+            await press("通常版を最初から");
             assert.equal((await saved()).current, 37);
             await find("#start").press("Enter");
         }
@@ -200,7 +468,7 @@ try {
     page.once("dialog", dialog => dialog.accept());
     await press("もう一度診断する");
     assert.match(await find("h1.question").innerText(), /第1問/);
-    assert.equal(await saved(), null);
+    assert.deepEqual((await saved()).answers, {});
     assert.equal(await page.evaluate(() => localStorage.getItem("unrelated")), "keep");
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [axis, expected, runner] of [[null, "Python", ""], ["interop", "Java", "C#"]]) {
@@ -246,18 +514,25 @@ try {
         await page.reload();
         await find("#start:enabled").waitFor();
         assert.ok(await find("#notice").isVisible());
+        assert.equal(await page.evaluate(k => localStorage.getItem(k), key), raw);
+        page.once("dialog", dialog => dialog.accept());
         await find("#start").press("Enter");
         assert.equal((await saved()).current, 0);
     }
+    await checkQuick();
     await page.addInitScript(() => Object.defineProperty(window, "localStorage", {
         get() { throw new DOMException("Storage blocked", "SecurityError"); },
     }));
     await page.reload();
     await find("#start:enabled").waitFor();
-    assert.match(await find("#notice").innerText(), /このタブを閉じると回答が消えます/);
-    await find("#start").press("Enter");
+    assert.match(await find("#notice").innerText(), /このタブを閉じるか再読み込みすると回答が消えます/);
+    await quickStart();
+    for (let n = 0; n < 10; n++) await answer(5);
+    assert.doesNotMatch(await find(".continue").innerText(), /中断しても再開/);
+    await continueFull();
+    await progress(10, 100);
     await answer(5);
-    assert.match(await find("h1.question").innerText(), /第2問/);
+    await progress(11, 100);
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     done("restart, isolated storage, corrupt/old/blocked saves, zero external requests");

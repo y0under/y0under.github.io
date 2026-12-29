@@ -2,6 +2,49 @@ import { action, descriptions, element, link } from "./dom.js";
 import { disclosureText, getAmazonUrl } from "./amazon.js";
 import { roles } from "./validate.js";
 
+export function renderQuickResult(container, result, full, { proceed, review, home, persistent }) {
+    const { name, summary } = result.language;
+    const title = element("h1");
+    container.append(element("p", "eyebrow", "簡易版の結果　10問回答済み"), title);
+    if (result.fallback) {
+        title.textContent = "10問では候補を絞れませんでした";
+        container.append(element("p", "summary", `入門候補として ${name} を参考にしてください。${summary}`));
+        container.append(element("p", "comparison", "通常版では、ゲーム制作やデータ分析など、ほかの興味も探れます。"));
+    } else {
+        title.append("第一候補は ", element("strong", "", name), " です");
+        const reason = result.reasons[0];
+        container.append(element("p", "summary", reason ? reason.text : "この言語の特徴　" + summary));
+        if (result.runner) {
+            const difference = result.tied ? "同点" : "僅差";
+            container.append(element("p", "comparison",
+                `${name} と ${result.runner.name} が${difference}です。通常版では、開発の進め方や間違いの防ぎ方も詳しく聞きます。`));
+        }
+    }
+
+    const panel = element("section", "continue");
+    panel.append(element("h2", "", "最初に何を作り、どの本から読む？"),
+        element("p", "", "通常版では、週末に試せる制作課題と、入門から発展までの学習本3冊を紹介します。"));
+    let label;
+    if (full.error) {
+        panel.append(element("p", "", "通常版の保存データを読み取れません。やり直すと、復元できない保存分を置き換えます。"));
+        label = "この10問で通常版をやり直す";
+    } else if (full.count) {
+        panel.append(element("p", "", "通常版の回答をそのまま使います。今回の簡易版の回答は追加されません。"));
+        label = full.count === 100 ? "通常版の結果を見る" : `通常版を再開（残り${100 - full.count}問）`;
+    } else {
+        panel.append(element("p", "", "この10問は回答済みです。" + (persistent ? "途中で中断しても再開できます。" : "")));
+        label = "通常版に進む（残り90問）";
+    }
+    const primary = action(label, () => proceed(Boolean(full.error)), "primary");
+    primary.id = "continue-full";
+    panel.append(primary);
+    if (full.count < 100) panel.append(element("p", "muted", "追加の回答で候補が変わることがあります。"));
+    if (full.count) panel.append(action("この10問で通常版をやり直す", () => proceed(true), "link replace"));
+    const actions = element("div", "actions");
+    actions.append(action("簡易版の回答を見直す", review, "link"), action("開始画面へ", home, "link"));
+    container.append(panel, actions);
+}
+
 export function renderBooks(section, catalog, id, retry) {
     section.replaceChildren(element("h2", "", "学習を進める3冊"));
     if (catalog === undefined) {

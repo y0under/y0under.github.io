@@ -11,7 +11,7 @@ const cards = [
     },
     {
         name: "language-quiz", brand: "Technical Notes",
-        title: "100問で見つける、<br>次に学ぶ言語", subtitle: "無料のプログラミング言語診断",
+        title: "プログラミング<br>言語診断", subtitle: "簡易版 10問 ・ 通常版 100問",
         artwork: "../others/language-quiz/desk.svg",
     },
     {

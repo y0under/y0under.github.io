@@ -9,6 +9,7 @@ export function quizStorage(path, getStorage = () => window.localStorage) {
     };
     const memory = new Map();
     let storage;
+    let writable = false;
     try {
         storage = getStorage();
         for (const [name, key] of Object.entries(keys)) memory.set(name, storage.getItem(key));
@@ -17,16 +18,17 @@ export function quizStorage(path, getStorage = () => window.localStorage) {
             storage.setItem(probe, "1");
             storage.removeItem(probe);
         }
+        writable = true;
     } catch {
-        storage = null;
+        // Even if quota blocks writes we can still remove data on an explicit reset.
     }
 
     function read(name) {
-        if (storage) {
+        if (writable) {
             try {
                 memory.set(name, storage.getItem(keys[name]));
             } catch {
-                storage = null;
+                writable = false;
             }
         }
         return memory.get(name) ?? null;
@@ -34,23 +36,23 @@ export function quizStorage(path, getStorage = () => window.localStorage) {
 
     function write(name, value) {
         memory.set(name, value);
-        if (!storage) return;
+        if (!storage || (!writable && value !== null)) return;
         try {
             if (value === null) storage.removeItem(keys[name]);
             else storage.setItem(keys[name], value);
         } catch {
-            storage = null;
+            writable = false;
         }
     }
 
-    return { read, write, keys, get persistent() { return Boolean(storage); } };
+    return { read, write, keys, get persistent() { return writable; } };
 }
 
 export function session(storage, name, questions, questionVersion, scoreVersion, quickVersion) {
     const fresh = () => emptyState(questionVersion, scoreVersion, quickVersion);
     let previous;
     const record = {
-        name, questions, fresh, state: fresh(),
+        name, questions, quickVersion, state: fresh(),
         // A bad record stays on disk until the user explicitly replaces it.
         refresh() {
             const raw = storage.read(name);

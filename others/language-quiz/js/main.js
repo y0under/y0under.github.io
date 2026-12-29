@@ -1,225 +1,204 @@
 import { diagnose } from "./score.js";
-import { emptyState, options, restore } from "./state.js";
-import { validateBooks, validateQuiz } from "./validate.js";
-import { action, element } from "./dom.js";
+import { answeredCount, nextUnanswered, transfer } from "./state.js";
+import { quizStorage, session } from "./storage.js";
+import { validateBooks, validateQuick, validateQuiz } from "./validate.js";
 import { disclosureText } from "./amazon.js";
-import { renderBooks, renderResult } from "./results.js";
+import { renderBooks, renderQuickResult, renderResult } from "./results.js";
+import { renderQuestions } from "./questions.js";
 
 const byId = id => document.getElementById(id);
 const home = byId("home");
 const activity = byId("activity");
-const storageKey = "language-quiz:" + new URL("./", location.href).pathname;
-const noStorage = "このタブを閉じると回答が消えます";
-let quiz, profiles, catalog, state, labels;
+const storage = quizStorage(new URL("./", location.href).pathname);
+const noStorage = "このタブを閉じるか再読み込みすると回答が消えます";
+const count = record => answeredCount(record.questions, record.state.answers);
+const complete = record => count(record) === record.questions.length;
+let quiz, profiles, catalog, labels;
+let full, quick, active;
 let bookSection, resultId;
-let storage;
-let lastAnswer = -Infinity;
+let lastTap = -Infinity;
 
-function notice(message) {
-    byId("notice").textContent = message;
-    byId("notice").hidden = !message;
-    document.querySelector(".save-info").hidden = !storage;
+function notices(message = "") {
+    const notice = byId("notice");
+    notice.textContent = [message, full.error, quick?.error, full.revision, !storage.persistent && noStorage]
+        .filter(Boolean).join(" ");
+    notice.hidden = !notice.textContent;
+    document.querySelector(".save-info").hidden = !storage.persistent;
 }
 
-function fresh() {
-    return emptyState(quiz.version, profiles.version);
+// The existing GTM container may opt in only while analytics consent is granted.
+function allowed() {
+    return window.languageQuizAnalyticsAllowed === true && Array.isArray(window.dataLayer)
+        && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1";
 }
 
-function loadState() {
-    state = fresh();
-    let raw;
-    try {
-        storage = window.localStorage;
-        raw = storage.getItem(storageKey);
-        if (raw === null) {
-            storage.setItem(storageKey, JSON.stringify(state));
-            storage.removeItem(storageKey);
-        }
-    } catch {
-        storage = null;
-        notice(noStorage);
-    }
-    if (raw) {
+// Record only the stage, once per eligible run. No answers or identifiers enter GTM.
+function measure(record, milestone, event) {
+    const send = event && allowed();
+    record.state.milestone = send ? milestone : "excluded";
+    record.save();
+    if (send) {
         try {
-            state = restore(raw, state, quiz.questions, notice);
-        } catch (error) {
-            notice((error instanceof SyntaxError ? "保存データを読み取れませんでした。" : error.message)
-                + (storage ? "" : noStorage));
+            window.dataLayer.push({ event });
+        } catch {
+            // The quiz works independently of the container.
         }
     }
 }
 
-function save(clear = false) {
-    if (!storage && !clear) return;
-    try {
-        if (clear) window.localStorage.removeItem(storageKey);
-        else storage.setItem(storageKey, JSON.stringify(state));
-        notice(storage ? "" : noStorage);
-    } catch {
-        storage = null;
-        notice(noStorage);
-    }
+function navigate(screen, current = active.state.current, editing = false) {
+    if (screen === "result" && !complete(active)) return;
+    Object.assign(active.state, { screen, current, editing });
+    active.save();
+    storage.write("last", active.name);
+    render();
 }
 
-function reset(start = true) {
-    if (!window.confirm("この診断の回答と結果をすべて消去します。よろしいですか？")) return;
+function pause() {
+    active = null;
+    storage.write("last", "home");
+    render();
+}
+
+function reset(record) {
+    record.refresh();
+    const label = record === quick ? "簡易版" : "通常版";
+    if (!window.confirm(`${label}の回答と結果だけを消去して最初から始めますか？`)) return;
+    if (record.refresh()) return changed();
+    record.reset();
+    active = record;
+    if (record === quick) record.state.milestone = "excluded";
+    navigate("question");
+}
+
+function erase() {
+    if (!window.confirm("簡易版と通常版の回答・結果・再開位置をすべて消去しますか？")) return;
     byId("privacy").close();
-    state = fresh();
-    save(true);
-    if (start) state.screen = "question";
+    full.reset();
+    if (quick) quick.reset();
+    else storage.write("quick", null);
+    storage.write("last", null);
+    active = null;
     render();
 }
 
-const answered = q => Object.hasOwn(state.answers, q.id);
-const count = () => Object.keys(state.answers).length;
-const complete = () => quiz.questions.every(answered);
-
-function navigate(screen, current = state.current, editing = false) {
-    if (screen === "result" && !complete()) return;
-    Object.assign(state, { screen, current, editing });
-    save();
-    render();
-}
-
-function review() {
-    navigate("review");
+function open(record) {
+    if (!record) return;
+    record.refresh();
+    if (record.error) return reset(record);
+    active = record;
+    if (complete(record)) return navigate(record === full && record.state.screen !== "result" ? "review" : "result");
+    const { screen, current, editing } = record.state;
+    if (screen === "review") return navigate("review");
+    navigate("question", current, editing);
 }
 
 function renderHome() {
-    const total = count();
-    byId("start").querySelector("span").textContent = total
-        ? `続きから（回答済み${total}/100）` : "診断を始める";
-    byId("restart").hidden = !total;
-    byId("start").disabled = false;
+    full.refresh();
+    quick?.refresh();
+    const fullCount = count(full);
+    const preferFull = (fullCount > 0 && fullCount < 100) || (!quick && !byId("quick-error").hidden);
+    const first = preferFull ? full : quick;
+    const start = document.querySelector(".start");
+    start.prepend(byId(preferFull ? "full-option" : "quick-option"));
+    function option(record, label, button, restart, size) {
+        const total = record ? count(record) : 0;
+        button.disabled = !record;
+        button.className = record === first ? "primary" : "secondary";
+        if (record?.error) button.textContent = label + "を最初から";
+        else if (total === size) {
+            button.textContent = record === full && record.state.screen !== "result"
+                ? "通常版の回答を見直す" : label + "の結果を見る";
+        } else if (total) button.textContent = `${label}を再開（${total}/${size}問回答済み）`;
+        else button.textContent = `${label}を始める（${size}問）`;
+        restart.hidden = !total;
+    }
+    option(quick, "簡易版", byId("quick-start"), byId("quick-restart"), 10);
+    option(full, "通常版", byId("start"), byId("restart"), 100);
+    byId("transfer-tip").hidden = !quick || !complete(quick) || !!fullCount || !!full.error;
 }
 
-function progress(title) {
-    const meta = element("div", "meta");
-    const total = count();
-    meta.append(element("b", "", title), element("span", "", `回答済み ${total} / 100`));
-    const bar = element("progress");
-    bar.setAttribute("aria-label", "回答の進捗");
-    bar.max = quiz.questions.length;
-    bar.value = total;
-    activity.append(meta, bar);
+function changed() {
+    if (active?.error || active?.state.screen === "home") active = null;
+    render();
+    notices("別のタブで保存内容が変わりました。もう一度操作を選んでください。");
 }
 
-function answer(value, q) {
-    const first = !answered(q);
-    state.answers[q.id] = value;
-    if (first) {
-        const next = quiz.questions[state.current + 1];
-        if (!next || answered(next)) return review();
-        return navigate("question", state.current + 1, state.editing);
-    }
-    save();
-    // Keep focus on the chosen button while revising an existing answer.
-    updateChoices(q);
-    byId("announcement").textContent = "回答を「" + options.get(value) + "」に変更しました。";
+function backToQuick() {
+    quick?.refresh();
+    if (!quick || !complete(quick)) return false;
+    active = quick;
+    navigate("result");
+    return true;
 }
 
-function updateChoices(q) {
-    const buttons = activity.querySelectorAll(".choice");
-    for (const [i, value] of [...options.keys()].entries()) {
-        buttons[i].setAttribute("aria-pressed", state.answers[q.id] === value);
+function proceed(replace) {
+    if (active !== quick || quick.state.screen !== "result") return;
+    if (full.refresh() || quick.refresh()) return changed();
+    const total = count(full);
+    if (replace) {
+        const target = full.error ? "復元できない通常版の保存データ" : `通常版の回答${total}件`;
+        if (!window.confirm(`${target}を簡易版の10件で置き換えますか？以前の回答には戻せません。`)) return;
+        if (full.refresh() || quick.refresh()) return changed();
+    } else if (total) {
+        active = full;
+        if (complete(full)) return navigate("result");
+        const { current, answers } = full.state;
+        const next = Object.hasOwn(answers, full.questions[current].id)
+            ? nextUnanswered(full.questions, answers, current) : current;
+        return navigate("question", next);
     }
-    const next = byId("next");
-    if (next) next.disabled = !answered(q);
+    const copied = transfer(quick.state, quick.quickVersion, quick.questions, quiz, profiles);
+    const eligible = !replace && quick.state.milestone === "result";
+    if (eligible && allowed()) copied.milestone = "continued";
+    full.error = "";
+    full.state = copied;
+    active = full;
+    navigate("question");
+    if (eligible) measure(quick, "continued", "language_quick_continue");
 }
 
-function renderQuestion() {
-    const { current, editing } = state;
-    const q = quiz.questions[current];
-    const chapter = quiz.chapters[q.chapter - 1];
-    const following = quiz.questions[current + 1];
-    progress(`第${q.chapter}章　${chapter.title}`);
-    const heading = element("h1", "question");
-    heading.append(element("span", "eyebrow", `第${current + 1}問`), document.createTextNode(q.text));
-    heading.id = "question";
-    const choices = element("div", "choices");
-    choices.setAttribute("role", "group");
-    choices.setAttribute("aria-labelledby", "question");
-    for (const [value, label] of options) {
-        const button = action(label, () => {
-            lastAnswer = performance.now();
-            answer(value, q);
-        }, "choice" + (value === null ? " unknown" : ""));
-        choices.append(button);
+function renderShort(result) {
+    full.refresh();
+    const total = count(full);
+    if (quick.state.milestone === null) {
+        if (total || full.error) measure(quick, "excluded");
+        else measure(quick, "result", "language_quick_result");
     }
-    const note = element("p", "muted", "「わからない」は採点から外れます。");
-    if (following && following.chapter !== q.chapter) {
-        note.append(element("span", "next-chapter", `次は第${q.chapter + 1}章「${quiz.chapters[q.chapter].title}」`));
-    }
-    const controls = element("div", "actions controls");
-    controls.append(action("← 戻る", () => {
-        if (current === 0) return navigate("home");
-        navigate("question", current - 1, editing);
-    }, "link"));
-    controls.append(action(editing ? "見直しに戻る" : "回答一覧", review, "link"));
-    if (editing || answered(q)) {
-        const next = action(following ? "次へ →" : "見直しへ →",
-            () => following ? navigate("question", current + 1, editing) : review());
-        next.id = "next";
-        controls.append(next);
-    }
-    activity.append(heading);
-    if (quiz.hints?.[q.id]) {
-        const hint = element("p", "muted", quiz.hints[q.id]);
-        hint.id = "hint";
-        heading.setAttribute("aria-describedby", hint.id);
-        activity.append(hint);
-    }
-    activity.append(choices, note, controls, action("中断して開始画面へ", () => navigate("home"), "pause link"));
-    updateChoices(q);
-}
-
-function renderReview() {
-    progress("全10章");
-    const controls = element("div", "actions");
-    const result = action("結果を見る →", () => navigate("result"), "primary");
-    result.disabled = !complete();
-    controls.append(result);
-    if (!complete()) {
-        controls.append(action("未回答の設問へ", () => navigate("question", quiz.questions.findIndex(q => !answered(q)))));
-    }
-    activity.append(element("h1", "", "回答の見直し"),
-        element("p", "muted", "章を開いて、変更したい設問を選んでください。"), controls);
-    quiz.chapters.forEach((chapter, i) => {
-        const group = element("details");
-        const summary = element("summary", "", `第${i + 1}章　${chapter.title}`);
-        const items = quiz.questions.filter(q => q.chapter === i + 1);
-        summary.append(element("span", "", `${items.filter(answered).length} / 10`));
-        group.open = i + 1 === quiz.questions[state.current].chapter;
-        group.append(summary);
-        items.forEach((q, j) => {
-            const index = i * 10 + j;
-            const edit = action("", () => navigate("question", index, true), "review-item");
-            edit.append(element("span", "", `${index + 1}. ${q.text}`),
-                element("b", "", answered(q) ? options.get(state.answers[q.id]) : "未回答"));
-            group.append(edit);
-        });
-        activity.append(group);
+    renderQuickResult(activity, result, { count: total, error: full.error }, {
+        proceed, review: () => navigate("review"), home: pause, persistent: storage.persistent,
     });
-    activity.append(action("中断して開始画面へ", () => navigate("home"), "pause link"));
 }
 
 function render(initial = false) {
-    const { screen } = state;
+    const screen = active?.state.screen ?? "home";
     home.hidden = screen !== "home";
     activity.hidden = !home.hidden;
-    activity.className = screen;
+    activity.className = screen === "result" && active === quick ? "quick-result" : screen;
     activity.replaceChildren();
     bookSection = null;
     byId("announcement").textContent = "";
     if (screen === "home") renderHome();
-    if (screen === "question") renderQuestion();
-    if (screen === "review") renderReview();
-    if (screen === "result") {
-        const result = diagnose(quiz.questions, profiles.languages, state.answers);
-        bookSection = renderResult(activity, result, labels, review, reset);
-        resultId = result.language.id;
-        renderBooks(bookSection, catalog, resultId, loadCatalog);
+    else if (screen === "result") {
+        const result = diagnose(active.questions, profiles.languages, active.state.answers);
+        if (active === quick) renderShort(result);
+        else {
+            bookSection = renderResult(activity, result, labels, () => navigate("review"), () => reset(full));
+            resultId = result.language.id;
+            renderBooks(bookSection, catalog, resultId, loadCatalog);
+            if (full.state.milestone === "answered") measure(full, "complete", "language_full_complete");
+        }
+    } else {
+        renderQuestions(activity, quiz, active, {
+            navigate, pause, backToQuick,
+            onFirstAnswer() {
+                if (active === full && full.state.milestone === "continued") {
+                    measure(full, "answered", "language_full_first_answer");
+                }
+            },
+        });
     }
+    notices();
     const title = (home.hidden ? activity : home).querySelector("h1");
     title.tabIndex = -1;
     if (!initial || home.hidden) {
@@ -228,15 +207,29 @@ function render(initial = false) {
     }
 }
 
-// A second tap can land on a new question or on the review controls.
+// A second tap can land on another answer, the review controls or a transfer button.
 activity.addEventListener("click", event => {
-    if (event.detail > 0 && event.target.closest(".choice, .review") && performance.now() - lastAnswer < 380) {
+    if (event.detail === 0) return;
+    const now = performance.now();
+    if (now - lastTap < 380 && event.target.closest(".choice, .review, .quick-result")) {
         event.preventDefault();
         event.stopImmediatePropagation();
-    }
+    } else if (event.target.closest(".choice, #continue-full, .replace")) lastTap = now;
 }, true);
 document.addEventListener("keydown", event => {
     if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+});
+window.addEventListener("storage", event => {
+    if (!full || !storage.persistent) return;
+    if (event.key === storage.keys.last) return;
+    if (event.key && event.key !== storage.keys.full && event.key !== storage.keys.quick) return;
+    const fullChanged = full.refresh();
+    const quickChanged = quick?.refresh();
+    if (!active) {
+        renderHome();
+        notices();
+    } else if ((active === full && fullChanged) ||
+        (active === quick && (quickChanged || (fullChanged && quick.state.screen === "result")))) changed();
 });
 
 async function readData(name) {
@@ -260,6 +253,23 @@ async function loadCatalog() {
     if (bookSection) renderBooks(bookSection, catalog, resultId, loadCatalog);
 }
 
+async function loadQuick() {
+    byId("quick-retry").disabled = true;
+    try {
+        const config = await readData("quick");
+        const questions = validateQuick(config, quiz.questions);
+        quick = session(storage, "quick", questions, quiz.version, profiles.version, config.version);
+        byId("quick-error").hidden = true;
+        if (!active && storage.read("last") === "quick" && quick.state.screen !== "home") active = quick;
+    } catch (error) {
+        console.warn(error);
+        byId("quick-error").hidden = false;
+    }
+    byId("quick-retry").disabled = false;
+    if (!active || active === quick) render(true);
+    else notices();
+}
+
 async function init() {
     try {
         [quiz, profiles] = await Promise.all([readData("questions"), readData("languages")]);
@@ -272,17 +282,23 @@ async function init() {
     }
     labels = Object.assign({}, ...quiz.chapters.map(chapter => chapter.axes));
     byId("count").textContent = profiles.languages.length;
-    loadState();
+    full = session(storage, "full", quiz.questions, quiz.version, profiles.version);
+    const last = storage.read("last");
+    if (last !== "quick" && last !== "home" && full.state.screen !== "home") active = full;
     byId("erase").disabled = false;
     render(true);
+    loadQuick();
     loadCatalog();
 }
 
 for (const button of document.querySelectorAll("[data-dialog]")) {
     button.addEventListener("click", () => byId(button.dataset.dialog).showModal());
 }
-byId("start").addEventListener("click", () => navigate(complete() ? "review" : "question"));
-byId("restart").addEventListener("click", () => reset());
-byId("erase").addEventListener("click", () => reset(false));
+byId("start").addEventListener("click", () => open(full));
+byId("quick-start").addEventListener("click", () => open(quick));
+byId("restart").addEventListener("click", () => reset(full));
+byId("quick-restart").addEventListener("click", () => reset(quick));
+byId("erase").addEventListener("click", erase);
 byId("retry").addEventListener("click", () => location.reload());
+byId("quick-retry").addEventListener("click", loadQuick);
 init();

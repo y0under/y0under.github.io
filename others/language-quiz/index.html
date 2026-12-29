@@ -1,12 +1,12 @@
 ---
-title: "プログラミング言語診断｜100問で見つける、次に学ぶ言語"
+title: "プログラミング言語診断｜10問の簡易版・100問の通常版"
 lang: ja
 social_image: /assets/images/social/language-quiz.png
-social_image_alt: "100問で見つける、次に学ぶプログラミング言語"
+social_image_alt: "次に学ぶプログラミング言語を見つけよう。簡易版10問・通常版100問"
 icon: ./mark.svg
 stylesheets: [./styles.css]
 inline_privacy: true
-description: "作りたいものや作業の好みをもとに、13言語から次に学ぶプログラミング言語を提案する無料診断です。全10章100問で、おすすめの理由、週末の制作課題、学習本3冊がわかります。登録は不要です。"
+description: "作りたいものや好みから、次に学ぶプログラミング言語を提案する無料診断。10問の簡易版で候補と理由がわかります。回答を引き継げる100問の通常版では、週末の制作課題と学習本3冊も紹介します。"
 ---
     <header>
         <div class="wrap bar">
@@ -27,24 +27,29 @@ description: "作りたいものや作業の好みをもとに、13言語から�
         <div id="home">
             <section class="hero">
                 <div class="intro">
-                    <h1 tabindex="-1"><span class="kicker"><strong>100</strong>問で見つける、</span>次に学ぶ<br>プログラミング言語</h1>
-                    <p>作りたいものや好みをもとに、<b id="count">13</b>言語から<br>おすすめの言語と学習本3冊を紹介します。</p>
-                    <div class="facts">
-                        <span><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>全10章・100問</span>
-                        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>無料・登録不要</span>
-                    </div>
+                    <span class="free"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>無料・登録不要</span>
+                    <h1 tabindex="-1">次に学ぶ<span>プログラミング言語</span>を見つけよう</h1>
+                    <p>作りたいものや好みから、<b id="count">13</b>言語の中であなたに合いそうな言語を紹介します。</p>
                 </div>
                 <img class="desk" src="./desk.svg" alt="" width="540" height="372">
                 <div class="start">
-                    <button id="start" class="primary" disabled><span>診断を始める</span>
-                        <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-                    </button>
-                    <button id="restart" class="link" hidden>最初から</button>
-                    <p class="save-info"><svg viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3zM7 3v6h9V3M7 21v-8h10v8"/></svg>回答はこのブラウザに自動保存されます</p>
+                    <div id="quick-option" class="option">
+                        <button id="quick-start" class="primary" aria-describedby="quick-description" disabled>簡易版を始める（10問）</button>
+                        <p id="quick-description">まずは候補と理由を確認。<span>回答は通常版に引き継げます。</span></p>
+                        <button id="quick-restart" class="link" hidden>簡易版を最初から</button>
+                        <div role="alert" id="quick-error" class="notice" hidden>簡易版を読み込めませんでした。<button class="link" id="quick-retry">再試行</button></div>
+                    </div>
+                    <div id="full-option" class="option">
+                        <button id="start" class="secondary" aria-describedby="full-description" disabled>通常版を始める（100問）</button>
+                        <p id="full-description">週末に作れる課題と、<span>読む順番がわかる学習本3冊も紹介します。</span></p>
+                        <p id="transfer-tip" hidden>10問を引き継ぐには、簡易版の結果からお進みください。</p>
+                        <button id="restart" class="link" hidden>通常版を最初から</button>
+                    </div>
+                    <p class="save-info">回答はこのブラウザに自動保存されます</p>
                 </div>
             </section>
             <section class="example" aria-labelledby="example-title">
-                <h2 id="example-title"><i aria-hidden="true"></i>診断結果の見本</h2>
+                <h2 id="example-title"><i aria-hidden="true"></i>通常版の結果の見本</h2>
                 <div class="sample">
                     <div>
                         <svg viewBox="0 0 24 24" class="pixel" aria-hidden="true">
@@ -82,7 +87,11 @@ description: "作りたいものや作業の好みをもとに、13言語から�
                     <p>イメージが湧かない質問は「わからない」を選べます。その質問は採点から外れます。作業の進め方や、間違いに気づきたいタイミングなどの好みも、言語選びの手がかりになります。</p>
                 </details>
                 <details>
-                    <summary>100問を一度に答える必要はありますか？</summary>
+                    <summary>簡易版と通常版で結果は変わりますか？</summary>
+                    <p>変わることがあります。通常版では、簡易版で聞いていないことも含め、100問の回答からあらためて候補を選びます。</p>
+                </details>
+                <details>
+                    <summary>通常版の100問を一度に答える必要はありますか？</summary>
                     <p>途中で休んでも大丈夫です。ブラウザで保存が許可されていれば、同じ端末とブラウザでこのページを開き直すと、続きから回答できます。</p>
                 </details>
             </section>
@@ -97,18 +106,20 @@ description: "作りたいものや作業の好みをもとに、13言語から�
     </footer>
     <dialog id="method" aria-labelledby="method-title">
         <h2 id="method-title">診断方法</h2>
-        <p>1章10問、全10章です。知識を問う問題はありません。やってみたいことを思い浮かべて、近い答えを一つ選んでください。</p>
+        <p>簡易版は10問、通常版は全10章・100問です。知識を問う問題はありません。やってみたいことを思い浮かべて、近い答えを一つ選んでください。</p>
+        <p>簡易版の結果から通常版へ進むと、10問の回答を引き継げます。すでに通常版に回答があれば、続きから再開するか、10問でやり直すかを選べます。</p>
         <p>「どちらともいえない」は中立の回答です。「わからない」は回答済みになり、採点からは外れます。回答は一覧から変更できます。</p>
         <h3>言語の選び方</h3>
-        <p>作りたいものを7割、作業の好みを3割として、20の観点から比較します。傾向が出たグループだけを使い、同点ならあらかじめ決めた入門向けの順で紹介します。</p>
+        <p>簡易版は10の観点、通常版は20の観点から、作りたいものを7割、作業の好みを3割として比較します。傾向が出たグループだけを使い、同点ならあらかじめ決めた入門向けの順で紹介します。</p>
         <p>言語と主なライブラリ、開発環境を含めた編集上の目安です。適性や能力の科学的な測定は行いません。</p>
         <form method="dialog"><button class="secondary">閉じる</button></form>
     </dialog>
     <dialog id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">プライバシーと保存</h2>
-        <p>回答・現在位置・画面・診断のバージョンを、この端末のこのブラウザの localStorage に保存します。回答は外部に送信しません。別の端末やブラウザには引き継がれません。</p>
+        <p>簡易版と通常版の回答・現在位置・見直し状態・画面・バージョン・引き継ぎの進み具合と、最後に開いた版を、この端末のブラウザの localStorage に保存します。別の端末やブラウザには引き継がれません。</p>
         <p>{% include analytics-notice.html %}</p>
-        <p>共有端末では同じブラウザを使う人も回答を閲覧できます。「回答を消去」や「最初から」で、この診断の保存内容だけを消せます。ブラウザの設定やデータの消去で記録が失われることもあります。</p>
+        <p>簡易結果からの移動の計測は初期設定で無効です。許可された場合だけ、新規の簡易結果の表示、通常版への引き継ぎ、最初の追加回答、通常結果の表示を各1回記録します。回答、設問ID、言語名、得点、個人識別子はこの計測で送りません。</p>
+        <p>共有端末では同じブラウザを使う人も回答を閲覧できます。「最初から」は選んだ版だけ、「回答を消去」は簡易版と通常版の両方を消去します。ブラウザの設定やデータの消去で記録が失われることもあります。</p>
         <p>「結果をコピー」に含まれるのは言語名、説明、開始ページのURLだけです。外部リンクを開くと、リンク先でIPアドレスやCookieなどの情報が取得される場合があります。</p>
         <form method="dialog"><button class="secondary">閉じる</button><button class="link" type="button" id="erase" disabled>回答を消去</button></form>
     </dialog>

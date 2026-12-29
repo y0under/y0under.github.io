@@ -52,4 +52,6 @@ test("a failed write keeps both active sessions in memory without clearing older
     assert.equal(quick.refresh(), false);
     assert.deepEqual(JSON.parse(store.read("quick")).answers, { q002: null });
     assert.deepEqual(JSON.parse(data.get(store.keys.full)).answers, { q001: -1 });
+    full.reset();
+    assert.equal(data.has(store.keys.full), false);
 });
