@@ -1,0 +1,243 @@
+---
+title: "スーツケースは何リットル？ 泊数・季節・お土産から容量を計算"
+description: "旅行の泊数や洗濯の予定から、行きと帰りに必要な容量を計算。手持ちのケースとの比較や、国内線の機内持ち込みサイズの確認もできます。"
+lang: ja
+web_app: "旅行に必要なスーツケースは何リットル？"
+stylesheets: [./style.css]
+icon: ../language-quiz/mark.svg
+social_image: /assets/images/social/suitcase-selector.png
+social_image_alt: "スーツケースの容量計算　行きと帰り、手持ちのケースを比較"
+inline_privacy: true
+---
+<header>
+    <nav aria-label="パンくず">
+        <a class="brand" href="../../"><img src="../language-quiz/mark.svg" width="30" height="26" alt="">Technical Notes</a>
+        <span aria-hidden="true">/</span><a href="../">Others</a>
+        <a href="#reference" class="jump">早見表</a><a href="#faq">よくある質問</a>
+    </nav>
+</header>
+<main>
+    <div class="intro">
+        <h1><span>旅行に必要な</span>スーツケースは<em>何リットル？</em></h1>
+        <p>1人分の荷物で、行きと帰りの容量を比べられます</p>
+        <img src="./travel.svg" alt="" width="320" height="180">
+    </div>
+    <noscript>計算には JavaScript が必要です。下の早見表と荷造りの例もご利用ください。</noscript>
+    <div id="failed" class="panel" role="alert" hidden>
+        <p>計算の設定を読み込めませんでした。泊数別の早見表はこのままご覧いただけます。</p>
+        <button type="button" id="retry">再試行</button>
+    </div>
+    <form id="calculator" autocomplete="off" novalidate>
+        <section class="panel" id="conditions" aria-label="旅行の条件" hidden>
+            <div class="line">
+                <label for="nights"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>泊数</label>
+                <div class="stepper">
+                    <button type="button" id="less" aria-label="1泊減らす">−</button>
+                    <span><input id="nights" inputmode="numeric" value="3" required data-min="1" data-max="30" aria-describedby="days">泊<span id="days">4日</span></span>
+                    <button type="button" id="more" aria-label="1泊増やす">＋</button>
+                </div>
+            </div>
+            <fieldset>
+                <legend><svg viewBox="0 0 24 24"><path d="m8 3-6 4 3 5 2-1v10h10V11l2 1 3-5-6-4a4 4 0 0 1-8 0Z"/></svg>現地で着る服</legend>
+                <div class="choices clothes">
+                    <label><input type="radio" name="clothing" value="light"><span>薄手<small>夏服</small></span></label>
+                    <label><input type="radio" name="clothing" value="regular" checked><span>標準<small>春秋の服</small></span></label>
+                    <label><input type="radio" name="clothing" value="heavy"><span>厚手<small>冬服</small></span></label>
+                </div>
+                <p class="hint">着て移動する上着は含めません。</p>
+            </fieldset>
+            <fieldset>
+                <legend><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M8 6h1m3 0h.1M7 14q2-1.8 5 0t5 0"/></svg>洗濯して着回す頻度</legend>
+                <div class="choices">
+                    <label><input type="radio" name="interval" value="0" checked>しない</label>
+                    {% for n in (1..3) %}<label><input type="radio" name="interval" value="{{ n }}"><span>{{ n }}泊<span class="every">ごと</span></span></label>{% endfor %}
+                    <label><input type="radio" name="interval" value="custom">指定</label>
+                </div>
+                <div id="interval-row" class="line custom" hidden>
+                    <label for="interval-value">洗濯の間隔</label>
+                    <span class="unit"><input id="interval-value" inputmode="numeric" required data-min="1" data-max="30" placeholder="例 4">泊ごと</span>
+                </div>
+                <p class="hint">服が乾いて、また着られるまでの間隔です。</p>
+            </fieldset>
+            <fieldset>
+                <legend><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9m-8-4v13m0-13C4 8 4 3 7 3q3 0 5 5 2-5 5-5c3 0 3 5-5 5Z"/></svg>帰りに増える荷物<span>お土産など</span></legend>
+                <div class="choices">
+                    {% assign liters = "0,5,10,20" | split: "," %}
+                    {% for n in liters %}<label><input type="radio" name="souvenirs" value="{{ n }}"{% if n == "5" %} checked{% endif %}>{{ n }} L</label>{% endfor %}
+                    <label><input type="radio" name="souvenirs" value="custom">指定</label>
+                </div>
+                <div id="souvenirs-row" class="line custom" hidden>
+                    <label for="souvenirs-value">帰りの追加分</label>
+                    <span class="unit"><input id="souvenirs-value" inputmode="numeric" required data-min="0" data-max="50" placeholder="例 15">L</span>
+                </div>
+                <p class="hint">5 L は 25 × 20 × 10 cm の箱1つ分です。</p>
+            </fieldset>
+            <div class="line">
+                <label for="transport"><svg viewBox="0 0 24 24"><path d="m2 14 2 2 5-4-6-6 2-1 9 3 5-5q4-2 2 2l-5 5 3 9-1 2-6-6-4 5 2 2H6l-1-3-3-1Z"/></svg>移動方法</label>
+                <select id="transport">
+                    <option value="unsure">未定</option><option value="ground">飛行機を使わない</option>
+                    <option value="cabin">機内に持ち込みたい</option><option value="checked">預ける予定</option>
+                </select>
+            </div>
+            <p class="hint" id="checked-note" hidden>預ける場合は、運航会社の重量制限と料金もご確認ください。</p>
+            <details id="extra">
+                <summary>さらに調整<span>靴などの追加荷物</span></summary>
+                <div class="line">
+                    <label for="extra-liters">往復とも入れる分</label>
+                    <span class="unit"><input id="extra-liters" inputmode="numeric" value="0" required data-min="0" data-max="50">L</span>
+                </div>
+            </details>
+            <button id="calculate" type="submit" class="primary">必要な容量を見る<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" class="quiet" id="start-over">初期値に戻す</button>
+        </section>
+
+        <section id="results" class="panel" aria-labelledby="heading" hidden>
+            <h2 id="heading" tabindex="-1">帰りは <strong id="target"></strong> が目安です</h2>
+            <p id="summary"></p>
+            <div class="bars">
+                <div>行き<span><i id="out-bar"></i></span><b id="out-liters"></b></div>
+                <div>帰り<span><i id="back-bar"></i></span><b id="back-liters"></b></div>
+            </div>
+            <p id="breakdown" class="hint"></p>
+            <details id="math">
+                <summary>計算の根拠</summary>
+                <p id="equation"></p>
+                <a href="#method">服の厚さごとの容量と参考資料</a>
+            </details>
+            <div id="comparison" hidden></div>
+            <div class="tip" id="tip" hidden>
+                <p id="alternative"></p>
+                <button type="button" id="wash">洗濯ありで試す</button>
+            </div>
+            <div class="actions">
+                <button type="button" class="edit">条件を変更</button>
+                <button type="button" class="primary" id="show-products">合う商品を見る</button>
+            </div>
+            <details id="own">
+                <summary>手持ちのケースで試す</summary>
+                <p class="hint">容量だけでも比べられます。分からない欄は空欄で構いません。</p>
+                <div class="line">
+                    <label for="capacity">手持ちの容量</label>
+                    <span class="unit"><input id="capacity" inputmode="decimal" data-min="1" data-max="250" placeholder="例 35">L</span>
+                </div>
+                <p class="hint">拡張する場合は、拡張後の容量と総外寸をセットで入力してください。</p>
+                <div class="dimensions">
+                    {% assign axes = "高さ,幅,奥行き" | split: "," %}
+                    {% for axis in axes %}<div>
+                        <label for="edge-{{ forloop.index }}">{{ axis }}</label>
+                        <span class="unit"><input id="edge-{{ forloop.index }}" inputmode="decimal" data-min="0.1" data-max="200">cm</span>
+                    </div>{% endfor %}
+                </div>
+                <label class="check"><input type="checkbox" id="outside" checked>キャスター・取っ手・外ポケットを含む</label>
+                <div class="line">
+                    <label for="empty">ケース本体の重さ</label>
+                    <span class="unit"><input id="empty" inputmode="decimal" data-min="0.1" data-max="30" placeholder="例 2.6">kg</span>
+                </div>
+                <p class="hint">外寸と重さは「機内持ち込みの条件を確認」で使います。</p>
+                <p id="own-feedback"></p>
+            </details>
+
+            <details id="flight">
+                <summary>機内持ち込みの条件を確認</summary>
+                <p class="hint">開くと移動方法が「機内に持ち込みたい」に変わります。国内線で往復・乗り継ぎの全区間に同じ会社の規定が適用される場合に判定します。</p>
+                <div class="line">
+                    <label for="route">行き先</label>
+                    <select id="route">
+                        <option value="">未定</option><option value="domestic">国内線のみ</option>
+                        <option value="international">国際線を含む</option>
+                    </select>
+                </div>
+                <div id="domestic" hidden>
+                    <p class="hint">共同運航便では販売会社と運航会社が異なることがあります。会社や適用条件が混在する場合は「その他・不明」を選んでください。</p>
+                    <div class="line">
+                        <label for="carrier">運航会社</label>
+                        <select id="carrier">
+                            <option value="">未定</option><option value="ANA">ANAの対象便</option>
+                            <option value="JAL">JALの対象便</option><option value="other">その他・不明</option>
+                        </select>
+                    </div>
+                    <div class="line" id="seat-row" hidden>
+                        <label for="seats">機材全体の座席数</label>
+                        <select id="seats">
+                            <option value="">未定</option><option value="100-plus">全区間100席以上</option>
+                            <option value="under-100">100席未満の区間あり</option><option value="other">その他・不明</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="hint">帰りのお土産も含め、重い方の区間で入力してください。身の回り品がなければ 0 kg と指定できます。</p>
+                <div class="line">
+                    <label for="contents">ケースの中身</label>
+                    <span class="unit"><input id="contents" inputmode="decimal" data-min="0" data-max="50" placeholder="例 6.4">kg</span>
+                </div>
+                <div class="line">
+                    <label for="personal">別に持つ身の回り品</label>
+                    <span class="unit"><input id="personal" inputmode="decimal" data-min="0" data-max="50" placeholder="例 1">kg</span>
+                </div>
+                <p class="hint">対象便はケース1個と身の回り品1個まで。身の回り品のサイズ、前の座席下への収納、制限品、予約便の最新条件は運航会社にご確認ください。</p>
+            </details>
+            <div id="cabin-check" hidden></div>
+            <details id="products">
+                <summary id="product-heading">商品候補</summary>
+                <div id="offers"></div>
+                <div class="actions">
+                    <button type="button" class="edit">条件を変更</button>
+                    <button type="button" id="copy">条件をコピー</button>
+                </div>
+                <p id="copied" role="status"></p>
+                <textarea id="copy-text" aria-label="コピーする条件" readonly rows="4" hidden></textarea>
+            </details>
+        </section>
+
+        <section id="reference" class="panel" aria-labelledby="reference-heading">
+            <h2 id="reference-heading"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M2 15h20M9 10v10"/></svg>泊数別の容量早見表</h2>
+            <p class="hint">標準の服・洗濯なし・追加荷物なし・お土産5 Lで計算した、大人1人分の目安です。</p>
+            <table>
+                <thead><tr><th scope="col">旅行日程</th><th scope="col">行き</th><th scope="col">帰り</th><th scope="col" class="try" hidden><span class="sr">条件を読み込む</span></th></tr></thead>
+                <tbody>
+                    {% assign examples = "1/20/25,2/30/35,3/35/40,5/50/55,7/70/75" | split: "," %}
+                    {% for example in examples %}
+                    {% assign row = example | split: "/" %}
+                    <tr><th scope="row">{{ row[0] }}泊{{ row[0] | plus: 1 }}日</th><td>{{ row[1] }} L</td><td>{{ row[2] }} L</td>
+                        <td class="try" hidden><button type="button" data-nights="{{ row[0] }}" aria-label="{{ row[0] }}泊の条件で試す">試す</button></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <aside>
+                <h3>35 Lで3泊できる？</h3>
+                <p>標準の服で3泊4日なら、行きは35 Lが目安です。お土産が5 L増える帰りには40 L。2泊ごとに洗濯できれば、帰りも35 Lに収まる計算です。</p>
+            </aside>
+        </section>
+    </form>
+    <p id="announcement" class="sr" role="status" aria-atomic="true"></p>
+
+    <section id="guide">
+        <h2>スーツケースの容量とサイズの選び方</h2>
+        <h3 id="method">容量計算の根拠</h3>
+        <p>洗面用品や充電器、ポーチなどに10 L。着替えは1泊につき薄手6 L、標準8 L、厚手11 Lを見込みます。洗濯する場合は、旅行の泊数と服を着回せる間隔のうち短い方で計算します。靴などの追加荷物は往復に、お土産は帰りだけに加えます。</p>
+        <p>例えば標準の服で3泊なら行きは10＋8×3＝34 L。お土産5 Lを加えた帰りは39 Lです。最後にそれぞれ5 L単位で切り上げ、行き35 L、帰り40 Lと表示します。</p>
+        <p>各係数はこのツール独自の仮定です。大人1人がケース1個を使う場合を想定しています。荷物の畳み方やケースの形状、仕切りによっても入る量は変わります。</p>
+        <p class="hint">参考資料　<a href="https://store.ace.jp/shop/pages/travel-info.aspx">エース公式の選び方ガイド</a>・<a href="https://store.aceservice.jp/shop/pages/column03.aspx">旅行日数別の容量例</a></p>
+        <h3>外寸の測り方</h3>
+        <p>持ち手を収納し、キャスター、取っ手、外ポケットを含む一番外側で高さ・幅・奥行きを測ります。拡張したら、広がった状態で測り直してください。容量にはメーカー記載のリットル数を使います。</p>
+        <h2 id="faq">よくある質問</h2>
+        <details open>
+            <summary>40 Lなら機内に持ち込める？</summary>
+            <p>同じ40 Lでも形や重さが異なります。各辺の長さに加え、3辺の合計と身の回り品を含む重量も確認しましょう。例えば合計の上限が115 cmの便で、55 × 40 × 25 cmのケースは合計120 cm。各辺が収まっても5 cm超過します。</p>
+            <p>このツールは<a href="https://www.ana.co.jp/ja/jp/guide/boarding-procedures/baggage/domestic/carry-rule/">ANA国内線</a>と<a href="https://www.jal.co.jp/jp/ja/dom/baggage/inflight/">JAL国内線</a>の対象便で、外寸と合計重量を確認できます。収納状況によっては預け入れが必要です。</p>
+        </details>
+        <details>
+            <summary>冬の旅行や長期滞在で荷物を減らすには？</summary>
+            <p>厚手の上着は着て移動し、現地で洗濯できる間隔を確かめましょう。乾く時間を含めて2泊ごとに洗濯できれば、7泊でも着替えは2泊分で見積もれます。</p>
+        </details>
+        <details>
+            <summary>おすすめのスーツケースはどう選ぶ？</summary>
+            <p>登録した商品のうち、往復に必要な目安からプラス10 Lまでを比較します。目安に近い順、同じ容量なら本体が軽い順に最大3件を表示します。広告の有無は順位に影響しません。</p>
+        </details>
+    </section>
+</main>
+<footer>
+    <a href="../">← Others に戻る</a>
+    <p>計算はブラウザ内で行います。回答はこのページを閉じると消えます。</p>
+    <p>{% include analytics-notice.html %}</p>
+</footer>
+<script type="module" src="./app.mjs"></script>

@@ -20,6 +20,11 @@ const cards = [
         artwork: "../others/audiobook-quiz/train.svg",
     },
     {
+        name: "suitcase-selector", brand: "Technical Notes",
+        title: "スーツケースは<br>何リットル？", subtitle: "泊数・季節・お土産から容量を計算",
+        artwork: "../others/suitcase-selector/travel.svg",
+    },
+    {
         name: "multi-chart", brand: "Technical Notes",
         title: "株価チャートを<br>並べて比較", subtitle: "Multi-Stock Charts ・ 最大16銘柄",
         artwork: "../products/multi-chart/cover.svg",

@@ -73,6 +73,19 @@ test("C07 strict full-width normalization, integer and decimal bounds and explic
     for (const n of ["6.40", "50.1", "-0.1", "1."]) assert.ok(Number.isNaN(parseNumber(n, kilos)));
 });
 
+test("the static table uses the calculator's five examples and each has a reviewed model", () => {
+    const html = readFileSync(new URL("index.html", root), "utf8");
+    const rows = html.match(/assign examples = "([^"]+)"/)[1].split(",");
+    assert.deepEqual(rows, ["1/20/25", "2/30/35", "3/35/40", "5/50/55", "7/70/75"]);
+    const reviewed = products.map(p => ({ ...p, checkedOn: date }));
+    for (const row of rows) {
+        const [nights, out, back] = row.split("/").map(Number);
+        const { outboundL, returnL } = calculate({ nights });
+        assert.deepEqual([outboundL, returnL], [out, back]);
+        if (reviewed.length) assert.ok(find(reviewed, { targetL: back }).cards.length, row);
+    }
+});
+
 test("A01–A04 compare all sorted edges, sum and integer grams independently", () => {
     assert.deepEqual(checkSize(rule, [400, 200, 550], true), { status: "ok", sumMm: 1150, overMm: [0, 0, 0, 0] });
     assert.equal(checkSize(rule, [400, null, 550], true).status, "unknown");
