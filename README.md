@@ -43,7 +43,7 @@ lang: ja
 
 - 正規URL、OGP、Xのカード、[構造化データ](_includes/structured-data.html)は共通レイアウトから出力します。サイトを移転する場合は [`_config.yml`](_config.yml) の `url` を更新します。
 - [サイトマップ](sitemap.xml)にはHTMLページと記事が自動で入ります。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、サイトマップからも外れます。URLを知っている人は引き続き閲覧できます。
-- 共有画像は[サイト共通のPNG](assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。既存の3枚を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。
+- 共有画像は[サイト共通のPNG](assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。全画像を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。末尾に `audiobook-quiz` を付けるとオーディオブック診断だけを生成できます。
 - `make build` は生成したHTMLの正規URL、メタデータ、共有画像、JSON-LD、主要な内部リンク、サイトマップと `robots.txt` の整合性を検査します。
 
 ### Google Search Console
@@ -58,7 +58,7 @@ lang: ja
 
 コンテナ ID は [`_config.yml`](_config.yml) の `gtm_id` で管理します。[`_includes/analytics.html`](_includes/analytics.html) は `JEKYLL_ENV=production` のビルド時だけ、各ページの `<head>` に [GTM のタグ](https://support.google.com/tagmanager/answer/14847097?hl=ja) を出力します。通常の `make preview` と `make serve` では読み込みません。`make build` は開発用と本番用の両方の HTML を検査し、もう一方の環境の出力には一時ディレクトリを使います。
 
-GTM 管理画面で [Google アナリティクスの送信先とトリガー](https://support.google.com/tagmanager/answer/9442095?hl=ja) を設定して公開します。サイト側では診断の回答・結果や独自イベントをデータレイヤーに送りません。チャートの共有に使う `symbols` と `tvwidgetsymbol` は、計測用のページ URL と参照元 URL から取り除きます。追加のタグや自動計測での取り扱いも管理画面で確認してください。GA4 側でも [クエリパラメータのデータ除去](https://support.google.com/analytics/answer/13544947?hl=ja) を設定できます。
+GTM 管理画面で [Google アナリティクスの送信先とトリガー](https://support.google.com/tagmanager/answer/9442095?hl=ja) を設定して公開します。プログラミング言語診断の回答や結果はデータレイヤーに送りません。オーディオブック診断の独自イベントも初期状態では無効です。チャートの共有に使う `symbols` と `tvwidgetsymbol` は、計測用のページ URL と参照元 URL から取り除きます。追加のタグや自動計測での取り扱いも管理画面で確認してください。GA4 側でも [クエリパラメータのデータ除去](https://support.google.com/analytics/answer/13544947?hl=ja) を設定できます。
 
 ## ローカルでプレビューする
 
@@ -73,6 +73,36 @@ make preview
 `make preview` はサイトをビルドしてブラウザを開きます。プレビュー中に Markdown を保存すると、Jekyll がサイトを再生成します。
 サーバーを起動せずに生成を確認するには `make build` を実行します。出力先は `_site/` です。
 ポート8000を使用中なら、`make preview PORT=8001` のように空いているポートを指定できます。
+
+## 移動時間で選ぶオーディオブック診断
+
+[診断ページ](others/audiobook-quiz/index.html)は `make serve` で[ローカル表示](http://127.0.0.1:8000/others/audiobook-quiz/)できます。片道は1区間、往復は2区間、1週間は5日分の10区間として、毎回降りる準備の時間を引きます。「指定しない」は期限を設けず、往復換算で1日以内、2〜5日、6日以上から候補を選びます。気分の一致を優先し、足りない枠を他の候補で補います。
+
+### 作品の更新と確認
+
+1. [config.json](others/audiobook-quiz/config.json) の `books` に朗読版ごとに1件追加します。Audibleの日本語版で書名、著者、朗読者、全編の等速再生時間（分）、配信状況を照合します。`detailUrl` はパラメータのない個別URL、`id` は末尾のASINです。同じ作品の異なる朗読版には同じ `workId` を使います。
+2. [recommend.mjs](others/audiobook-quiz/recommend.mjs) の `genres` と `moods` から `any` を除いて分類し、自分の言葉で短い紹介文を付けます。予約中・配信終了・未確認の版は `enabled: false` とし、配信を確認できたら有効にします。個別の確認日は `checkedOn` に記録し、全件を確認したときだけ `catalogCheckedOn` を更新します。
+3. `make test` で重複・所要時間・順位を、`make build` で生成結果を確認します。作品や `defaults` の変更時は入力例と [テストの期待値](tests/audiobook-quiz.test.mjs) も確認します。ブラウザ検証には言語診断と同じPlaywright Coreで `node tests/audiobook-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行します。WebKitを導入済みなら末尾に `webkit` を追加して実行できます。
+4. トップページのNotesの日付を公開日に合わせます。公開後は[正規URL](https://y0under.github.io/others/audiobook-quiz/)のHTTP 200、クロール可否、サイトマップ、Search ConsoleのURL検査を確認します。iPhoneとAndroidで共有シートや画像の保存も確認します。
+
+### 書籍ごとのAmazonアソシエイト広告
+
+`make audiobook-affiliate` を実行して[手元の設定画面](http://127.0.0.1:8791/)を開きます。Node.jsで動作し、追加パッケージは不要です。終了は Ctrl+C です。ポートを変える場合は `make audiobook-affiliate AFFILIATE_PORT=8792` のように指定します。設定画面はGitHub Pagesの公開対象外です。
+
+1. [GitHub Pagesの利用制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits)、[Amazonの運営規約](https://affiliate.amazon.co.jp/help/operating/agreement)、登録サイトと[商品リンクの作り方](https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC)を確認します。
+2. 書名・著者・朗読者・ASINで絞り込みます。書名からAudibleのページ、「商品を確認」から紹介タグのないAmazonのページを開けます。同じ朗読版でも両者のIDが異なることがあるため、朗読者と再生時間を照合します。
+3. 保存済みの紹介タグが1種類のときは、Amazonの商品ASIN（10文字）かタグなし商品URLを入力すると `https://www.amazon.co.jp/dp/{ASIN}/ref=nosim?tag={アソシエイトID}` の形式に変換します。完成済みの広告URLと短縮URL（`amzn.to` または `amzn.asia/d/`）はそのまま保存します。短縮URLの遷移先と紹介タグは自分で確認してください。URLは公開されます。秘密鍵やトークンは入力しないでください。
+4. 保存ボタンを押すと、絞り込みで非表示の変更もまとめて手元の [config.json](others/audiobook-quiz/config.json) の `bookAffiliateUrls` に版IDごとに保存されます。広告を外す場合はその行を空欄にして保存します。作品を削除するときも先にその版の広告を外してください。
+5. `make test` と `make build` を実行し、診断結果を確認してから通常の手順で公開します。広告を設定した作品には「PR」とAmazonへのリンクが表示され、開示文には `_config.yml` の `publisher` を使います。空欄や不正なURLの場合は従来のAudibleリンクが表示されます。掲載停止中の版は広告URLを保存しても診断結果に出ません。
+
+書籍ごとの広告は推薦順位や共有内容に影響しません。会員紹介用の `affiliate.enabled` は書籍の広告とは独立しており、初期状態は無効です。
+
+設定画面のブラウザテストは `node tests/audiobook-affiliate.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` で実行できます。保存先には一時ファイルを使います。
+
+### 任意の計測
+
+- GA4と同意管理を設定済みの場合だけ、計測許可中に `window.audioQuizAnalyticsAllowed` を `true` にし、拒否・撤回時は `false` にします。既存のGTMで `audio_quiz_result`、`audio_book_click`、`audio_signup_click`、`audio_share_action` を扱えます。自動計測との重複、外部リンクのURLや紹介タグが送信されていないかを点検します。
+- `audio_quiz_result` の `ad_shown` は結果に広告が含まれるかを示します。`audio_book_click` の `sponsored` はクリックした作品に広告URLが設定されているかを示します。確定紹介料はAmazonのレポートで確認します。
 
 ## Multi-Stock Charts
 

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>書籍ごとの広告URL | オーディオブック診断</title>
+    <style>
+        :root { --ink: #122e46; --teal: #006e64; --muted: #53687a; --line: #dce5e8; --error: #a12e26; }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; background: #f5f8f9; color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+        .wrap { width: min(1100px, 93%); margin: auto; }
+        header, .bar, .controls, .row, .actions, .meta { display: flex; align-items: center; gap: 12px; }
+        header, .bar, .controls, .row { justify-content: space-between; }
+        header { padding: 24px 0; font-size: .9rem; font-weight: 700; }
+        header span, summary { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); }
+        header span:last-child { font-size: .8rem; color: var(--muted); }
+        svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .mark { width: 32px; height: 32px; padding: 6px; border-radius: 10px; background: var(--teal); color: white; }
+        h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.35; margin: 8px 0 10px; }
+        p, details { font-size: .88rem; color: var(--muted); margin: 0; }
+        summary, button { cursor: pointer; }
+        summary { margin-block: 8px; font-weight: 600; }
+        summary::before { content: "+"; }
+        details[open] summary::before { content: "−"; }
+        details p { max-width: 52em; margin-bottom: 16px; }
+        a { color: var(--teal); text-underline-offset: 3px; }
+        a::after { content: " ↗"; color: var(--teal); font-size: .85em; }
+        input, button { font: inherit; color: inherit; }
+        button { padding: 0; border: none; background: transparent; font-weight: 650; }
+        button:disabled { cursor: default; opacity: .55; }
+        button:enabled:hover, a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        :focus-visible { outline: 3px solid #247bb8; outline-offset: 2px; }
+        .controls { position: sticky; top: 0; z-index: 1; background: #f5f8f9; padding-block: 14px; }
+        .search { display: flex; align-items: center; position: relative; flex: 1; max-width: 460px; }
+        .search svg { position: absolute; left: 14px; color: var(--muted); }
+        input { width: 100%; padding: 10px 12px; height: 44px; background: white; border: 1px solid #b9cbd1; border-radius: 9px; font-size: .94rem; }
+        input::placeholder { color: #6b7d88; }
+        #query { padding-left: 42px; }
+        .filters { background: #e8eef0; border-radius: 10px; padding: 4px; display: flex; }
+        .filters button { flex: 1 auto; padding: 7px 13px; color: var(--muted); border-radius: 7px; font-size: .84rem; white-space: nowrap; }
+        .filters [aria-pressed=true] { color: var(--teal); background: white; box-shadow: 0 1px 4px #14344f1a; }
+        .filters b { font-variant-numeric: tabular-nums; margin-left: 4px; }
+        .list { background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+        th, td { padding: 18px 24px; }
+        th { width: 43%; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+        thead th { font-size: .82rem; color: var(--muted); font-weight: 650; background: #eff4f6; padding-block: 11px; }
+        thead th:last-child { width: 57%; }
+        tbody tr { border-top: 1px solid var(--line); scroll-margin-block: 96px; }
+        tbody tr:focus-within { background: #f7fcfb; }
+        .title { display: inline-flex; gap: 4px; align-items: baseline; color: var(--ink); font-weight: 700; text-decoration: none; }
+        .author { padding: 4px 0; font-size: .81rem; }
+        .meta, .row { font-size: .78rem; color: var(--muted); flex-wrap: wrap; gap: 4px 14px; }
+        .meta a { font-weight: 600; text-decoration: none; }
+        .id { font-family: ui-monospace, monospace; }
+        .off { color: #875112; font-weight: 600; }
+        .field { position: relative; }
+        .field input { padding-right: 40px; scroll-margin-block: 150px; }
+        .clear { position: absolute; right: 0; width: 40px; height: 44px; color: var(--muted); font-size: 1.2rem; }
+        .row { margin-top: 6px; }
+        .state { flex: 1; }
+        .state::before { content: ""; display: inline-block; width: .58em; height: .58em; margin-right: 6px; border-radius: 50%; background: #b4c4cd; }
+        .state.set, .undo { color: var(--teal); }
+        .state.dirty { color: #894609; }
+        .state:not(.empty)::before { background: currentColor; }
+        input[aria-invalid=true] { border-color: var(--error); }
+        .error { color: var(--error); }
+        #empty { text-align: center; padding: 54px 12px; }
+        #empty button { color: var(--teal); margin-top: 14px; }
+        footer { position: sticky; bottom: 0; background: white; border-top: 1px solid var(--line); box-shadow: 0 -4px 18px #163a4210; margin-top: 24px; }
+        .bar { min-height: 80px; padding-block: 12px; }
+        #feedback { overflow-wrap: anywhere; }
+        #feedback.success { color: var(--teal); font-weight: 650; }
+        .actions { flex: none; font-size: .9rem; }
+        #review { color: var(--teal); padding-inline: 5px; }
+        #save { min-height: 46px; padding: 10px 22px; background: var(--teal); color: white; border-radius: 9px; }
+        #save:enabled:hover { background: #00594f; text-decoration: none; }
+        @media (max-width: 780px) {
+            .controls, .bar { flex-direction: column; align-items: stretch; gap: 8px; }
+            .controls { padding-block: 10px; }
+            .search { max-width: none; }
+            .filters button { padding-inline: 4px; }
+            .bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+            #feedback { font-size: .81rem; }
+            #save { flex: 1; }
+        }
+        @media (max-width: 640px) {
+            header { padding-block: 16px; }
+            input { font-size: 1rem; }
+            table, tbody, tr, th, td { display: block; width: 100%; }
+            thead { display: none; }
+            th { padding: 14px 16px 0; }
+            td { padding: 10px 16px 14px; }
+            tbody tr { scroll-margin-block: 130px; }
+        }
+        @media (max-height: 490px) { .controls, footer { position: static; } }
+    </style>
+    <script type="module" src="/editor.mjs"></script>
+</head>
+<body>
+<main class="wrap">
+    <header>
+        <span>
+            <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/>
+            </svg>
+            オーディオブック診断
+        </span>
+        <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>
+            ローカル専用
+        </span>
+    </header>
+    <h1>書籍ごとの広告URL</h1>
+    <p>Amazonアソシエイトの広告URLを保存した作品は、診断結果に「PR」と表示されます。空欄の作品は通常のAudibleリンクを使います。</p>
+    <p id="format" hidden>Amazonの商品ASIN（10文字）か商品URLを入力すると、保存済みの紹介タグを使って広告URLを作成します。</p>
+    <details>
+        <summary>広告URLの入力方法</summary>
+        <p>書名からAudibleの朗読版を開けます。Amazonの商品ASINとAudibleの版IDは異なる場合があります。「商品を確認」で紹介タグのないAmazonページを開き、朗読者と再生時間を照合してください。</p>
+        <p>保存済みの紹介タグが1種類のとき、商品ASINかタグのないAmazon.co.jpの商品URLから広告URLを作成できます。完成済みの広告URLと短縮URL（amzn.to または amzn.asia/d/）はそのまま保存します。短縮URLの遷移先と紹介タグは自動確認できません。<a href="https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC" target="_blank" rel="noopener noreferrer">Amazonのリンク作成手順</a></p>
+        <p>広告を外すには、入力欄を空にして保存してください。入力内容はサイトと一緒に公開されます。パスワードやAPIキーは入力しないでください。</p>
+    </details>
+    <div class="controls">
+        <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" aria-label="書籍を検索" placeholder="書名・著者・朗読者・ASIN" autocomplete="off" disabled>
+        </label>
+        <div class="filters" role="group" aria-label="保存状況で絞り込む">
+            <button data-filter="all" aria-pressed="true">すべて <b></b></button>
+            <button data-filter="empty" aria-pressed="false">未設定 <b></b></button>
+            <button data-filter="set" aria-pressed="false">設定済み <b></b></button>
+        </div>
+    </div>
+    <div class="list">
+        <table aria-label="書籍と広告URL">
+            <thead><tr><th scope="col">書籍名・著者</th><th scope="col">広告URL</th></tr></thead>
+            <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" hidden>該当する書籍がありません。<br><button id="show-all">絞り込みを解除</button></p>
+    </div>
+    <template id="book-row">
+        <tr>
+            <th scope="row">
+                <a class="title" target="_blank" rel="noopener noreferrer"></a>
+                <p class="author"></p>
+                <div class="meta">
+                    <span class="id"></span>
+                    <a class="amazon" target="_blank" rel="noopener noreferrer">Amazonで探す</a>
+                    <span class="off" hidden>掲載停止中</span>
+                </div>
+            </th>
+            <td>
+                <div class="field">
+                    <input type="text" autocomplete="off" spellcheck="false" autocapitalize="none">
+                    <button class="clear" hidden>×</button>
+                </div>
+                <div class="row">
+                    <span class="state"></span>
+                    <a class="product" target="_blank" rel="noopener noreferrer" hidden>商品を確認</a>
+                    <button class="undo" hidden>元に戻す</button>
+                </div>
+            </td>
+        </tr>
+    </template>
+</main>
+<footer>
+    <div class="wrap bar">
+        <p id="feedback" role="status">書籍を読み込んでいます。</p>
+        <div class="actions">
+            <button id="review" hidden>入力を確認</button>
+            <button id="save" disabled>変更を保存</button>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

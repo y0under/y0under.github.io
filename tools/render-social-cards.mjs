@@ -15,6 +15,11 @@ const cards = [
         artwork: "../others/language-quiz/desk.svg",
     },
     {
+        name: "audiobook-quiz", brand: "Technical Notes",
+        title: "移動時間で選ぶ<br>オーディオブック<br>診断", subtitle: "通勤・通学・新幹線で聴ける作品",
+        artwork: "../others/audiobook-quiz/train.svg",
+    },
+    {
         name: "multi-chart", brand: "Technical Notes",
         title: "株価チャートを<br>並べて比較", subtitle: "Multi-Stock Charts ・ 最大16銘柄",
         artwork: "../products/multi-chart/cover.svg",
@@ -65,7 +70,9 @@ await mkdir(destination, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, offline: true });
-    for (const card of cards) await render(card, page);
+    for (const card of cards) {
+        if (!process.argv[3] || process.argv[3] === card.name) await render(card, page);
+    }
 } finally {
     await browser.close();
 }

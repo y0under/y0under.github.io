@@ -49,6 +49,14 @@ site_pages(root).each do |path|
 
   data = JSON.parse(head[%r{<script type="application/ld\+json">(.*?)</script>}m, 1].to_s)
   nodes = data.fetch("@graph").to_h { |node| [node.fetch("@type"), node] }
+  if url == base + "others/audiobook-quiz/"
+    app = nodes.fetch("WebApplication")
+    unless app["url"] == canonical && app["description"] == description &&
+           app["name"] == html[%r{<h1>(.*?)</h1>}m, 1].to_s.gsub(/<[^>]+>/, "") &&
+           app["isAccessibleForFree"] && !head.include?("noindex")
+      raise "オーディオブック診断の検索表示と構造化データが一致しません"
+    end
+  end
   if url == base
     raise "サイトのURLが不正です" unless nodes.fetch("WebSite")["url"] == base
   else
@@ -78,11 +86,13 @@ raise "記事一覧にリンクがありません #{missing}" unless missing.emp
 entries = JSON.parse(File.read(File.join(root, "articles/index.json")))
 article_urls = entries.map { |entry| Addressable::URI.join(base, "articles/#{entry.fetch('slug')}/").normalize.to_s }
 raise "記事一覧のJSONと公開記事が一致しません" unless article_urls.sort == articles.sort
-quiz = base + "others/language-quiz/"
-unless links.fetch(base + "others/").count(quiz) == 1 && !links.fetch(base + "articles/").include?(quiz)
-  raise "診断のカテゴリ掲載はOthersの1件だけにしてください"
+%w[language-quiz audiobook-quiz].each do |name|
+  quiz = base + "others/#{name}/"
+  unless links.fetch(base + "others/").count(quiz) == 1 && !links.fetch(base + "articles/").include?(quiz)
+    raise "診断のカテゴリ掲載はOthersの1件だけにしてください"
+  end
 end
-%w[others/language-quiz/ products/multi-chart/ articles/designed-by-contract/].each do |path|
+%w[others/language-quiz/ others/audiobook-quiz/ products/multi-chart/ articles/designed-by-contract/].each do |path|
   raise "トップから #{path} に移動できません" unless links.fetch(base).include?(base + path) && links.key?(base + path)
 end
 

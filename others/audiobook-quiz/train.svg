@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none">
+  <defs>
+    <pattern id="ties" width="18" height="10" patternUnits="userSpaceOnUse">
+      <path d="M6 0v10" stroke="#78929d" stroke-width="5"/>
+    </pattern>
+    <g id="window">
+      <rect width="21" height="23" rx="4" fill="#16364a"/>
+      <path d="M5 18 15 5M12 18l5-6" stroke="#6594a0" stroke-width="3"/>
+    </g>
+    <g id="door">
+      <path d="M0 0h26v50H0z" fill="#b7ece0" stroke="#376575" stroke-width="2"/>
+      <path d="M13 0v50" stroke="#376575" stroke-width="2"/>
+      <path d="M4 6h5v18H4zm13 0h5v18h-5z" fill="#16364a"/>
+    </g>
+  </defs>
+  <circle cx="227" cy="68" r="42" fill="#ffca64"/>
+  <path fill="#ccece8" d="M16 150 118 32q9-11 19 0l103 118z"/>
+  <path fill="#fff" d="m85 70 33-38q9-11 19 0l34 39-29-10-13 13-18-14z"/>
+  <path d="m119 152 69-70q9-9 18 0l22 22 47-53q9-10 19 1l57 100z" fill="#94d7cb"/>
+  <path d="M22 62h45M39 47h37M307 89h33m-19-13h29" stroke="#81b7bc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M17 163h324" stroke="#153548" stroke-width="5" stroke-linecap="round"/>
+  <path d="M25 171h308" stroke="url(#ties)" stroke-width="9"/>
+  <path d="M19 177h320" stroke="#153548" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(39 0)">
+    <g fill="#16364a">
+      <circle cx="33" cy="151" r="11"/><circle cx="62" cy="151" r="11"/>
+      <circle cx="197" cy="151" r="11"/><circle cx="222" cy="151" r="11"/>
+      <path d="M19 141h221v11H19z"/>
+    </g>
+    <path d="M31 85h39l8-10h34l9 10h37l7-10h34l7 10" fill="#93b8bd" stroke="#153548" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M8 85h208q15 0 25 10l34 31q7 7 2 18l-4 5H6Q0 149 0 143V93q0-8 8-8" fill="#fffaf0"/>
+    <path d="M0 126h275l4 8H0z" fill="#14a79a"/>
+    <path d="M0 139h279l-6 10H3z" fill="#007d77"/>
+    <path d="M216 94h23l29 27h-38z" fill="#153548"/>
+    <path d="m232 99 18 17" stroke="#6594a0" stroke-width="4"/>
+    <use href="#door" x="14" y="95"/><use href="#door" x="180" y="95"/>
+    <use href="#window" x="52" y="97"/><use href="#window" x="82" y="97"/>
+    <use href="#window" x="112" y="97"/><use href="#window" x="142" y="97"/>
+    <path d="M8 85h208q15 0 25 10l34 31q7 7 2 18l-4 5H6Q0 149 0 143V93q0-8 8-8Z" stroke="#153548" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M260 133h10" stroke="#ffd365" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M10 107h16M16 121h10" stroke="#007d77" stroke-width="4" stroke-linecap="round"/>
+  <path d="M171 39v-8m0 18v8m-5-13h-8m18 0h8m117-15v-8m-5 13h-8m18 0h8m-13 5v8" stroke="#247f82" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,129 @@
+---
+title: "移動時間で選ぶオーディオブック診断｜通勤・通学・新幹線で聴ける作品"
+description: "片道の移動時間と再生速度から、到着までに聴き終えられるオーディオブックを最大3作品提案します。往復や乗り換え前の準備時間にも対応。"
+lang: ja
+stylesheets: [./style.css]
+social_image: /assets/images/social/audiobook-quiz.png
+social_image_alt: "移動時間で選ぶオーディオブック診断"
+icon: ../language-quiz/mark.svg
+inline_privacy: true
+web_app: "移動時間で選ぶオーディオブック診断"
+---
+<header>
+    <nav aria-label="パンくず">
+        <a class="brand" href="../../"><img src="../language-quiz/mark.svg" width="32" height="28" alt="">Technical Notes</a>
+        <span aria-hidden="true">/</span><a href="../">Others</a>
+        <a class="help" href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4 2.4Q12 12 12 14m0 3v.1"/></svg>使い方</a>
+    </nav>
+</header>
+<main>
+    <div class="intro">
+        <div>
+            <h1><span>移動時間で選ぶ</span>オーディオブック診断</h1>
+            <p>到着までに聴けるおすすめを、最大3作品。</p>
+        </div>
+        <img src="./train.svg" width="216" height="120" alt="">
+    </div>
+    <noscript>診断には JavaScript が必要です。使い方と計算例は下でご覧いただけます。</noscript>
+    <p id="loading" role="status" hidden>作品データを読み込んでいます。</p>
+    <div id="failed" class="panel" role="alert" hidden>
+        <p>作品データを読み込めませんでした。</p><button id="retry">再読み込み</button>
+    </div>
+    <form id="quiz" class="panel" autocomplete="off" novalidate hidden>
+        <fieldset>
+            <legend><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>片道、何分ありますか？</legend>
+            <div id="presets">
+                {% assign preset_minutes = '15,30,45,60,90,150' | split: ',' %}
+                {% for n in preset_minutes %}<button type="button" data-min="{{ n }}" aria-pressed="false">{{ n }}<small>分</small></button>{% endfor %}
+            </div>
+            <div class="custom">
+                <label for="minutes">分数を入力</label>
+                <span class="number"><input id="minutes" name="legMin" type="text" inputmode="numeric"
+                    autocomplete="off" aria-describedby="conversion invalid" required>分</span>
+                <span id="conversion"></span>
+            </div>
+            <p role="alert" id="invalid" hidden></p>
+        </fieldset>
+        <fieldset>
+            <legend><svg viewBox="0 0 24 24"><path d="M5 21V4q3-3 7 0t7 0v10q-3 3-7 0t-7 0"/></svg>どのくらいで聴き終えたいですか？</legend>
+            <div class="choices periods">
+                <label><input type="radio" name="legs" value="1"><span>片道で<wbr>聴き終える</span></label>
+                <label><input type="radio" name="legs" value="2"><span>今日の往復で<wbr>聴き終える</span></label>
+                <label><input type="radio" name="legs" value="10"><span>1週間の通勤で<wbr>聴き終える</span></label>
+                <label><input type="radio" name="legs" value="0">指定しない</label>
+            </div>
+        </fieldset>
+        <details id="options">
+            <summary><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>好みを指定する<span id="settings"></span></summary>
+            <fieldset><legend>降りる準備に残す時間（片道ごと）</legend><div class="choices" id="reserveMin"></div></fieldset>
+            <fieldset><legend>再生速度</legend><div class="choices" id="speed100"></div></fieldset>
+            <fieldset><legend>ジャンル</legend><div class="choices" id="genre"></div></fieldset>
+            <fieldset><legend>今の気分</legend><div class="choices" id="mood"></div></fieldset>
+        </details>
+        <div class="departure">
+            <div id="availability" aria-live="polite" aria-atomic="true"></div>
+            <button class="primary" type="submit">
+                この時間で聴ける作品を探す
+                <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </button>
+        </div>
+    </form>
+    <div class="reset" hidden><button type="button" id="reset">最初に戻す</button></div>
+    <section id="results" aria-labelledby="heading" hidden>
+        <h2 id="heading" tabindex="-1"></h2>
+        <p id="conditions"></p>
+        <p id="message"></p>
+        <div id="suggestions" class="actions"></div>
+        <p id="book-disclosure" class="hint" hidden>Amazon のアソシエイトとして、{{ site.publisher | escape }}は適格販売により収入を得ています。</p>
+        <div id="books"></div>
+        <div id="tools" hidden>
+            <p class="hint">再生時間は掲載情報に基づく目安です。配信状況や聴き放題の対象は作品ページでご確認ください。</p>
+            <div class="actions">
+                <button id="share" class="primary"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5m-12 5H3v9h18v-9h-2"/></svg>結果をシェア</button>
+                <button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>画像を保存</button>
+            </div>
+            <p id="share-notice" role="status"></p>
+            <textarea id="copy" aria-label="共有用テキスト" readonly rows="5" hidden></textarea>
+            <img id="preview" alt="診断結果の共有画像" hidden>
+        </div>
+        <button id="adjust">条件を変える</button>
+        <aside id="ad" hidden>
+            <p>PR</p><p id="disclosure"></p>
+            <a rel="sponsored noopener" target="_blank">Audibleの会員プランを確認する</a>
+        </aside>
+    </section>
+    <p class="sr" role="status" aria-live="polite" id="announcement"></p>
+
+    <section id="guide">
+        <h2>移動時間に合うオーディオブックの探し方</h2>
+        <p>電車に乗る時間を片道分だけ入力し、いつまでに聴き終えたいかを選んでください。無料・登録不要で、Audibleの日本語作品から選べます。</p>
+        <p>「好みを指定する」で、準備時間や倍速、気分を変更できます。ジャンルは小説・文学、ミステリー・怪談、SF・童話、教養・実用・ビジネス、お金・資産形成の5種類です。</p>
+        <h3>片道30分の通勤・通学なら</h3>
+        <p>降りる準備に5分残すと、聴ける時間は25分。等速なら、宮沢賢治『どんぐりと山猫』は23分で聴き終わり、到着まで7分残ります。往復にすると、太宰治『走れメロス』を行きに25分、帰りに10分で聴けます。</p>
+        <h3>新幹線で2時間30分なら</h3>
+        <p>東野圭吾『誰かが私を殺した』は通常2時間47分。1.2倍速なら約2時間19分で聴けるので、降りるまでに約11分のゆとりがあります。</p>
+        <h3>1週間の通勤でビジネス書やお金の本を聴くなら</h3>
+        <p>片道30分、準備5分の往復なら、厚切りジェイソン『ジェイソン流お金の増やし方』は等速で4日目に聴き終わります。片道60分なら、ダニエル・カーネマン『ファスト＆スロー　上』も1.5倍速で5日目の帰りに聴き終えられます。</p>
+        <h2>よくある質問</h2>
+        <details><summary>準備時間は往復で何回引きますか？</summary>
+            <p>行きと帰りで1回ずつ、合計2回です。往復の移動時間は同じとし、帰りは続きから聴く計算です。</p>
+        </details>
+        <details><summary>1週間の通勤や「指定しない」はどう計算しますか？</summary>
+            <p>1週間は5日間の往復です。例えば片道30分で準備が5分なら、1日50分、5日で250分聴けます。1.5倍速なら通常6時間15分までの作品が収まります。</p>
+            <p>「指定しない」では長さの上限を設けず、1日以内、2〜5日、6日以上の作品をできるだけ織り交ぜます。気分が合う作品を優先し、聴き終えるまでの通勤日数を表示します。</p>
+        </details>
+        <details><summary>再生時間とおすすめ順はどう決まりますか？</summary>
+            <p>通常再生時間を速度で割り、1秒未満を切り上げます。期限を選んだ場合は、準備時間を引いた残りに収まる作品を長い順に選びます。気分が合えば、聴ける時間の10%分を順位の計算に加えます。ジャンルは指定したものに限ります。</p>
+            <p>掲載の分数を基にした目安です。短編集は全編で1作品として扱い、到着までの残りには降りる準備の時間も含めます。</p>
+        </details>
+        <details><summary>全作品が聴き放題ですか？</summary>
+            <p>個別に購入する作品もあります。料金や聴き放題の対象は各作品の詳細でご確認ください。このページでは音声の再生や会員登録は行いません。</p>
+        </details>
+    </section>
+</main>
+<footer>
+    <a href="../">← Others に戻る</a>
+    <p>診断はこのブラウザで行います。入力内容や診断結果は保存しません。</p>
+    <p>{% include analytics-notice.html %}</p>
+</footer>
+<script type="module" src="./app.mjs"></script>

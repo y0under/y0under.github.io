@@ -11,6 +11,20 @@
       "description": {{ description | jsonify }}
     }
     {% else %}
+    {% if page.web_app %}
+    {
+      "@type": "WebApplication",
+      "name": {{ page.web_app | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "description": {{ description | jsonify }},
+      "inLanguage": {{ language | jsonify }},
+      "image": {{ image_url | jsonify }},
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    },
+    {% endif %}
     {% if page.collection == "articles" %}
     {
       "@type": "Article",

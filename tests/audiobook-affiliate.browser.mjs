@@ -1,0 +1,117 @@
+// Only a temporary copy of the catalog is writable during this test.
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createEditor } from "../tools/audiobook-affiliate.mjs";
+import { readConfig } from "../others/audiobook-quiz/recommend.mjs";
+
+const { chromium, webkit } = await import(process.argv[2] ? pathToFileURL(process.argv[2]) : "playwright-core");
+const browser = process.argv[3] === "webkit" ? await webkit.launch() : await chromium.launch({ channel: "chrome" });
+const dir = mkdtempSync(join(tmpdir(), "affiliate-browser-"));
+const file = join(dir, "config.json");
+const read = () => JSON.parse(readFileSync(file));
+const raw = JSON.parse(readFileSync(new URL("../others/audiobook-quiz/config.json", import.meta.url)));
+raw.bookAffiliateUrls = {};
+writeFileSync(file, JSON.stringify(raw));
+const server = createEditor(file);
+try {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const origin = "http://127.0.0.1:" + server.address().port;
+    const page = await browser.newPage({ locale: "ja-JP" });
+    page.setDefaultTimeout(5000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error));
+    await page.route("**/*", route => route.request().url().startsWith(origin + "/") ? route.continue() : route.abort());
+    const el = selector => page.locator(selector);
+    const search = text => el("#query").fill(text);
+    const row = book => el('[data-id="' + book.id + '"]');
+    const save = async () => {
+        await el("#save").click();
+        await el("#feedback.success").waitFor();
+    };
+    const a = raw.books.find(book => book.workId === "donguri");
+    const b = raw.books.find(book => book.workId === "momo");
+    const url = "https://www.amazon.co.jp/dp/" + a.id + "/ref=nosim?tag=books-22";
+    const short = "https://amzn.to/abc123";
+    await page.goto(origin);
+    await el("#rows tr").first().waitFor();
+    assert.equal(await el("#rows tr").count(), raw.books.length);
+    assert.equal(await el(".off:visible").count(), raw.books.filter(book => book.enabled === false).length);
+    assert.equal(await row(a).locator(".title").getAttribute("href"), a.detailUrl);
+    assert.equal(await el("#save").isDisabled(), true);
+    assert.equal(await el("#format").isVisible(), false);
+    for (const width of [1280, 768, 375, 320]) {
+        await page.setViewportSize({ width, height: 820 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        if (process.env.SCREENSHOTS) await page.screenshot({ path: join(process.env.SCREENSHOTS, "editor-" + width + ".png") });
+    }
+    await search("ファストアンドスロー");
+    assert.equal(await el("#rows tr:visible").count(), 2);
+    await search(a.title);
+    await row(a).locator("input").fill("https://example.org/");
+    assert.ok(await el("#save").isDisabled());
+    await search(b.id.toLowerCase());
+    await row(b).locator("input").fill(short);
+    assert.ok(await el("#save").isDisabled());
+    await el("#review").click();
+    assert.equal(await page.evaluate(() => document.activeElement.closest("tr").dataset.id), a.id);
+    await row(a).locator("input").fill(url);
+    assert.deepEqual(read(), raw);
+    await search(b.title);
+    await save();
+    assert.deepEqual(readConfig(read(), { strict: true }).bookAffiliateUrls, { [a.id]: url, [b.id]: short });
+    await page.reload();
+    await el("#rows tr").first().waitFor();
+    await el('[data-filter="set"]').click();
+    assert.equal(await el("#rows tr:visible").count(), 2);
+    assert.equal(await row(a).locator("input").inputValue(), url);
+    assert.equal(await el("#format").isVisible(), true);
+    assert.equal(await row(b).locator(".product").isVisible(), false);
+    const amazonId = "B012345678";
+    const bare = "https://www.amazon.co.jp/dp/" + amazonId;
+    const generated = bare + "/ref=nosim?tag=books-22";
+    await row(a).locator("input").fill(amazonId.toLowerCase());
+    assert.equal(await row(a).locator(".product").getAttribute("href"), bare);
+    await row(a).locator("input").press("Tab");
+    assert.equal(await row(a).locator("input").inputValue(), generated);
+    assert.doesNotMatch(await row(a).locator(".state").textContent(), /ASINが異なります/);
+    await save();
+    await search(amazonId);
+    assert.equal(await el("#rows tr:visible").count(), 1);
+    assert.equal(read().bookAffiliateUrls[a.id], generated);
+    await search("");
+    await row(a).locator("input").fill("https://www.amazon.co.jp/s?k=books");
+    assert.ok(await el("#save").isDisabled());
+    await row(a).locator("input").fill("https://www.amazon.co.jp/book/dp/" + a.id + "?ref_=search");
+    await save();
+    assert.equal(read().bookAffiliateUrls[a.id], url);
+    await row(b).locator("input").fill(generated.replace("books-22", "another-22"));
+    await save();
+    assert.equal(await el("#format").isVisible(), false);
+    await row(b).locator("input").fill(short);
+    await save();
+    assert.equal(await el("#format").isVisible(), true);
+    await row(a).locator(".clear").click();
+    await row(a).locator(".undo").click();
+    assert.equal(await el("#save").isDisabled(), true);
+    await row(a).locator(".clear").click();
+    await save();
+    assert.deepEqual(read(), { ...raw, bookAffiliateUrls: { [b.id]: short } });
+    await el('[data-filter="empty"]').click();
+    assert.equal(await row(a).isVisible(), true);
+    assert.equal(await row(b).isVisible(), false);
+    const crossOrigin = await fetch(origin + "/settings", {
+        method: "POST", headers: { Origin: "https://example.org", "Content-Type": "application/json" }, body: "{}",
+    });
+    assert.equal(crossOrigin.status, 403);
+    assert.deepEqual(errors, []);
+    console.log("✓ 全作品、書名検索、絞り込み、入力検証、一括保存、再読み込み、取り消し、削除、他サイトからの保存拒否");
+} finally {
+    await browser.close();
+    server.close();
+    rmSync(dir, { recursive: true });
+}

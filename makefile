@@ -4,7 +4,7 @@ URL  := http://$(HOST):$(PORT)/
 JEKYLL := bundle exec jekyll
 JEKYLL_SERVE := $(JEKYLL) serve --host $(HOST) --port $(PORT)
 
-.PHONY: test preview build serve open
+.PHONY: test preview build serve open audiobook-affiliate
 
 test:
 	@node --test tests/*.test.mjs
@@ -22,3 +22,6 @@ serve:
 
 open:
 	@open $(URL)
+
+audiobook-affiliate:
+	@node tools/audiobook-affiliate.mjs $(AFFILIATE_PORT)
