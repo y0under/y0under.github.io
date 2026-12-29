@@ -42,7 +42,7 @@ lang: ja
 [`_includes/seo.html`](_includes/seo.html) が `title` にサイト名を付け、`description` をページの説明に使います。ページごとに内容の分かる固有のタイトルと説明を書いてください。内部リンクは `/others/` のように、ディレクトリの末尾に `/` を付けます。
 
 - 正規URL、OGP、Xのカード、[構造化データ](_includes/structured-data.html)は共通レイアウトから出力します。サイトを移転する場合は [`_config.yml`](_config.yml) の `url` を更新します。
-- [サイトマップ](sitemap.xml)にはHTMLページと記事が自動で入ります。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、サイトマップからも外れます。URLを知っている人は引き続き閲覧できます。
+- [XML版](sitemap.xml)と[テキスト版](sitemap.txt)のサイトマップには、HTMLページと記事の正規URLが自動で入ります。テキスト版は1行に1件のURLを出力します。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、両方のサイトマップから外れます。URLを知っている人は引き続き閲覧できます。
 - 共有画像は[サイト共通のPNG](assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。全画像を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。末尾に `audiobook-quiz` を付けるとオーディオブック診断だけを生成できます。
 - `make build` は生成したHTMLの正規URL、メタデータ、共有画像、JSON-LD、主要な内部リンク、サイトマップと `robots.txt` の整合性を検査します。
 
@@ -50,7 +50,8 @@ lang: ja
 
 1. [Search Console](https://search.google.com/search-console/) で `https://y0under.github.io/` のURLプレフィックスプロパティを選択します。未登録なら追加します。
 2. [所有権の確認](https://support.google.com/webmasters/answer/9008080?hl=ja)で「HTML ファイル」を選び、[公開先の確認ファイル](https://y0under.github.io/google877a02535384491b.html)をログインなしで開けることを確認してから「確認」を押します。確認後もリポジトリ直下のファイルを残してください。フロントマターは付けず、Googleが発行したファイル名と内容を維持します。`make build` で出力内容を検査します。
-3. 公開後に `https://y0under.github.io/sitemap.xml` が開けることを確認し、[サイトマップ レポート](https://support.google.com/webmasters/answer/7451001?hl=ja)から送信します。各ページの登録状況は[URL検査](https://support.google.com/webmasters/answer/9012289?hl=ja)で確認できます。
+3. 公開後に [sitemap.xml](https://y0under.github.io/sitemap.xml) が開けることを確認し、[サイトマップ レポート](https://support.google.com/webmasters/answer/7451001?hl=ja)から送信します。
+4. 並行して検証する場合は、XML版の登録を残したまま [sitemap.txt](https://y0under.github.io/sitemap.txt) の内容を確認し、「新しいサイトマップの追加」から `sitemap.txt` を送信します。`robots.txt` 経由で検出されただけのサイトマップはレポートに表示されません。両方の「ステータス」「最終読み込み日時」「検出されたページ数」を比較し、各ページの登録状況は[URL検査](https://support.google.com/webmasters/answer/9012289?hl=ja)で確認します。
 
 別の所有者が「HTML タグ」方式を使う場合は、Googleが発行したタグの `content` の値を `_config.yml` の `google_site_verification` に指定すると、本番のトップページに確認タグが出力されます。
 

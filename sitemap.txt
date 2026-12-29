@@ -1,0 +1,9 @@
+---
+layout: null
+---
+{% assign pages = site.html_pages | concat: site.articles | sort: "url" -%}
+{% for entry in pages -%}
+{% unless entry.noindex -%}
+{{ entry.url | replace: '/index.html', '/' | absolute_url }}
+{% endunless -%}
+{% endfor -%}

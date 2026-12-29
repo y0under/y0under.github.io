@@ -97,8 +97,13 @@ end
 end
 
 map = REXML::Document.new(File.read(File.join(root, "sitemap.xml")))
-locations = map.get_elements("urlset/url/loc").map(&:text)
-raise "サイトマップと正規URLの一覧が一致しません" unless locations.sort == indexable.sort
-robots = File.read(File.join(root, "robots.txt"))
-raise "robots.txt のサイトマップURLが不正です" unless robots.lines.map(&:strip).include?("Sitemap: #{base}sitemap.xml")
+xml_locations = map.get_elements("urlset/url/loc").map(&:text)
+raise "sitemap.xml と正規URLの一覧が一致しません" unless xml_locations.sort == indexable.sort
+text_locations = File.readlines(File.join(root, "sitemap.txt"), encoding: "UTF-8", chomp: true)
+raise "sitemap.txt は sitemap.xml と同じURLを1行に1件ずつ記載してください" unless text_locations == xml_locations
+
+robots = File.readlines(File.join(root, "robots.txt")).map(&:strip)
+%w[sitemap.xml sitemap.txt].each do |file|
+  raise "robots.txt の #{file} のURLが不正です" unless robots.include?("Sitemap: #{base}#{file}")
+end
 puts "SEO検証完了（#{indexable.size}ページ、メタデータ・構造化データ・内部リンク・サイトマップ）"
