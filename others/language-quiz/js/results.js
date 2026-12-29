@@ -22,8 +22,8 @@ export function renderQuickResult(container, result, full, { proceed, review, ho
     }
 
     const panel = element("section", "continue");
-    panel.append(element("h2", "", "最初に何を作り、どの本から読む？"),
-        element("p", "", "通常版では、週末に試せる制作課題と、入門から発展までの学習本3冊を紹介します。"));
+    panel.append(element("h2", "", "最初の週末に何を作る？"),
+        element("p", "", "通常版では、学ぶときの注意点と、週末に試せる制作課題を具体例つきで紹介します。"));
     let label;
     if (full.error) {
         panel.append(element("p", "", "通常版の保存データを読み取れません。やり直すと、復元できない保存分を置き換えます。"));
@@ -42,7 +42,9 @@ export function renderQuickResult(container, result, full, { proceed, review, ho
     if (full.count) panel.append(action("この10問で通常版をやり直す", () => proceed(true), "link replace"));
     const actions = element("div", "actions");
     actions.append(action("簡易版の回答を見直す", review, "link"), action("開始画面へ", home, "link"));
-    container.append(panel, actions);
+    const books = element("section", "books");
+    container.append(panel, actions, books);
+    return books;
 }
 
 export function renderBooks(section, catalog, id, retry) {

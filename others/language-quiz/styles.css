@@ -254,11 +254,12 @@ summary span { float: right; color: var(--muted); font-size: .9rem; }
 .quick-result .replace { display: block; margin: 6px auto 0; font-size: .9rem; }
 
 /* Result */
-#activity.result { max-width: none; }
+#activity.result, #activity.quick-result { max-width: none; }
+.quick-result > :not(.books) { max-width: 690px; margin-inline: auto; }
 .result-top, .reasoning, .task { max-width: 760px; margin-inline: auto; }
 .result-top { text-align: center; padding: 16px 0 28px; border-bottom: 1px solid var(--line); }
 .result h1 { font: 800 clamp(2.3rem, 6vw, 4rem)/1.3 system-ui, sans-serif; }
-.result h2 { margin-bottom: 12px; }
+.result h2, .books h2 { margin-bottom: 12px; }
 .summary, .fallback { margin-top: 10px; }
 .copy { margin-top: 20px; }
 .copy .secondary { font-size: .925rem; padding-block: 8px; }

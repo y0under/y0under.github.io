@@ -56,6 +56,11 @@ const checkWidth = async () => {
         .filter(b => b.offsetHeight > 0 && b.offsetHeight < 44).map(b => b.textContent)), []);
 };
 const books = () => find(".book h3").allTextContents();
+async function checkBooks(languageId) {
+    await find(".book").first().waitFor();
+    const expected = noAds.recommendations[languageId].map(({ bookId }) => noAds.books[bookId].title);
+    assert.deepEqual(await books(), expected);
+}
 async function checkNoLanguageNames() {
     const text = await find("body").innerText();
     for (const name of candidates) assert.ok(!text.includes(name), `Premature language name: ${name}`);
@@ -86,7 +91,7 @@ function confirmOnce(accept, match) {
     });
 }
 
-async function checkQuick() {
+async function checkQuick(fullPythonBooks) {
     await page.addInitScript(() => {
         window.dataLayer = [];
         if (sessionStorage.getItem("testEvents")) window.languageQuizAnalyticsAllowed = true;
@@ -125,7 +130,9 @@ async function checkQuick() {
     assert.equal(await find(".quick-result h1").evaluate(node => document.activeElement === node), true);
     const box = await button(remaining).boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= 844);
-    assert.equal(await find(".book, .task, .ad-info, a[rel~=sponsored]").count(), 0);
+    await checkBooks("javascript");
+    assert.equal(await find(".task, .ad-info, a[rel~=sponsored]").count(), 0);
+    assert.ok((await find(".books").boundingBox()).y > box.y + box.height);
     assert.deepEqual(await events(), []);
     assert.equal(await saved(), null);
     const finished = await quickSaved();
@@ -196,8 +203,8 @@ async function checkQuick() {
     await answer(2);
     await press("見直しに戻る");
     await press("結果を見る →");
-    await find(".book").first().waitFor();
     assert.equal(await find(".result h1").innerText(), "TypeScript");
+    await checkBooks("typescript");
     assert.deepEqual(await events(), [{ event: "language_full_first_answer" }, { event: "language_full_complete" }]);
     const final = await saved();
     const summary = await find(".result").innerText();
@@ -269,7 +276,10 @@ async function checkQuick() {
     ads = true;
     await prepare(null, sample({ q001: 2 }), "quick");
     await find("#disclosure").waitFor();
-    assert.equal(await find(".book, a[rel~=sponsored], .ad-info").count(), 0);
+    await checkBooks("python");
+    assert.equal(await find(".books").innerHTML(), fullPythonBooks);
+    assert.equal(await find(".book a[rel~=sponsored]").count(), 1);
+    assert.equal(await find(".ad-info").count(), 2);
     assert.equal(await find(".quick-result .summary").innerText(), read("languages").languages[0].reasons.automation);
     ads = false;
     const unknown = Object.fromEntries(questionIds.map(id => [id, null]));
@@ -277,6 +287,7 @@ async function checkQuick() {
         await prepare(null, sample(values), "quick");
         await button(remaining).waitFor();
         assert.match(await find(".quick-result h1").innerText(), /10問では候補を絞れませんでした/);
+        await checkBooks("python");
         assert.equal(await find(".comparison").count(), 1);
         assert.ok(await button(remaining).isEnabled());
         assert.deepEqual(await events(), []);
@@ -284,6 +295,7 @@ async function checkQuick() {
     await page.setViewportSize({ width: 320, height: 760 });
     await prepare(null, sample({ q001: 1, q036: 1 }), "quick");
     assert.match(await find(".comparison").innerText(), /C\+\+ と Rust が同点/);
+    await checkBooks("cpp");
     await checkWidth();
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
     await checkWidth();
@@ -321,10 +333,16 @@ async function checkQuick() {
     blocked = "recommendations.json";
     await prepare(null, sample({ q001: 2 }), "quick");
     await button(remaining).waitFor();
+    await button("書籍を再読み込み").waitFor();
+    assert.equal(await find(".book").count(), 0);
     await continueFull();
     await progress(10, 100);
+    await press("← 戻る");
     blocked = "";
-    done("quick-only fetch and validation errors, retry, catalog failure");
+    await press("書籍を再読み込み");
+    await checkBooks("python");
+    assert.equal(await find("#continue-full").innerText(), "通常版を再開（残り90問）");
+    done("quick-only errors, matching book cards and ads, handoff and retry on catalog failure");
 }
 
 try {
@@ -437,6 +455,7 @@ try {
     assert.ok(await find("#disclosure").isVisible());
     assert.match(await find("#disclosure").innerText(), /テスト運営/);
     assert.equal(await find("a[rel~=sponsored]").getAttribute("rel"), "sponsored nofollow noopener");
+    const fullPythonBooks = await find(".books").innerHTML();
     assert.deepEqual(await saved(), complete);
     await checkWidth();
     await page.goto(root);
@@ -519,7 +538,7 @@ try {
         await find("#start").press("Enter");
         assert.equal((await saved()).current, 0);
     }
-    await checkQuick();
+    await checkQuick(fullPythonBooks);
     await page.addInitScript(() => Object.defineProperty(window, "localStorage", {
         get() { throw new DOMException("Storage blocked", "SecurityError"); },
     }));

@@ -165,7 +165,7 @@ function renderShort(result) {
         if (total || full.error) measure(quick, "excluded");
         else measure(quick, "result", "language_quick_result");
     }
-    renderQuickResult(activity, result, { count: total, error: full.error }, {
+    return renderQuickResult(activity, result, { count: total, error: full.error }, {
         proceed, review: () => navigate("review"), home: pause, persistent: storage.persistent,
     });
 }
@@ -181,13 +181,13 @@ function render(initial = false) {
     if (screen === "home") renderHome();
     else if (screen === "result") {
         const result = diagnose(active.questions, profiles.languages, active.state.answers);
-        if (active === quick) renderShort(result);
+        if (active === quick) bookSection = renderShort(result);
         else {
             bookSection = renderResult(activity, result, labels, () => navigate("review"), () => reset(full));
-            resultId = result.language.id;
-            renderBooks(bookSection, catalog, resultId, loadCatalog);
             if (full.state.milestone === "answered") measure(full, "complete", "language_full_complete");
         }
+        resultId = result.language.id;
+        renderBooks(bookSection, catalog, resultId, loadCatalog);
     } else {
         renderQuestions(activity, quiz, active, {
             navigate, pause, backToQuick,
