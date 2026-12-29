@@ -26,6 +26,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - others/suitcase-selector/README.md
   - makefile
   - vendor/bundle
   - package.json
