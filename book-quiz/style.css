@@ -232,11 +232,12 @@ progress::-moz-progress-bar { background: var(--red); }
 .pick:last-child:not(:first-child) { border-left-color: #d69a39; }
 .genre { display: flex; flex-wrap: wrap; gap: .35em 1.3em; color: var(--red); font-weight: bold; }
 .tie { color: var(--subtle); }
-.pick h3 { font-size: 1.45rem; margin: .35em 0 .15em; letter-spacing: .015em; }
-#primary-book h3 { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+.book-title { font-size: 1.45rem; margin: .35em 0 .15em; letter-spacing: .015em; }
+#primary-book .book-title { font-size: clamp(1.8rem, 4vw, 2.65rem); }
 .author { display: block; color: var(--subtle); font-weight: 400; }
 .description { margin: 1em 0; }
 .reasons { width: 100%; border-top: 1px dashed #c0bfad; padding-top: 1rem; }
+.reasons h3 { font: inherit; font-weight: 700; letter-spacing: normal; }
 .reasons dl { margin-bottom: 1.5em; }
 .reasons dt { color: var(--red); margin-top: .7em; font-weight: 600; }
 .reasons dd { padding-left: 1em; }

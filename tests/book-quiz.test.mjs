@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { prepare, recommend, reasonsFor } from "../book-quiz/recommend.mjs";
+import { parseState } from "../book-quiz/storage.mjs";
 
 const read = name => JSON.parse(readFileSync(new URL(`../_data/book_quiz/${name}.json`, import.meta.url)));
 const data = { catalog: read("catalog"), questions: read("questions") };
@@ -89,4 +90,23 @@ test("ties survive reordering, advertising, corrected titles and exclusions", ()
     const all = [...byId.keys()];
     for (const n of [0, 1, 2]) assert.equal(picks(groups, all.slice(5 * n)).length, n);
     assert.deepEqual(picks(groups, []), picks(groups));
+});
+
+test("saved state is scoped to the scoring version, not editorial changes", () => {
+    const quiz = prepare(data);
+    const partial = { version: quiz.version, answers: [2, 4, 2, 4], index: 2, excluded: [] };
+    const complete = { ...partial, index: 16, answers: byId.get("D03").target, excluded: ["D03"] };
+    const revised = structuredClone(data);
+    revised.catalog.genres[0].books[0].description += "追記";
+    const edited = prepare(revised);
+    for (const state of [partial, complete]) {
+        assert.deepEqual(parseState(JSON.stringify(state), edited), state);
+    }
+    for (const changes of [
+        { version: quiz.version + 1 }, { index: 5 }, { index: -1 }, { index: 1.5 },
+        { answers: [1, 2, 3, 5] }, { answers: ["2", 4, 2] }, { answers: Array(17).fill(1) },
+        { excluded: ["D03"] }, { answers: complete.answers, excluded: ["Z01"] },
+        { answers: complete.answers, excluded: ["A01", "A01"] },
+    ]) assert.throws(() => parseState(JSON.stringify({ ...partial, ...changes }), quiz));
+    assert.throws(() => parseState("{", quiz));
 });

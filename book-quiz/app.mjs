@@ -91,6 +91,8 @@ function startQuiz(data) {
         heading.textContent = prompt;
         heading.setAttribute("aria-label", `第${index + 1}問　${prompt}`);
         $("#hint").hidden = index !== 0 || editing;
+        if ($("#hint").hidden) heading.removeAttribute("aria-describedby");
+        else heading.setAttribute("aria-describedby", "hint");
         $("#back").textContent = editing ? "回答一覧に戻る" : "ひとつ戻る";
         $("#back").onclick = () => {
             if (editing) return review(index);
@@ -143,15 +145,17 @@ function startQuiz(data) {
     }
 
     function card({ book, score }) {
+        const first = book === results[0].book;
         const node = $("#pick").content.firstElementChild.cloneNode(true);
         node.querySelector(".genre span").textContent = book.genre;
         node.querySelector(".tie").hidden = !results.some(r => r.book !== book && r.score === score);
-        node.querySelector("h3").textContent = book.title;
+        node.querySelector(".genre").after(element(first ? "h2" : "h3", book.title, "book-title"));
         node.querySelector(".author").textContent = book.author;
         node.querySelector(".description").textContent = book.description;
         const reasons = reasonsFor(book, results, state.answers, questions);
         node.querySelector(".reasons").hidden = !reasons.length;
-        if (reasons[0]?.number <= 10) node.querySelector("h4").textContent = "選書の手がかり";
+        const label = reasons[0]?.number <= 10 ? "選書の手がかり" : "この本を選んだ理由";
+        node.querySelector(".reasons").prepend(element(first ? "h3" : "h4", label));
         for (const { quote, feature } of reasons) {
             node.querySelector("dl").append(element("dt", `「${quote}」`), element("dd", feature));
         }
@@ -171,7 +175,7 @@ function startQuiz(data) {
         $("#result h1").textContent = results.length ? "今のあなたに、まずこの一冊。" : "候補がすべて既読になりました";
         $("#primary-book").replaceChildren(...results.slice(0, 1).map(card));
         $("#also").hidden = results.length < 2;
-        $("#also").textContent = `別のジャンルから、あと${results.length - 1}冊`;
+        $("#also").textContent = results.length > 1 ? `別のジャンルから、あと${results.length - 1}冊` : "";
         $("#alternatives").replaceChildren(...results.slice(1).map(card));
         $("#copy").hidden = !results.length;
         $("#share-text").hidden = true;
