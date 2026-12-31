@@ -1,4 +1,6 @@
-# .github.io
+# Technical Notes の更新・運用手順
+
+特に指定がない限り、コマンドはリポジトリのルートで実行します。
 
 ## 記事を追加する
 
@@ -16,7 +18,7 @@ published_on: "2026-12-09"
 ここに本文を書きます。
 ```
 
-公開日は `"YYYY-MM-DD"` の形式にそろえます。日付が未定なら `published_on` を空欄にできます。Jekyll が記事ページと[記事一覧](articles/index.html)を生成し、公開日の新しい順にリンクを並べます。既存の `articles/index.json` も引き続き出力します。著者を明記する場合は `author` に表示名を指定すると、記事と構造化データの両方に反映されます。
+公開日は `"YYYY-MM-DD"` の形式にそろえます。日付が未定なら `published_on` を空欄にできます。Jekyll が記事ページと[記事一覧](../articles/index.html)を生成し、公開日の新しい順にリンクを並べます。既存の `articles/index.json` も引き続き出力します。著者を明記する場合は `author` に表示名を指定すると、記事と構造化データの両方に反映されます。
 
 ## ページを追加する
 
@@ -33,17 +35,17 @@ lang: ja
 </main>
 ```
 
-[`_config.yml`](_config.yml) の既定値によって [共通レイアウト](_layouts/default.html) が適用されます。記事も [記事レイアウト](_layouts/article.html) を通して共通レイアウトを使います。新しいレイアウトにも `layout: default` を指定してください。各ページに `<head>` や計測タグを書く必要はありません。フロントマターのない HTML は Jekyll がそのままコピーするため、`make build` のタグ検査で検出します。
+[`_config.yml`](../_config.yml) の既定値によって [共通レイアウト](../_layouts/default.html) が適用されます。記事も [記事レイアウト](../_layouts/article.html) を通して共通レイアウトを使います。新しいレイアウトにも `layout: default` を指定してください。各ページに `<head>` や計測タグを書く必要はありません。フロントマターのない HTML は Jekyll がそのままコピーするため、`make build` のタグ検査で検出します。
 
 通常は `assets/css/common.css` が読み込まれます。独自の CSS を使う場合は、フロントマターに `stylesheets: [./styles.css]` のように出力ページからの相対パスを指定します。ページ内にアクセス解析の説明を置くときは `inline_privacy: true` を指定し、表示場所に `{% include analytics-notice.html %}` を追加します。JSON など HTML 以外のファイルを Liquid で生成する場合は `layout: null` を指定します。
 
 ### 検索結果とSNSでの表示
 
-[`_includes/seo.html`](_includes/seo.html) が `title` にサイト名を付け、`description` をページの説明に使います。ページごとに内容の分かる固有のタイトルと説明を書いてください。内部リンクは `/others/` のように、ディレクトリの末尾に `/` を付けます。
+[`_includes/seo.html`](../_includes/seo.html) が `title` にサイト名を付け、`description` をページの説明に使います。ページごとに内容の分かる固有のタイトルと説明を書いてください。内部リンクは `/others/` のように、ディレクトリの末尾に `/` を付けます。
 
-- 正規URL、OGP、Xのカード、[構造化データ](_includes/structured-data.html)は共通レイアウトから出力します。サイトを移転する場合は [`_config.yml`](_config.yml) の `url` を更新します。
-- [XML版](sitemap.xml)と[テキスト版](sitemap.txt)のサイトマップには、HTMLページと記事の正規URLが自動で入ります。テキスト版は1行に1件のURLを出力します。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、両方のサイトマップから外れます。URLを知っている人は引き続き閲覧できます。
-- 共有画像は[サイト共通のPNG](assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。全画像を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。末尾に `audiobook-quiz` を付けるとオーディオブック診断だけを生成できます。
+- 正規URL、OGP、Xのカード、[構造化データ](../_includes/structured-data.html)は共通レイアウトから出力します。サイトを移転する場合は [`_config.yml`](../_config.yml) の `url` を更新します。
+- [XML版](../sitemap.xml)と[テキスト版](../sitemap.txt)のサイトマップには、HTMLページと記事の正規URLが自動で入ります。テキスト版は1行に1件のURLを出力します。検索結果に載せたくない公開ページに `noindex: true` を設定すると、検索除外用のメタタグが付き、両方のサイトマップから外れます。URLを知っている人は引き続き閲覧できます。
+- 共有画像は[サイト共通のPNG](../assets/images/social/technical-notes.png)を使います。個別に指定する場合は `social_image` に `/assets/images/social/language-quiz.png` のようなサイト内のパス、`social_image_alt` に画像の説明を書きます。全画像を再生成するには、診断のブラウザテストと同じChromeとPlaywright Coreで `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行し、更新したPNGをコミットします。末尾に `audiobook-quiz` を付けるとオーディオブック診断だけを生成できます。
 - `make build` は生成したHTMLの正規URL、メタデータ、共有画像、JSON-LD、主要な内部リンク、サイトマップと `robots.txt` の整合性を検査します。
 
 ### Google Search Console
@@ -57,7 +59,7 @@ lang: ja
 
 ### Google タグ マネージャー
 
-コンテナ ID は [`_config.yml`](_config.yml) の `gtm_id` で管理します。[`_includes/analytics.html`](_includes/analytics.html) は `JEKYLL_ENV=production` のビルド時だけ、各ページの `<head>` に [GTM のタグ](https://support.google.com/tagmanager/answer/14847097?hl=ja) を出力します。通常の `make preview` と `make serve` では読み込みません。`make build` は開発用と本番用の両方の HTML を検査し、もう一方の環境の出力には一時ディレクトリを使います。
+コンテナ ID は [`_config.yml`](../_config.yml) の `gtm_id` で管理します。[`_includes/analytics.html`](../_includes/analytics.html) は `JEKYLL_ENV=production` のビルド時だけ、各ページの `<head>` に [GTM のタグ](https://support.google.com/tagmanager/answer/14847097?hl=ja) を出力します。通常の `make preview` と `make serve` では読み込みません。`make build` は開発用と本番用の両方の HTML を検査し、もう一方の環境の出力には一時ディレクトリを使います。
 
 GTM 管理画面で [Google アナリティクスの送信先とトリガー](https://support.google.com/tagmanager/answer/9442095?hl=ja) を設定して公開します。プログラミング言語診断の回答や結果はデータレイヤーに送りません。オーディオブック診断の独自イベントも初期状態では無効です。チャートの共有に使う `symbols` と `tvwidgetsymbol` は、計測用のページ URL と参照元 URL から取り除きます。追加のタグや自動計測での取り扱いも管理画面で確認してください。GA4 側でも [クエリパラメータのデータ除去](https://support.google.com/analytics/answer/13544947?hl=ja) を設定できます。
 
@@ -81,10 +83,10 @@ make preview
 
 ### 選書と設定の更新
 
-- [設問と配点](_data/book_quiz/questions.json)の `questions` は表示順に16問、各4択です。前半10問では各選択肢の `genres` に5つのジャンル記号を書き、毎問 A〜T を1回ずつ使います。`hint` は回答と一致したときの短い手がかりです。
-- [書籍台帳](_data/book_quiz/catalog.json)の `genres[].books` に各ジャンル5冊を置きます。`title`、`author`、`description` が本棚と結果の共通原稿です。`profile` は問11〜16の選択肢番号をつないだ6桁の文字列です。`notes` には、このうち作品の特徴を説明しやすい2問の番号と読みどころを書きます。例えば D03 の問13は「味の想像がつかない一粒」と「予想を裏切る最後のひとひねり」の組み合わせです。
-- [採点処理](book-quiz/recommend.mjs)は一致ごとに1点を加え、ジャンルごとの最高得点の作品から上位3冊を選びます。並べ替えや書名の修正で、作品の `id` と同点順に使う初版の `key` を変えないでください。選択肢の意味や順番、配点を変えるときは設問ファイルの `version` を上げます。紹介文やリンクだけの修正では版を維持します。
-- [保存処理](book-quiz/storage.mjs)は `localStorage` の `book-quiz:` に設置先のパスを付けたキーに、版・回答・位置・既読の作品IDを保存します。「診断について」の「途中でやめたら？　回答を消すには？」から削除できます。回答や既読をURL、共有文、独自の計測イベントに含めません。
+- [設問と配点](../_data/book_quiz/questions.json)の `questions` は表示順に16問、各4択です。前半10問では各選択肢の `genres` に5つのジャンル記号を書き、毎問 A〜T を1回ずつ使います。`hint` は回答と一致したときの短い手がかりです。
+- [書籍台帳](../_data/book_quiz/catalog.json)の `genres[].books` に各ジャンル5冊を置きます。`title`、`author`、`description` が本棚と結果の共通原稿です。`profile` は問11〜16の選択肢番号をつないだ6桁の文字列です。`notes` には、このうち作品の特徴を説明しやすい2問の番号と読みどころを書きます。例えば D03 の問13は「味の想像がつかない一粒」と「予想を裏切る最後のひとひねり」の組み合わせです。
+- [採点処理](../book-quiz/recommend.mjs)は一致ごとに1点を加え、ジャンルごとの最高得点の作品から上位3冊を選びます。並べ替えや書名の修正で、作品の `id` と同点順に使う初版の `key` を変えないでください。選択肢の意味や順番、配点を変えるときは設問ファイルの `version` を上げます。紹介文やリンクだけの修正では版を維持します。
+- [保存処理](../book-quiz/storage.mjs)は `localStorage` の `book-quiz:` に設置先のパスを付けたキーに、版・回答・位置・既読の作品IDを保存します。「診断について」の「途中でやめたら？　回答を消すには？」から削除できます。回答や既読をURL、共有文、独自の計測イベントに含めません。
 
 ### 書籍ごとのAmazonアソシエイト広告
 
@@ -92,13 +94,13 @@ make preview
 
 2027年1月1日に全100冊について、ブクログの書誌と各ページの「Amazon詳細ページへ」のリンク先を照合しました。確認元は `https://booklog.jp/item/1/{ASIN}` です。例えば[『ボッコちゃん』の書誌](https://booklog.jp/item/1/4101098018)で確認できます。B01 の表示名は選んだ[中公文庫『高慢と偏見』](https://www.chuko.co.jp/bunko/2017/12/206506.html)に合わせました。初版の `key` は維持しています。Amazon 商品ページでの在庫や販売状況は確認していません。
 
-更新時は[書籍台帳](_data/book_quiz/catalog.json)で、書名・著者・版・巻と商品リンクを照合した本に `asin` と `verifiedOn`（YYYY-MM-DD）を記載します。任意の `manualUrl` も[共通の検査](others/language-quiz/js/amazon.js)を通った場合だけ使います。個別の掲載を取り下げるにはこの3項目を `null` に、全件を止めるには `amazon.enabled` を `false` にします。`node tools/check-book-quiz.mjs` でリンクの表示対象数と設定の不備、ASINの重複を確認できます。
+更新時は[書籍台帳](../_data/book_quiz/catalog.json)で、書名・著者・版・巻と商品リンクを照合した本に `asin` と `verifiedOn`（YYYY-MM-DD）を記載します。任意の `manualUrl` も[共通の検査](../others/language-quiz/js/amazon.js)を通った場合だけ使います。個別の掲載を取り下げるにはこの3項目を `null` に、全件を止めるには `amazon.enabled` を `false` にします。`node tools/check-book-quiz.mjs` でリンクの表示対象数と設定の不備、ASINの重複を確認できます。
 
 ### 画像と検索表示
 
-[透過PNGの原画](book-quiz/_artwork/reading.png)はビルド対象外です。配信用の画像を作り直すには `cwebp -q 89 -m 6 book-quiz/_artwork/reading.png -o book-quiz/reading.webp` を実行します。下記のブラウザテストと同じ環境で `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs" book-quiz` を実行すると、[共有用PNG](assets/images/social/book-quiz.png)だけを再生成できます。
+[透過PNGの原画](../book-quiz/_artwork/reading.png)はビルド対象外です。配信用の画像を作り直すには `cwebp -q 89 -m 6 book-quiz/_artwork/reading.png -o book-quiz/reading.webp` を実行します。下記のブラウザテストと同じ環境で `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs" book-quiz` を実行すると、[共有用PNG](../assets/images/social/book-quiz.png)だけを再生成できます。
 
-[診断ページ](book-quiz/index.html)と[本棚](book-quiz/books/index.html)のフロントマターでタイトル・説明・共有画像を管理します。トップと Others から診断へ、診断から本棚へリンクしています。`make build` で正規URL、共有画像、WebApplication、パンくず、本棚の全100冊、内部リンク、両サイトマップを検査します。
+[診断ページ](../book-quiz/index.html)と[本棚](../book-quiz/books/index.html)のフロントマターでタイトル・説明・共有画像を管理します。トップと Others から診断へ、診断から本棚へリンクしています。`make build` で正規URL、共有画像、WebApplication、パンくず、本棚の全100冊、内部リンク、両サイトマップを検査します。
 
 ### 確認方法と初版の結果
 
@@ -111,23 +113,23 @@ npm install --prefix "$quiz_tools" --no-audit --no-fund playwright-core@1.66.0
 node tests/book-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"
 ```
 
-- [単体テスト](tests/book-quiz.test.mjs)で全100冊がそれぞれ単独16点で首位になり、台帳を逆順にしても結果が一致することを確認しました。[50万回の試算](tools/check-book-quiz.mjs)は仕様書付録Cの全20ジャンルの首位回数と一致しました。割合は4.835〜5.261％、作品ごとの首位回数は3,436〜6,961回です。試算は採点の偏りを点検するために使います。
-- [ブラウザテスト](tests/book-quiz.browser.mjs)では Chrome で開発用の生成物をサブディレクトリに配置し、外部通信を遮断します。幅320・375・390・768・1280pxで初回画面と第1問を確認しました。途中再開、選び直し、既読解除、全冊既読、コピー、保存不可、破損したデータ、JavaScript 無効時の本棚も検証しています。
+- [単体テスト](../tests/book-quiz.test.mjs)で全100冊がそれぞれ単独16点で首位になり、台帳を逆順にしても結果が一致することを確認しました。[50万回の試算](../tools/check-book-quiz.mjs)は仕様書付録Cの全20ジャンルの首位回数と一致しました。割合は4.835〜5.261％、作品ごとの首位回数は3,436〜6,961回です。試算は採点の偏りを点検するために使います。
+- [ブラウザテスト](../tests/book-quiz.browser.mjs)では Chrome で開発用の生成物をサブディレクトリに配置し、外部通信を遮断します。幅320・375・390・768・1280pxで初回画面と第1問を確認しました。途中再開、選び直し、既読解除、全冊既読、コピー、保存不可、破損したデータ、JavaScript 無効時の本棚も検証しています。
 - 公開前には実機での操作性と、実際の読者が選びにくい問いや推薦に納得した理由を確認します。公開後のインデックス状況は Search Console で確認できます。
 
 ## スーツケースの容量計算と機内持ち込みの確認
 
-`make serve` で[選定ツール](http://127.0.0.1:8000/others/suitcase-selector/)を開けます。行きと帰りの容量、手持ちとの差、国内線の外寸と重量を個別に確認できます。`node tools/check-suitcase.mjs` で商品の仕様・機内規定・広告リンクの設定と確認期限を検査します。[検証結果と更新手順](others/suitcase-selector/README.md)にデータの出典、ブラウザテスト、広告と独自イベントの有効化手順をまとめています。
+`make serve` で[選定ツール](http://127.0.0.1:8000/others/suitcase-selector/)を開けます。行きと帰りの容量、手持ちとの差、国内線の外寸と重量を個別に確認できます。`node tools/check-suitcase.mjs` で商品の仕様・機内規定・広告リンクの設定と確認期限を検査します。[検証結果と更新手順](../others/suitcase-selector/README.md)にデータの出典、ブラウザテスト、広告と独自イベントの有効化手順をまとめています。
 
 ## 移動時間で選ぶオーディオブック診断
 
-[診断ページ](others/audiobook-quiz/index.html)は `make serve` で[ローカル表示](http://127.0.0.1:8000/others/audiobook-quiz/)できます。片道は1区間、往復は2区間、1週間は5日分の10区間として、毎回降りる準備の時間を引きます。「指定しない」は期限を設けず、往復換算で1日以内、2〜5日、6日以上から候補を選びます。気分の一致を優先し、足りない枠を他の候補で補います。
+[診断ページ](../others/audiobook-quiz/index.html)は `make serve` で[ローカル表示](http://127.0.0.1:8000/others/audiobook-quiz/)できます。片道は1区間、往復は2区間、1週間は5日分の10区間として、毎回降りる準備の時間を引きます。「指定しない」は期限を設けず、往復換算で1日以内、2〜5日、6日以上から候補を選びます。気分の一致を優先し、足りない枠を他の候補で補います。
 
 ### 作品の更新と確認
 
-1. [config.json](others/audiobook-quiz/config.json) の `books` に朗読版ごとに1件追加します。Audibleの日本語版で書名、著者、朗読者、全編の等速再生時間（分）、配信状況を照合します。`detailUrl` はパラメータのない個別URL、`id` は末尾のASINです。同じ作品の異なる朗読版には同じ `workId` を使います。
-2. [recommend.mjs](others/audiobook-quiz/recommend.mjs) の `genres` と `moods` から `any` を除いて分類し、自分の言葉で短い紹介文を付けます。予約中・配信終了・未確認の版は `enabled: false` とし、配信を確認できたら有効にします。個別の確認日は `checkedOn` に記録し、全件を確認したときだけ `catalogCheckedOn` を更新します。
-3. `make test` で重複・所要時間・順位を、`make build` で生成結果を確認します。作品や `defaults` の変更時は入力例と [テストの期待値](tests/audiobook-quiz.test.mjs) も確認します。ブラウザ検証には言語診断と同じPlaywright Coreで `node tests/audiobook-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行します。WebKitを導入済みなら末尾に `webkit` を追加して実行できます。
+1. [config.json](../others/audiobook-quiz/config.json) の `books` に朗読版ごとに1件追加します。Audibleの日本語版で書名、著者、朗読者、全編の等速再生時間（分）、配信状況を照合します。`detailUrl` はパラメータのない個別URL、`id` は末尾のASINです。同じ作品の異なる朗読版には同じ `workId` を使います。
+2. [recommend.mjs](../others/audiobook-quiz/recommend.mjs) の `genres` と `moods` から `any` を除いて分類し、自分の言葉で短い紹介文を付けます。予約中・配信終了・未確認の版は `enabled: false` とし、配信を確認できたら有効にします。個別の確認日は `checkedOn` に記録し、全件を確認したときだけ `catalogCheckedOn` を更新します。
+3. `make test` で重複・所要時間・順位を、`make build` で生成結果を確認します。作品や `defaults` の変更時は入力例と [テストの期待値](../tests/audiobook-quiz.test.mjs) も確認します。ブラウザ検証には言語診断と同じPlaywright Coreで `node tests/audiobook-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"` を実行します。WebKitを導入済みなら末尾に `webkit` を追加して実行できます。
 4. トップページのNotesの日付を公開日に合わせます。公開後は[正規URL](https://y0under.github.io/others/audiobook-quiz/)のHTTP 200、クロール可否、サイトマップ、Search ConsoleのURL検査を確認します。iPhoneとAndroidで共有シートや画像の保存も確認します。
 
 ### 書籍ごとのAmazonアソシエイト広告
@@ -137,7 +139,7 @@ node tests/book-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index
 1. [GitHub Pagesの利用制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits)、[Amazonの運営規約](https://affiliate.amazon.co.jp/help/operating/agreement)、登録サイトと[商品リンクの作り方](https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC)を確認します。
 2. 書名・著者・朗読者・ASINで絞り込みます。書名からAudibleのページ、「商品を確認」から紹介タグのないAmazonのページを開けます。同じ朗読版でも両者のIDが異なることがあるため、朗読者と再生時間を照合します。
 3. 保存済みの紹介タグが1種類のときは、Amazonの商品ASIN（10文字）かタグなし商品URLを入力すると `https://www.amazon.co.jp/dp/{ASIN}/ref=nosim?tag={アソシエイトID}` の形式に変換します。完成済みの広告URLと短縮URL（`amzn.to` または `amzn.asia/d/`）はそのまま保存します。短縮URLの遷移先と紹介タグは自分で確認してください。URLは公開されます。秘密鍵やトークンは入力しないでください。
-4. 保存ボタンを押すと、絞り込みで非表示の変更もまとめて手元の [config.json](others/audiobook-quiz/config.json) の `bookAffiliateUrls` に版IDごとに保存されます。広告を外す場合はその行を空欄にして保存します。作品を削除するときも先にその版の広告を外してください。
+4. 保存ボタンを押すと、絞り込みで非表示の変更もまとめて手元の [config.json](../others/audiobook-quiz/config.json) の `bookAffiliateUrls` に版IDごとに保存されます。広告を外す場合はその行を空欄にして保存します。作品を削除するときも先にその版の広告を外してください。
 5. `make test` と `make build` を実行し、診断結果を確認してから通常の手順で公開します。広告を設定した作品には「PR」とAmazonへのリンクが表示され、開示文には `_config.yml` の `publisher` を使います。空欄や不正なURLの場合は従来のAudibleリンクが表示されます。掲載停止中の版は広告URLを保存しても診断結果に出ません。
 
 書籍ごとの広告は推薦順位や共有内容に影響しません。会員紹介用の `affiliate.enabled` は書籍の広告とは独立しており、初期状態は無効です。
@@ -162,7 +164,7 @@ make serve
 
 - `make test` は `node --test tests/*.test.mjs` を実行します。外部通信や npm パッケージのインストールは不要です。従来のブラウザを開くプレビューは `make preview` で使えます。
 - アプリ単体は `make build` 後に `python3 -m http.server 8011 --bind 127.0.0.1 --directory _site/products/multi-chart` と [ルートURL](http://127.0.0.1:8011/) で確認できます。
-- 動作確認に使った環境は Node.js 26.13.1、Python 3.15.2、Ruby 3.3.14、Bundler 4.1.0、Jekyll 3.10.0、Chrome 159.0.8154.60、Playwright Core 1.66.0 の WebKit 27.2 です。[確認項目と結果](tests/multi-chart.md)を参照してください。
+- 動作確認に使った環境は Node.js 26.13.1、Python 3.15.2、Ruby 3.3.14、Bundler 4.1.0、Jekyll 3.10.0、Chrome 159.0.8154.60、Playwright Core 1.66.0 の WebKit 27.2 です。[確認項目と結果](../tests/multi-chart.md)を参照してください。
 
 ### 操作と保存
 
@@ -248,9 +250,9 @@ SELECT ?marketId ?ticker ?nameJa ?nameEn WHERE {
 
 ## プログラミング言語診断（簡易版10問・通常版100問）
 
-[診断本体](others/language-quiz/index.html) は `others/language-quiz/` にあります。Others とトップページの更新情報から開けます。既存の Jekyll の公開元とビルド方法を使います。
+[診断本体](../others/language-quiz/index.html) は `others/language-quiz/` にあります。Others とトップページの更新情報から開けます。既存の Jekyll の公開元とビルド方法を使います。
 
-簡易版は10問目の回答後に候補と短い理由を表示します。通常版は全10章の回答を見直してから、詳しい理由、注意点、週末の制作課題を表示します。どちらも同じ[採点処理](others/language-quiz/js/score.js)とプロフィールを使います。両方の結果で、第一候補が同じなら学習本3冊と読む順番も同じです。Amazonリンクと広告の開示には共通の設定を使います。
+簡易版は10問目の回答後に候補と短い理由を表示します。通常版は全10章の回答を見直してから、詳しい理由、注意点、週末の制作課題を表示します。どちらも同じ[採点処理](../others/language-quiz/js/score.js)とプロフィールを使います。両方の結果で、第一候補が同じなら学習本3冊と読む順番も同じです。Amazonリンクと広告の開示には共通の設定を使います。
 
 ### 起動と検証
 
@@ -273,13 +275,13 @@ npm install --prefix "$quiz_tools" --no-audit --no-fund playwright-core@1.66.0
 node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"
 ```
 
-`_site/` のファイルをブラウザ内でサブパスに割り当てるため、テスト用のサーバー起動は不要です。架空の広告設定は公開対象外の `tests/` 内だけで使い、外部通信があればテストが失敗します。[13通りの回答例、採点の根拠と検証記録](tests/language-quiz.md) を参照してください。
+`_site/` のファイルをブラウザ内でサブパスに割り当てるため、テスト用のサーバー起動は不要です。架空の広告設定は公開対象外の `tests/` 内だけで使い、外部通信があればテストが失敗します。[13通りの回答例、採点の根拠と検証記録](../tests/language-quiz.md) を参照してください。
 
 ### 簡易版の設問を入れ替える
 
-1. [quick.json](others/language-quiz/data/quick.json) の `questionIds` に、[questions.json](others/language-quiz/data/questions.json) にある異なる10件のIDを出題順に並べます。前半は作りたいものから7問、後半は作業の好みから3問です。観点が重ならないように選びます。設問文・補足・章・採点軸・方向は元データから読み込みます。
+1. [quick.json](../others/language-quiz/data/quick.json) の `questionIds` に、[questions.json](../others/language-quiz/data/questions.json) にある異なる10件のIDを出題順に並べます。前半は作りたいものから7問、後半は作業の好みから3問です。観点が重ならないように選びます。設問文・補足・章・採点軸・方向は元データから読み込みます。
 2. 選択や順序を変えたら `quick.json` の `version` を上げます。簡易版の変更だけなら通常版の設問版・採点版は据え置きます。既存の簡易版データと版が合わない場合は、再開できないことを案内します。
-3. [簡易版の採点例](tests/language-quiz-quick.test.mjs) と[ブラウザテスト](tests/language-quiz.browser.mjs)の対象ID・遷移先を見直し、上記の検証を実行します。簡易版だけの読込・検証エラーなら、通常版を利用しながら「再試行」で設定を再取得できます。
+3. [簡易版の採点例](../tests/language-quiz-quick.test.mjs) と[ブラウザテスト](../tests/language-quiz.browser.mjs)の対象ID・遷移先を見直し、上記の検証を実行します。簡易版だけの読込・検証エラーなら、通常版を利用しながら「再試行」で設定を再取得できます。
 
 ### 通常版への引き継ぎ
 
@@ -306,10 +308,10 @@ node tests/language-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/i
 
 再読み込みで最後の画面に戻ります。「中断して開始画面へ」で中断し、版ごとに再開できます。保存が使えない環境では、同じタブで再読み込みするまで引き継ぎも動作します。「最初から」は選んだ版だけに適用されます。「保存と回答の消去」から「回答を消去」を選んで確認すると、両方の保存分と最後の画面を消去します。
 
-- [questions.json](others/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。具体的な言語名は結果画面で初めて表示し、設問では作りたいものや作業の好みを尋ねます。回答の意味や設問IDを変えたら `version` を上げます。
-- 設問版・採点版がともに1から2に変わるときは、[回答の復元処理](others/language-quiz/js/state.js) で第86〜90問だけを未回答に戻します。ほかの回答は引き継ぎます。
-- [languages.json](others/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](tests/language-quiz-score.test.mjs) を追加します。
-- **書籍と広告の変更は [recommendations.json](others/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
+- [questions.json](../others/language-quiz/data/questions.json) で章、設問、用語の補足を編集します。設問は章順で各10件、1軸5件です。具体的な言語名は結果画面で初めて表示し、設問では作りたいものや作業の好みを尋ねます。回答の意味や設問IDを変えたら `version` を上げます。
+- 設問版・採点版がともに1から2に変わるときは、[回答の復元処理](../others/language-quiz/js/state.js) で第86〜90問だけを未回答に戻します。ほかの回答は引き継ぎます。
+- [languages.json](../others/language-quiz/data/languages.json) で言語ごとの20軸の適合度、理由、注意点、週末の課題を編集します。配列の先頭が判断材料のない場合の候補で、配列順が同点時の優先順です。採点基準を変えたらこのファイルの `version` を上げます。言語を増やすときはプロフィール、推薦3枠、[テストの回答例](../tests/language-quiz-score.test.mjs) を追加します。
+- **書籍と広告の変更は [recommendations.json](../others/language-quiz/data/recommendations.json) だけで行います。** 変更しても設問版・採点版は上げません。書籍を読み込めないときも診断結果と課題は残ります。必須データの読み込みに失敗したらファイルを修復して「再試行」を押してください。復旧のために保存回答を消す必要はありません。
 
 ### 簡易版から通常版への移動の計測（任意）
 

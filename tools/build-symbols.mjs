@@ -57,7 +57,7 @@ function readRows(kind, text) {
     if (kind === "sec") {
         return byColumn(input.fields, input.data, ["exchange", "name", "ticker"]);
     }
-    // SPARQL binds ps:P414 and pq:P249 on the same statement (see README).
+    // SPARQL binds ps:P414 and pq:P249 on the same statement (see docs/maintenance.md).
     return input.results.bindings.map(binding => Object.fromEntries(
         Object.entries(binding).map(([key, term]) => [key, term.value])
     ));

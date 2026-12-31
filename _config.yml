@@ -25,7 +25,7 @@ defaults:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - README.md
+  - docs
   - others/suitcase-selector/README.md
   - makefile
   - vendor/bundle
