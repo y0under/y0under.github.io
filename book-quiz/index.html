@@ -1,0 +1,127 @@
+---
+title: "次に読む本診断｜16問で今の気分に合うおすすめ本3冊が見つかる"
+description: "次に読む本に迷ったら、知らない町を旅する16の質問に直感で答えてみませんか。小説、漫画、エッセイ、科学など20ジャンル100冊から、今の気分に合う3冊を理由とともに紹介する無料の読書診断です。"
+lang: ja
+stylesheets: [./style.css]
+social_image: /assets/images/social/book-quiz.png
+social_image_alt: "次に読む本診断。積み重ねた本に腰掛けて読書する女性と、その隣に座る黒猫"
+icon: ./mark.svg
+web_app: 次に読む本診断
+color_scheme: light
+---
+{% include book-header.html prefix="./" %}
+<main>
+    <p id="storage-notice" class="notice" role="status" hidden></p>
+    <section id="home">
+        <div class="hero">
+            <h1 tabindex="-1">次に読む本、<br><span>何にしよう</span>。</h1>
+            <img class="reading" src="./reading.webp" width="1536" height="1024" fetchpriority="high" alt="積み重ねた本に腰掛けて読書する女性と、その隣に座る黒猫">
+            <div class="invitation">
+                <p>知らない町を旅する、16の問い。<br>直感で選ぶと、100冊の中から<br>今の気分に合う3冊が見つかります。</p>
+                <div class="start-actions">
+                    <button id="start" class="primary" disabled>
+                        <span>診断をはじめる</span>
+                        <svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h29L21 2m9 8-9 8"/></svg>
+                    </button>
+                    <button class="quiet" id="fresh" hidden>最初から</button>
+                </div>
+                <noscript>診断にはJavaScriptが必要です。<a href="./books/">100冊の本棚</a>はそのまま読めます。</noscript>
+                <p id="failure" role="alert" hidden>診断を準備できませんでした。<a href="./">再読み込み</a>するか、<a href="./books/">本棚</a>をご覧ください。</p>
+            </div>
+        </div>
+        <ol class="journey" aria-label="診断の流れ">
+            <li><img src="./town.svg" width="170" height="92" alt=""><span>知らない町を歩く</span></li>
+            <li><img src="./train.svg" width="170" height="92" alt=""><span>帰りの列車に揺られる</span></li>
+            <li><img src="./books.svg" width="170" height="92" alt=""><span>3冊の本に出会う</span></li>
+        </ol>
+        <div id="about-slot">
+            <section id="about" class="narrow">
+                <h2>診断について</h2>
+                <details>
+                    <summary>どんな本に出会えますか？</summary>
+                    <p>小説や漫画、詩集、絵本から、自然科学やデザインの本まで、20ジャンルから5冊ずつ選びました。好きな作家やジャンルが決まっていなくても、無料で、登録せずに診断できます。</p>
+                    <p>すでに読んだ本は、結果の「もう読んだ」で別の本に替えられます。あとから「既読の本」で元に戻せます。</p>
+                </details>
+                <details>
+                    <summary>おすすめの3冊はどう決まりますか？</summary>
+                    <p>知らない町で心を引かれた場所や出来事と、帰り道で選んだ音や風景を、本のテーマや文章のリズム、読後の余韻と照らし合わせます。最初の一答だけで行き先は決まりません。</p>
+                    <p>16問はすべて同じ配点です。回答との一致が多い一冊を選び、別のジャンルからさらに2冊を紹介します。選書と採点は編集上の仮説に基づいています。</p>
+                </details>
+                <details>
+                    <summary>途中でやめたら？　回答を消すには？</summary>
+                    <p>回答、途中の位置、既読にした本はこのブラウザに保存します。次回は続きから始められます。保存できない場合も、ページを閉じたり更新したりせずに最後まで進めます。</p>
+                    <p>下のボタンでこの診断の記録だけを削除できます。「最初から」や「もう一度診断する」でも、確認後に回答と既読の本をリセットします。</p>
+                    <button id="clear" class="secondary" hidden>この診断の保存内容を削除</button>
+                </details>
+                {% if site.data.book_quiz.catalog.amazon.enabled %}
+                <p>PRと表示した書籍の購入リンクは、Amazon.co.jpの商品ページに移動します。</p>
+                {% endif %}
+            </section>
+        </div>
+    </section>
+
+    <section id="question" class="narrow screen" hidden>
+        <div class="position">
+            <span id="chapter"></span>
+            <span><b id="current"></b> / 16</span>
+        </div>
+        <progress max="16" aria-label="診断の進み具合"></progress>
+        <h1 tabindex="-1"></h1>
+        <p id="hint">今の気分に近いものをひとつ選んでください。</p>
+        <div id="choices"></div>
+        <div class="row">
+            <button id="back" class="quiet">ひとつ戻る</button>
+            <button id="pause" class="quiet">中断してトップへ</button>
+        </div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+        <h1 tabindex="-1"></h1>
+        <div id="undo-bar" class="notice" hidden>
+            <span role="status"></span><button class="quiet" id="undo">元に戻す</button>
+        </div>
+        <div id="primary-book"></div>
+        <h2 id="also"></h2>
+        <div id="alternatives"></div>
+        <div class="result-actions">
+            <button class="primary" id="copy">結果をコピー</button>
+            <button class="secondary" id="review">回答を見直す</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <textarea id="share-text" rows="6" aria-label="コピー用の診断結果" readonly hidden></textarea>
+        <details id="excluded">
+            <summary></summary>
+            <ul></ul>
+        </details>
+        <button class="quiet" id="restart">もう一度診断する</button>
+    </section>
+    <section id="answers" class="narrow screen" hidden>
+        <h1 tabindex="-1">回答を見直す</h1>
+        <p>問いを選んで回答を変更すると、新しい結果に戻ります。</p>
+        <button class="secondary" id="to-result">結果に戻る</button>
+        <ol></ol>
+    </section>
+</main>
+<dialog aria-labelledby="panel-title">
+    <div class="panel-head">
+        <h2 id="panel-title"></h2>
+        <form method="dialog"><button autofocus class="quiet">閉じる <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div id="panel-content"></div>
+</dialog>
+<template id="pick">
+    <article class="pick">
+        <div class="genre"><span></span><span class="tie" hidden>同じくらい合いそうな本</span></div>
+        <h3></h3>
+        <p class="author"></p>
+        <p class="description"></p>
+        <div class="reasons">
+            <h4>この本を選んだ理由</h4>
+            <dl></dl>
+        </div>
+        <button class="secondary read">もう読んだ</button>
+    </article>
+</template>
+<footer><a href="../others/">ほかの診断を探す</a><a href="../">Technical Notes</a></footer>
+<script type="application/json" id="quiz-data">{{ site.data.book_quiz | jsonify | replace: '<', '\u003c' }}</script>
+<script type="module" src="./app.mjs"></script>

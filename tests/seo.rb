@@ -49,12 +49,26 @@ site_pages(root).each do |path|
 
   data = JSON.parse(head[%r{<script type="application/ld\+json">(.*?)</script>}m, 1].to_s)
   nodes = data.fetch("@graph").to_h { |node| [node.fetch("@type"), node] }
-  if %w[others/audiobook-quiz/ others/suitcase-selector/].include?(url.delete_prefix(base))
+  if %w[book-quiz/ others/audiobook-quiz/ others/suitcase-selector/].include?(url.delete_prefix(base))
     app = nodes.fetch("WebApplication")
+    name = if url == base + "book-quiz/"
+      html[%r{<a class="identity"[^>]*>(.*?)</a>}m, 1]
+    else
+      html[%r{<h1>(.*?)</h1>}m, 1]
+    end
     unless app["url"] == canonical && app["description"] == description &&
-           app["name"] == html[%r{<h1>(.*?)</h1>}m, 1].to_s.gsub(/<[^>]+>/, "") &&
+           app["name"] == name.to_s.gsub(/<[^>]+>/, "") &&
            app["isAccessibleForFree"] && !head.include?("noindex")
       raise "#{url} の検索表示と構造化データが一致しません"
+    end
+  end
+  if url == base + "book-quiz/books/"
+    books = JSON.parse(File.read("_data/book_quiz/catalog.json")).fetch("genres").flat_map { |g| g.fetch("books") }
+    unless html.include?('itemtype="https://schema.org/ItemList"') &&
+           html.scan('itemtype="https://schema.org/Book"').size == 100 &&
+           books.all? { |book| %w[title author description].all? { |key| html.include?(CGI.escapeHTML(book.fetch(key))) } } &&
+           !head.include?("noindex")
+      raise "#{url} に本棚の100冊を静的に出力してください"
     end
   end
   if url == base
@@ -92,7 +106,12 @@ raise "記事一覧のJSONと公開記事が一致しません" unless article_u
     raise "#{name} のカテゴリ掲載はOthersの1件だけにしてください"
   end
 end
-%w[others/language-quiz/ others/audiobook-quiz/ others/suitcase-selector/ products/multi-chart/ articles/designed-by-contract/].each do |path|
+quiz = base + "book-quiz/"
+unless links.fetch(base + "others/").count(quiz) == 1 && links.fetch(quiz).include?(quiz + "books/") &&
+       links.fetch(quiz + "books/").include?(quiz)
+  raise "次に読む本診断と本棚の内部リンクが不足しています"
+end
+%w[book-quiz/ others/language-quiz/ others/audiobook-quiz/ others/suitcase-selector/ products/multi-chart/ articles/designed-by-contract/].each do |path|
   raise "トップから #{path} に移動できません" unless links.fetch(base).include?(base + path) && links.key?(base + path)
 end
 

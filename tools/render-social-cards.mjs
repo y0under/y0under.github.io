@@ -20,6 +20,11 @@ const cards = [
         artwork: "../others/audiobook-quiz/train.svg",
     },
     {
+        name: "book-quiz", brand: "次に読む本診断", icon: "../book-quiz/mark.svg",
+        title: "次に読む本、<br>何にしよう。", subtitle: "16の問いで、100冊から選ぶ3冊",
+        artwork: "../book-quiz/reading.webp",
+    },
+    {
         name: "suitcase-selector", brand: "Technical Notes",
         title: "スーツケースは<br>何リットル？", subtitle: "泊数・季節・お土産から容量を計算",
         artwork: "../others/suitcase-selector/travel.svg",
@@ -47,6 +52,11 @@ const styles = `
         background: radial-gradient(#c8e1dd 1.6px, transparent 1.9px) 0 0 / 21px 21px;
         mask-image: linear-gradient(to right, transparent, black 12%); }
     .multi-chart aside { background: none; mask-image: none; }
+    .book-quiz { background: #fbf8ef; color: #192f3b; --accent: #b43b21; }
+    .book-quiz h1, .book-quiz header { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: .05em; }
+    .book-quiz h1 { font-size: 78px; margin: 44px 0; }
+    .book-quiz header img { width: 52px; }
+    .book-quiz aside { background: none; mask-image: none; width: 51%; right: 2%; }
     img { width: 100%; }
     pre { margin: 0; background: #122e46; color: #fff; border-radius: 22px;
         padding: 30px 44px 50px; box-shadow: 12px 15px #a2e5d7; font: 600 30px/1.6 monospace; }
@@ -54,9 +64,15 @@ const styles = `
     pre span { color: #ffcf70; }
 `;
 
+async function image(path) {
+    const format = path.endsWith(".webp") ? "webp" : "svg+xml";
+    return `<img src="data:image/${format};base64,${await readFile(new URL(path, import.meta.url), "base64")}">`;
+}
+
 async function render(card, page) {
+    const icon = card.icon ? await image(card.icon) : "<b>&lt;/&gt;</b>";
     const illustration = card.artwork
-        ? `<img src="data:image/svg+xml;base64,${await readFile(new URL(card.artwork, import.meta.url), "base64")}">`
+        ? await image(card.artwork)
         : `<pre><b>● ● ●</b>
 
 <b>const</b> notes = [
@@ -65,7 +81,7 @@ async function render(card, page) {
   <span>"Others"</span>
 ]</pre>`;
     await page.setContent(`<!doctype html><html lang="ja"><style>${styles}</style>
-        <body class="${card.name}"><main><div><header><b>&lt;/&gt;</b>${card.brand}</header>
+        <body class="${card.name}"><main><div><header>${icon}${card.brand}</header>
         <h1>${card.title}</h1><strong>${card.subtitle}</strong></div>
         <aside>${illustration}</aside></main></body></html>`);
     await page.screenshot({ path: fileURLToPath(new URL(card.name + ".png", destination)) });

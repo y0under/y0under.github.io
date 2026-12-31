@@ -58,6 +58,13 @@ a {
     padding: 12px;
 }
 
+.card > img[src$="book-quiz/reading.webp"] {
+    height: auto;
+    object-fit: contain;
+    background: #fbf8ef;
+    padding: 10px;
+}
+
 .site-disclosure {
     max-width: 1200px;
     margin: auto;

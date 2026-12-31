@@ -1,0 +1,51 @@
+---
+title: "100冊の本棚｜次に読む本診断のおすすめ本を20ジャンルから探す"
+description: "文芸小説、ミステリー、SF、漫画、絵本、自然科学、哲学など、次に読む本診断の全100冊を紹介します。書名や著者名で検索して、気になる本のあらすじや読みどころをチェックできます。"
+lang: ja
+stylesheets: [../style.css]
+social_image: /assets/images/social/book-quiz.png
+social_image_alt: "次に読む本診断。積み重ねた本に腰掛けて読書する女性と、その隣に座る黒猫"
+icon: ../mark.svg
+color_scheme: light
+---
+{% include book-header.html prefix="../" shelf=true %}
+<main class="shelf-page screen narrow">
+    <h1>100冊の本棚</h1>
+    <div id="shelf" itemscope itemtype="https://schema.org/ItemList">
+        <meta itemprop="numberOfItems" content="100">
+        <p>20ジャンル、各5冊。気になる書名を開くと、あらすじや読みどころを読めます。</p>
+        {% assign catalog = site.data.book_quiz.catalog %}
+        <div class="filters" hidden>
+            <label>書名・著者名<input type="search" autocomplete="off" placeholder="例　星新一"></label>
+            <label>ジャンル
+                <select>
+                    <option value="">すべてのジャンル</option>
+                    {% for genre in catalog.genres %}<option value="{{ genre.id }}">{{ genre.name | escape }}</option>{% endfor %}
+                </select>
+            </label>
+            <div class="row"><span role="status"></span><button class="quiet">条件を解除</button></div>
+        </div>
+        {% for genre in catalog.genres %}
+        <section data-genre="{{ genre.id }}">
+            <h2>{{ genre.name | escape }}</h2>
+            {% for book in genre.books %}
+            <details id="book-{{ book.id }}" itemprop="itemListElement" itemscope itemtype="https://schema.org/Book">
+                <summary><span><b itemprop="name">{{ book.title | escape }}</b><span class="author">{{ book.author | escape }}</span></span></summary>
+                <meta itemprop="genre" content="{{ genre.name | escape }}">
+                <p itemprop="description">{{ book.description | escape }}</p>
+                {% if catalog.amazon.enabled and book.asin %}
+                <script type="application/json">{{ book | jsonify | replace: '<', '\u003c' }}</script>
+                {% endif %}
+            </details>
+            {% endfor %}
+        </section>
+        {% endfor %}
+        {% if catalog.amazon.enabled %}<script type="application/json" id="ads">{{ catalog.amazon | jsonify | replace: '<', '\u003c' }}</script>{% endif %}
+    </div>
+    <a class="primary" href="../">次に読む本診断へ</a>
+</main>
+<footer><a href="../../others/">ほかの診断を探す</a><a href="../../">Technical Notes</a></footer>
+<script type="module">
+    import { setupShelf } from "../shelf.mjs";
+    setupShelf(document.querySelector("#shelf"));
+</script>
