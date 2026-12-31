@@ -75,6 +75,39 @@ make preview
 サーバーを起動せずに生成を確認するには `make build` を実行します。出力先は `_site/` です。
 ポート8000を使用中なら、`make preview PORT=8001` のように空いているポートを指定できます。
 
+## 次に読む本診断
+
+`make serve` で[診断](http://127.0.0.1:8000/book-quiz/)と[100冊の本棚](http://127.0.0.1:8000/book-quiz/books/)を開けます。診断中は本棚と説明をダイアログで開き、閉じると元の問いに戻ります。本棚には Jekyll が全作品の書名・著者・紹介文を出力するため、JavaScript を無効にしても閲覧できます。
+
+### 選書と設定の更新
+
+- [設問と配点](_data/book_quiz/questions.json)の `questions` は表示順に16問、各4択です。前半10問では各選択肢の `genres` に5つのジャンル記号を書き、毎問 A〜T を1回ずつ使います。`hint` は回答と一致したときの短い手がかりです。
+- [書籍台帳](_data/book_quiz/catalog.json)の `genres[].books` に各ジャンル5冊を置きます。`title`、`author`、`description` が本棚と結果の共通原稿です。`profile` は問11〜16の選択肢番号をつないだ6桁の文字列です。`notes` には、このうち作品の特徴を説明しやすい2問の番号と読みどころを書きます。例えば D03 の問13は「味の想像がつかない一粒」と「予想を裏切る最後のひとひねり」の組み合わせです。
+- [採点処理](book-quiz/recommend.mjs)は一致ごとに1点を加え、ジャンルごとの最高得点の作品から上位3冊を選びます。並べ替えや書名の修正で、作品の `id` と同点順に使う初版の `key` を変えないでください。選択肢の意味や順番、配点を変えるときは設問ファイルの `version` を上げます。紹介文やリンクだけの修正では版を維持します。
+- [保存処理](book-quiz/storage.mjs)は `localStorage` の `book-quiz:` に設置先のパスを付けたキーに、版・回答・位置・既読の作品IDを保存します。「診断について」の「途中でやめたら？　回答を消すには？」から削除できます。回答や既読をURL、共有文、独自の計測イベントに含めません。
+- 広告の初期設定は無効です。利用する場合は台帳の `amazon` で `associateTag`、`operatorName`、`disclosure` を確認し、`enabled` を `true` にします。版・巻・著者を照合した作品だけに `asin` と `verifiedOn`（YYYY-MM-DD）を記載します。任意の `manualUrl` も[既存の検査](others/language-quiz/js/amazon.js)を通った場合だけ使います。リンクと開示文の表示先は結果と本棚の作品詳細です。
+
+### 画像と検索表示
+
+[透過PNGの原画](book-quiz/_artwork/reading.png)はビルド対象外です。配信用の画像を作り直すには `cwebp -q 89 -m 6 book-quiz/_artwork/reading.png -o book-quiz/reading.webp` を実行します。下記のブラウザテストと同じ環境で `node tools/render-social-cards.mjs "$quiz_tools/node_modules/playwright-core/index.mjs" book-quiz` を実行すると、[共有用PNG](assets/images/social/book-quiz.png)だけを再生成できます。
+
+[診断ページ](book-quiz/index.html)と[本棚](book-quiz/books/index.html)のフロントマターでタイトル・説明・共有画像を管理します。トップと Others から診断へ、診断から本棚へリンクしています。`make build` で正規URL、共有画像、WebApplication、パンくず、本棚の全100冊、内部リンク、両サイトマップを検査します。
+
+### 確認方法と初版の結果
+
+```sh
+make test
+node tools/check-book-quiz.mjs
+make build
+quiz_tools=$(mktemp -d)
+npm install --prefix "$quiz_tools" --no-audit --no-fund playwright-core@1.66.0
+node tests/book-quiz.browser.mjs "$quiz_tools/node_modules/playwright-core/index.mjs"
+```
+
+- [単体テスト](tests/book-quiz.test.mjs)で全100冊がそれぞれ単独16点で首位になり、台帳を逆順にしても結果が一致することを確認しました。[50万回の試算](tools/check-book-quiz.mjs)は仕様書付録Cの全20ジャンルの首位回数と一致しました。割合は4.835〜5.261％、作品ごとの首位回数は3,436〜6,961回です。試算は採点の偏りを点検するために使います。
+- [ブラウザテスト](tests/book-quiz.browser.mjs)では Chrome で開発用の生成物をサブディレクトリに配置し、外部通信を遮断します。幅320・375・390・768・1280pxで初回画面と第1問を確認しました。途中再開、選び直し、既読解除、全冊既読、コピー、保存不可、破損したデータ、JavaScript 無効時の本棚も検証しています。
+- 公開前には実機での操作性と、実際の読者が選びにくい問いや推薦に納得した理由を確認します。公開後のインデックス状況は Search Console で確認できます。
+
 ## スーツケースの容量計算と機内持ち込みの確認
 
 `make serve` で[選定ツール](http://127.0.0.1:8000/others/suitcase-selector/)を開けます。行きと帰りの容量、手持ちとの差、国内線の外寸と重量を個別に確認できます。`node tools/check-suitcase.mjs` で商品の仕様・機内規定・広告リンクの設定と確認期限を検査します。[検証結果と更新手順](others/suitcase-selector/README.md)にデータの出典、ブラウザテスト、広告と独自イベントの有効化手順をまとめています。
