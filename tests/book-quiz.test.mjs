@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { prepare, recommend, reasonsFor } from "../book-quiz/recommend.mjs";
 import { parseState } from "../book-quiz/storage.mjs";
+import { advertisingErrors, getAmazonUrl } from "../others/language-quiz/js/amazon.js";
 
 const read = name => JSON.parse(readFileSync(new URL(`../_data/book_quiz/${name}.json`, import.meta.url)));
 const data = { catalog: read("catalog"), questions: read("questions") };
@@ -73,7 +74,7 @@ test("appendix examples, including different destinations from the same first ch
 
 test("ties survive reordering, advertising, corrected titles and exclusions", () => {
     const other = structuredClone(data);
-    other.catalog.amazon.enabled = true;
+    other.catalog.amazon.enabled = !data.catalog.amazon.enabled;
     for (const group of other.catalog.genres.reverse()) {
         for (const book of group.books.reverse()) book.title += "（改題）";
     }
@@ -90,6 +91,26 @@ test("ties survive reordering, advertising, corrected titles and exclusions", ()
     const all = [...byId.keys()];
     for (const n of [0, 1, 2]) assert.equal(picks(groups, all.slice(5 * n)).length, n);
     assert.deepEqual(picks(groups, []), picks(groups));
+});
+
+test("each linked book has its own verified Amazon Japan product and one tracking tag", () => {
+    const { amazon } = data.catalog;
+    const off = { ...amazon, enabled: false };
+    assert.deepEqual(advertisingErrors({ amazon, books: Object.fromEntries(byId) }), []);
+    const links = new Set();
+    for (const book of byId.values()) {
+        const href = getAmazonUrl(book, amazon);
+        assert.equal(getAmazonUrl(book, off), null);
+        assert.equal(getAmazonUrl({ ...book, verifiedOn: null }, amazon), null);
+        assert.equal(getAmazonUrl({ ...book, asin: null }, amazon), null);
+        if (!amazon.enabled || book.asin === null) {
+            assert.equal(href, null);
+            continue;
+        }
+        assert.equal(href, book.manualUrl || `https://www.amazon.co.jp/dp/${book.asin}/ref=nosim?tag=${amazon.associateTag}`, book.id);
+        links.add(href);
+    }
+    assert.equal(links.size, amazon.enabled ? [...byId.values()].filter(book => book.asin).length : 0);
 });
 
 test("saved state is scoped to the scoring version, not editorial changes", () => {

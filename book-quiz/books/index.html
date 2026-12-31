@@ -29,13 +29,14 @@ color_scheme: light
         <section data-genre="{{ genre.id }}">
             <h2>{{ genre.name | escape }}</h2>
             {% for book in genre.books %}
-            <details id="book-{{ book.id }}" itemprop="itemListElement" itemscope itemtype="https://schema.org/Book">
+            <details id="book-{{ book.id }}" itemprop="itemListElement" itemscope itemtype="https://schema.org/Book"
+                {% if catalog.amazon.enabled and book.asin %}
+                data-asin="{{ book.asin | escape }}" data-verified-on="{{ book.verifiedOn | escape }}"
+                data-manual-url="{{ book.manualUrl | escape }}"
+                {% endif %}>
                 <summary><span><b itemprop="name">{{ book.title | escape }}</b><span class="author">{{ book.author | escape }}</span></span></summary>
                 <meta itemprop="genre" content="{{ genre.name | escape }}">
                 <p itemprop="description">{{ book.description | escape }}</p>
-                {% if catalog.amazon.enabled and book.asin %}
-                <script type="application/json">{{ book | jsonify | replace: '<', '\u003c' }}</script>
-                {% endif %}
             </details>
             {% endfor %}
         </section>

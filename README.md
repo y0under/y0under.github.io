@@ -85,7 +85,14 @@ make preview
 - [書籍台帳](_data/book_quiz/catalog.json)の `genres[].books` に各ジャンル5冊を置きます。`title`、`author`、`description` が本棚と結果の共通原稿です。`profile` は問11〜16の選択肢番号をつないだ6桁の文字列です。`notes` には、このうち作品の特徴を説明しやすい2問の番号と読みどころを書きます。例えば D03 の問13は「味の想像がつかない一粒」と「予想を裏切る最後のひとひねり」の組み合わせです。
 - [採点処理](book-quiz/recommend.mjs)は一致ごとに1点を加え、ジャンルごとの最高得点の作品から上位3冊を選びます。並べ替えや書名の修正で、作品の `id` と同点順に使う初版の `key` を変えないでください。選択肢の意味や順番、配点を変えるときは設問ファイルの `version` を上げます。紹介文やリンクだけの修正では版を維持します。
 - [保存処理](book-quiz/storage.mjs)は `localStorage` の `book-quiz:` に設置先のパスを付けたキーに、版・回答・位置・既読の作品IDを保存します。「診断について」の「途中でやめたら？　回答を消すには？」から削除できます。回答や既読をURL、共有文、独自の計測イベントに含めません。
-- 広告の初期設定は無効です。利用する場合は台帳の `amazon` で `associateTag`、`operatorName`、`disclosure` を確認し、`enabled` を `true` にします。版・巻・著者を照合した作品だけに `asin` と `verifiedOn`（YYYY-MM-DD）を記載します。任意の `manualUrl` も[既存の検査](others/language-quiz/js/amazon.js)を通った場合だけ使います。リンクと開示文の表示先は結果と本棚の作品詳細です。
+
+### 書籍ごとのAmazonアソシエイト広告
+
+診断結果と本棚の作品詳細に「Amazonで見る」を表示し、リンクの外に「PR」と開示文を添えます。サイト共通の紹介ID `ynattu003-22` を使います。広告は採点に使わず、共有文にもリンクを入れません。
+
+2027年1月1日に全100冊について、ブクログの書誌と各ページの「Amazon詳細ページへ」のリンク先を照合しました。確認元は `https://booklog.jp/item/1/{ASIN}` です。例えば[『ボッコちゃん』の書誌](https://booklog.jp/item/1/4101098018)で確認できます。B01 の表示名は選んだ[中公文庫『高慢と偏見』](https://www.chuko.co.jp/bunko/2017/12/206506.html)に合わせました。初版の `key` は維持しています。Amazon 商品ページでの在庫や販売状況は確認していません。
+
+更新時は[書籍台帳](_data/book_quiz/catalog.json)で、書名・著者・版・巻と商品リンクを照合した本に `asin` と `verifiedOn`（YYYY-MM-DD）を記載します。任意の `manualUrl` も[共通の検査](others/language-quiz/js/amazon.js)を通った場合だけ使います。個別の掲載を取り下げるにはこの3項目を `null` に、全件を止めるには `amazon.enabled` を `false` にします。`node tools/check-book-quiz.mjs` でリンクの表示対象数と設定の不備、ASINの重複を確認できます。
 
 ### 画像と検索表示
 

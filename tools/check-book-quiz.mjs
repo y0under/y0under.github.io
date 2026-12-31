@@ -1,10 +1,18 @@
 // Reproduce the initial 500,000 trials, using the actual quiz ranking function.
 import { readFileSync } from "node:fs";
 import { prepare, recommend } from "../book-quiz/recommend.mjs";
+import { advertisingErrors, getAmazonUrl } from "../others/language-quiz/js/amazon.js";
 
 const read = name => JSON.parse(readFileSync(new URL(`../_data/book_quiz/${name}.json`, import.meta.url)));
 const catalog = read("catalog");
 const { groups, byId } = prepare({ questions: read("questions"), catalog });
+const books = Object.fromEntries([...byId].filter(([, b]) => b.asin || b.verifiedOn || b.manualUrl));
+const errors = advertisingErrors({ amazon: catalog.amazon, books });
+const linked = [...byId.values()].filter(book => getAmazonUrl(book, catalog.amazon));
+console.log(`Amazonリンク表示対象 ${linked.length}冊 / ${byId.size}冊`);
+for (const error of errors) console.error(error);
+if (errors.length) process.exitCode = 1;
+
 const baseline = [
     24802, 24905, 24976, 25209, 25370, 24433, 24528, 24942, 24175, 24310,
     25820, 25163, 26307, 25211, 24655, 24704, 25530, 24673, 25047, 25240,

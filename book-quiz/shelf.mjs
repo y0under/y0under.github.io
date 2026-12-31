@@ -6,17 +6,23 @@ export async function addOffer(container, book, amazon) {
     const { disclosureText, getAmazonUrl } = ads;
     const href = getAmazonUrl(book, amazon);
     if (!href) return;
-    const offer = document.createElement("div");
-    offer.className = "offer";
     const link = document.createElement("a");
+    link.className = "primary offer";
     link.href = href;
-    link.rel = "sponsored noopener noreferrer";
+    link.rel = "sponsored noopener";
+    link.referrerPolicy = "origin";
     link.target = "_blank";
-    link.textContent = "PR　Amazon.co.jpで見る";
+    link.textContent = "Amazonで見る";
+    link.setAttribute("aria-label", `Amazonで見る（『${book.title}』、新しいタブ）`);
+    const actions = container.querySelector(".book-actions");
+    if (actions) actions.prepend(link);
+    else container.append(link);
+    const label = document.createElement("span");
+    label.textContent = "PR";
     const disclosure = document.createElement("p");
-    disclosure.textContent = disclosureText(amazon);
-    offer.append(link, disclosure);
-    container.append(offer);
+    disclosure.className = "disclosure";
+    disclosure.append(label, " ", disclosureText(amazon));
+    container.append(disclosure);
 }
 
 const normalize = text => text.normalize("NFKC").trim().toLowerCase();
@@ -29,11 +35,10 @@ export function setupShelf(shelf) {
     const amazon = ads && JSON.parse(ads.textContent);
     const sections = [...shelf.querySelectorAll("[data-genre]")].map(section => {
         const entries = [...section.querySelectorAll("details")].map(details => {
-            const product = details.querySelector("script");
-            if (product && amazon) addOffer(details, JSON.parse(product.textContent), amazon);
-            const title = normalize(details.querySelector("[itemprop=name]").textContent);
+            const title = details.querySelector("[itemprop=name]").textContent;
+            if (details.dataset.asin && amazon) addOffer(details, { ...details.dataset, title }, amazon);
             const author = normalize(details.querySelector(".author").textContent);
-            return { details, title, author };
+            return { details, title: normalize(title), author };
         });
         return { section, entries };
     });

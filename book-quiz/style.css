@@ -241,7 +241,8 @@ progress::-moz-progress-bar { background: var(--red); }
 .reasons dl { margin-bottom: 1.5em; }
 .reasons dt { color: var(--red); margin-top: .7em; font-weight: 600; }
 .reasons dd { padding-left: 1em; }
-.read { margin-top: auto; }
+.book-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.book-actions .read { padding-inline: .85em; }
 #undo-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em; }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; margin: 2.7em auto 1em; gap: 1rem; }
 #share-text { width: 100%; padding: 1em; margin-bottom: 1em; }
@@ -295,10 +296,21 @@ dialog #about h2 { display: none; }
 #shelf summary { padding-block: 1rem; }
 #shelf summary b { font: bold 1.2rem/1.6 var(--serif); }
 #shelf details:target { background: var(--cream); }
-.shelf-page .primary { margin-top: 2.5rem; }
-.offer { margin-block: 1rem; }
-.offer a { display: inline-flex; align-items: center; color: var(--red); font-weight: bold; }
-.offer p { margin: 0; color: var(--subtle); }
+.shelf-page > .primary { margin-top: 2.5rem; }
+#shelf .offer { margin-inline: .35rem; }
+.offer { padding-inline: .95em; letter-spacing: 0; }
+.offer::after { content: "↗" / ""; }
+.disclosure { margin-top: .75rem; font-size: .875rem; line-height: 1.65; color: var(--subtle); }
+.disclosure span {
+    display: inline-block;
+    margin-right: .25em;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 0 .45em;
+    border: 1px solid #95998c;
+    border-radius: 4px;
+}
 @media (hover: hover) {
     a:hover, summary:hover, .quiet:hover { color: var(--red); }
     .primary:hover { color: white; background: #952e18; }

@@ -69,8 +69,35 @@ async function layout() {
     assert.deepEqual(actual, { width: 0, dialog: 0, small: [] });
 }
 
+async function checkOffers(selector, books) {
+    const { amazon } = data.catalog;
+    const count = books.filter(book => book.asin).length;
+    if (!amazon.enabled || !count) {
+        assert.equal(await el(selector + " .offer").count(), 0);
+        return;
+    }
+    await el(selector + " a.offer").nth(count - 1).waitFor({ state: "attached" });
+    const actual = await el(selector).evaluateAll(items => items.map(item => {
+        const link = item.querySelector("a.offer");
+        if (!link) return null;
+        return {
+            text: link.textContent, label: link.getAttribute("aria-label"), href: link.href,
+            sponsored: link.relList.contains("sponsored") && link.relList.contains("noopener"),
+            newTab: link.target === "_blank",
+            disclosure: item.querySelector("p.disclosure").textContent,
+        };
+    }));
+    assert.deepEqual(actual, books.map(book => !book.asin ? null : ({
+        text: "Amazonで見る", label: `Amazonで見る（『${book.title}』、新しいタブ）`,
+        href: book.manualUrl || `https://www.amazon.co.jp/dp/${book.asin}/ref=nosim?tag=${amazon.associateTag}`,
+        sponsored: true, newTab: true,
+        disclosure: "PR " + amazon.disclosure.replace("{operatorName}", amazon.operatorName),
+    })));
+}
+
 async function checkShelf() {
     await el("#shelf input").waitFor();
+    await checkOffers("#shelf details", [...byId.values()]);
     await match(".filters [role=status]", /100冊/);
     await el("#shelf input").fill("海街ＤＩＡＲＹ");
     await match(".filters [role=status]", /^1冊/);
@@ -83,6 +110,8 @@ async function checkShelf() {
     await el("#shelf select").selectOption("D");
     await click("#book-D03 summary");
     await match("#book-D03 [itemprop=description]", /人間そっくり/);
+    await visible("#book-D03 a.offer", data.catalog.amazon.enabled && !!byId.get("D03").asin);
+    await layout();
     await el("#shelf select").selectOption("G");
     await match(".filters [role=status]", /^0冊/);
     await layout();
@@ -114,6 +143,7 @@ try {
         await el("#start").tap();
         await visible("#hint");
         await match("#question h1", /知らない駅/);
+        assert.equal(await el(".offer:visible").count(), 0);
         await layout();
         await click("#back");
         await visible("#home");
@@ -176,8 +206,8 @@ try {
     assert.deepEqual(await titles(), expected);
     await match("#primary-book dt:first-child", /味の想像がつかない一粒/);
     await match("#primary-book", /すぐに一周できる小さな庭/);
+    await checkOffers("#result .pick", recommend(groups, target).map(r => r.book));
     await layout();
-    assert.equal(await el(".offer").count(), 0);
     assert.equal(page.url(), url);
     assert.deepEqual(await page.evaluate(() => dataLayer), []);
     console.log("✓ shelf normalization & filtering, panels, saved cursor, correction and 16 answers");
@@ -189,6 +219,7 @@ try {
     await click("#primary-book .read");
     await visible("#share-text", false);
     assert.ok(!(await titles()).includes(expected[0]));
+    await checkOffers("#result .pick", recommend(groups, target, ["D03"]).map(r => r.book));
     await click("#undo");
     assert.deepEqual(await titles(), expected);
     await click("#alternatives .pick:first-child .read");
@@ -204,6 +235,7 @@ try {
     const edited = [4, ...target.slice(1)];
     assert.deepEqual(await state(), { version, index: 16, answers: edited, excluded });
     assert.deepEqual(await titles(), recommend(groups, edited, excluded).map(r => r.book.title));
+    await checkOffers("#result .pick", recommend(groups, edited, excluded).map(r => r.book));
     await click("#excluded summary");
     await click("#excluded li button");
     assert.deepEqual((await state()).excluded, []);
@@ -283,7 +315,10 @@ try {
     const mock = structuredClone(data);
     mock.catalog.amazon.enabled = true;
     mock.catalog.amazon.associateTag = "test-22";
-    Object.assign(mock.catalog.genres[3].books[2], { asin: "TEST000003", verifiedOn: "2026-12-31" });
+    for (const book of mock.catalog.genres.flatMap(genre => genre.books)) {
+        Object.assign(book, { asin: null, verifiedOn: null, manualUrl: null });
+        if (book.id === "D03") Object.assign(book, { asin: "TEST000003", verifiedOn: "2026-12-31" });
+    }
     await page.route(url, route => route.fulfill({
         contentType: "text/html", body: pageHTML.replace(embedded, JSON.stringify(mock)),
     }));
@@ -293,7 +328,8 @@ try {
     assert.deepEqual(await titles(), expected);
     await el(".offer").waitFor();
     assert.equal(await el(".offer").count(), 1);
-    await match("#primary-book .offer", /PR.*Amazon.co.jp/);
+    await match("#primary-book a.offer", /^Amazonで見る$/);
+    await match("#primary-book .disclosure span", /^PR$/);
     await click("#copy");
     assert.equal(await el("#share-text").inputValue(), share);
     await page.route(root + "others/language-quiz/js/amazon.js", route => route.fulfill({ status: 503 }));
