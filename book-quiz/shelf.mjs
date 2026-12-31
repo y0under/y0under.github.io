@@ -3,8 +3,7 @@ export async function addOffer(container, book, amazon) {
     // A missing optional integration must not prevent reading or taking the quiz.
     const ads = await import("../others/language-quiz/js/amazon.js").catch(() => null);
     if (!ads) return;
-    const { disclosureText, getAmazonUrl } = ads;
-    const href = getAmazonUrl(book, amazon);
+    const href = ads.getAmazonUrl(book, amazon);
     if (!href) return;
     const link = document.createElement("a");
     link.className = "primary offer";
@@ -17,12 +16,6 @@ export async function addOffer(container, book, amazon) {
     const actions = container.querySelector(".book-actions");
     if (actions) actions.prepend(link);
     else container.append(link);
-    const label = document.createElement("span");
-    label.textContent = "PR";
-    const disclosure = document.createElement("p");
-    disclosure.className = "disclosure";
-    disclosure.append(label, " ", disclosureText(amazon));
-    container.append(disclosure);
 }
 
 const normalize = text => text.normalize("NFKC").trim().toLowerCase();

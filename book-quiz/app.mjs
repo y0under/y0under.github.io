@@ -35,12 +35,16 @@ function setupPanels() {
         dialog.scrollTop = 0;
     }
     dialog.addEventListener("close", () => {
-        if (panel.contains(about)) $("#about-slot").append(about);
+        if (!panel.contains(about)) return;
+        $("#about-slot").append(about);
+        panel.replaceChildren();
     });
     $("#info").addEventListener("click", event => {
         if (!isPlainClick(event)) return;
         event.preventDefault();
         openPanel("診断について", about);
+        const disclosure = $("#about-disclosure");
+        if (disclosure) panel.append(disclosure.content.cloneNode(true));
     });
     $("#browse").addEventListener("click", async event => {
         if (!isPlainClick(event)) return;

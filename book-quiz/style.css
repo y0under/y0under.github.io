@@ -279,6 +279,7 @@ dialog::backdrop { background: rgb(16 31 39 / 58%); }
 .panel-head span { font-size: 1.3em; }
 dialog #about { width: 100%; }
 dialog #about h2 { display: none; }
+.disclosure { margin-top: 1rem; font-size: .875rem; line-height: 1.65; color: var(--subtle); }
 #shelf > p { margin-block: 1.25rem; }
 .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .filters label { font-weight: bold; }
@@ -297,20 +298,9 @@ dialog #about h2 { display: none; }
 #shelf summary b { font: bold 1.2rem/1.6 var(--serif); }
 #shelf details:target { background: var(--cream); }
 .shelf-page > .primary { margin-top: 2.5rem; }
-#shelf .offer { margin-inline: .35rem; }
+#shelf .offer { margin: 0 .35rem 1.2em; }
 .offer { padding-inline: .95em; letter-spacing: 0; }
 .offer::after { content: "↗" / ""; }
-.disclosure { margin-top: .75rem; font-size: .875rem; line-height: 1.65; color: var(--subtle); }
-.disclosure span {
-    display: inline-block;
-    margin-right: .25em;
-    font-size: .8rem;
-    font-weight: 700;
-    line-height: 1.5;
-    padding: 0 .45em;
-    border: 1px solid #95998c;
-    border-radius: 4px;
-}
 @media (hover: hover) {
     a:hover, summary:hover, .quiet:hover { color: var(--red); }
     .primary:hover { color: white; background: #952e18; }

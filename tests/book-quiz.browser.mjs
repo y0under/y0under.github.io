@@ -69,6 +69,19 @@ async function layout() {
     assert.deepEqual(actual, { width: 0, dialog: 0, small: [] });
 }
 
+async function checkDisclosure(aboutOpen = false) {
+    const { amazon } = data.catalog;
+    const text = await el("body").innerText();
+    assert.doesNotMatch(text, /\bPR\b/);
+    if (aboutOpen && amazon.enabled) {
+        const expected = amazon.disclosure.replace("{operatorName}", amazon.operatorName);
+        assert.equal(await el("dialog[open] .disclosure").innerText(), expected);
+        assert.equal(text.split(expected).length - 1, 1);
+    } else {
+        assert.doesNotMatch(text, /Amazon のアソシエイト/);
+    }
+}
+
 async function checkOffers(selector, books) {
     const { amazon } = data.catalog;
     const count = books.filter(book => book.asin).length;
@@ -77,6 +90,8 @@ async function checkOffers(selector, books) {
         return;
     }
     await el(selector + " a.offer").nth(count - 1).waitFor({ state: "attached" });
+    await checkDisclosure();
+    assert.doesNotMatch((await el(selector).allTextContents()).join("\n"), /\bPR\b|Amazon のアソシエイト/);
     const actual = await el(selector).evaluateAll(items => items.map(item => {
         const link = item.querySelector("a.offer");
         if (!link) return null;
@@ -84,14 +99,12 @@ async function checkOffers(selector, books) {
             text: link.textContent, label: link.getAttribute("aria-label"), href: link.href,
             sponsored: link.relList.contains("sponsored") && link.relList.contains("noopener"),
             newTab: link.target === "_blank",
-            disclosure: item.querySelector("p.disclosure").textContent,
         };
     }));
     assert.deepEqual(actual, books.map(book => !book.asin ? null : ({
         text: "Amazonで見る", label: `Amazonで見る（『${book.title}』、新しいタブ）`,
         href: book.manualUrl || `https://www.amazon.co.jp/dp/${book.asin}/ref=nosim?tag=${amazon.associateTag}`,
         sponsored: true, newTab: true,
-        disclosure: "PR " + amazon.disclosure.replace("{operatorName}", amazon.operatorName),
     })));
 }
 
@@ -129,6 +142,13 @@ try {
     await page.goto(root);
     await click('.home-note a[href="book-quiz/"]');
     assert.equal(page.url(), url);
+    await el("#start:enabled").waitFor();
+    await checkDisclosure();
+    await click("#info");
+    await checkDisclosure(true);
+    await page.keyboard.press("Escape");
+    await el("#about-slot #about").waitFor();
+    await checkDisclosure();
     for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 1024], [1280, 800]]) {
         await page.setViewportSize({ width, height });
         await layout();
@@ -181,9 +201,11 @@ try {
     await checkShelf();
     await page.keyboard.press("Escape");
     await click("#info");
+    await checkDisclosure(true);
     await click("dialog details:first-of-type summary");
     await match("dialog", /20ジャンル/);
     await click("dialog button[autofocus]");
+    await checkDisclosure();
     assert.deepEqual(await state(), before);
     await match("#current", /^6$/);
     assert.match(await selected(), /水の底/);
@@ -207,6 +229,13 @@ try {
     await match("#primary-book dt:first-child", /味の想像がつかない一粒/);
     await match("#primary-book", /すぐに一周できる小さな庭/);
     await checkOffers("#result .pick", recommend(groups, target).map(r => r.book));
+    await click("#info");
+    await checkDisclosure(true);
+    await click("dialog button[autofocus]");
+    await click("#browse");
+    await el("#shelf input").waitFor();
+    await checkDisclosure();
+    await page.keyboard.press("Escape");
     await layout();
     assert.equal(page.url(), url);
     assert.deepEqual(await page.evaluate(() => dataLayer), []);
@@ -329,7 +358,7 @@ try {
     await el(".offer").waitFor();
     assert.equal(await el(".offer").count(), 1);
     await match("#primary-book a.offer", /^Amazonで見る$/);
-    await match("#primary-book .disclosure span", /^PR$/);
+    await checkDisclosure();
     await click("#copy");
     assert.equal(await el("#share-text").inputValue(), share);
     await page.route(root + "others/language-quiz/js/amazon.js", route => route.fulfill({ status: 503 }));
