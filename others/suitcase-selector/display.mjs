@@ -133,7 +133,7 @@ export function renderProducts(container, result, request, config) {
         } else if (wantsCabin) card.append(node("p", "機内条件は未確認", "caution"));
         if (url) {
             const offer = link(url, "", true);
-            offer.append(node("span", volume), " ", node("span", "Amazonで見る（広告）"));
+            offer.append(node("span", volume), " ", node("span", "Amazonで見る"));
             offer.dataset.product = product.id;
             offer.dataset.rank = i + 1;
             card.append(offer);

@@ -320,7 +320,7 @@ try {
     assert.equal((await events()).length, 1);
     await click("#show-products");
     await match("#offers", /Amazon のアソシエイトとして、テストは適格販売により収入を得ています。/);
-    await match(".offer", /40 L\s*Amazonで見る（広告）/);
+    await match(".offer", /^40 L\s*Amazonで見る$/);
     assert.equal(await el(".offer").getAttribute("rel"), "sponsored noopener");
     assert.equal(await el(".offer").getAttribute("href"), link.url);
     await el(".offer").scrollIntoViewIfNeeded();
@@ -389,7 +389,7 @@ try {
             assert.equal(await offer.getAttribute("data-product"), product.id);
             assert.equal(await offer.getAttribute("data-rank"), String(index + 1));
             const label = await offer.textContent();
-            assert.ok(label.includes(state.capacityL + " L") && label.includes("広告"));
+            assert.ok(label.endsWith(state.capacityL + " L Amazonで見る"));
             if (state.mode === "expanded") assert.ok(label.includes("通常" + product.states[0].capacityL + " L・拡張時"));
         }
         await layout();
