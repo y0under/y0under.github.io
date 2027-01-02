@@ -1,6 +1,7 @@
 ---
 title: "契約プログラミングが『銀の弾丸』であるという非常識な常識"
-description: "契約による設計（Design by Contract）の事前条件・事後条件・クラス不変表明を、C++17とC++26のコード例で解説します。条件の書き方や検査コストにも触れます。"
+seo_title: "契約プログラミング入門｜C++17 の assert と C++26 の Contracts"
+description: "契約による設計（Design by Contract）の事前条件・事後条件・クラス不変表明を、口座の出金処理を例に解説します。C++17 の assert と C++26 の Contracts を比較し、検査コストも考えます。"
 published_on: "2026-12-11"
 ---
 

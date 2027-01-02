@@ -19,6 +19,8 @@ end
 
 links = {}
 indexable = []
+titles = {}
+descriptions = {}
 articles = []
 site_pages(root).each do |path|
   url = Addressable::URI.join(base, path.sub(%r{(^|/)index\.html$}, '\1')).normalize.to_s
@@ -84,6 +86,7 @@ site_pages(root).each do |path|
     raise "#{url} の og:type が不正です" unless meta.call("og:type") == "article"
     article = nodes.fetch("Article")
     unless article["mainEntityOfPage"] == url && article["description"] == description &&
+           article["headline"] == one_value(html, %r{<h1>(.*?)</h1>}m, url) &&
            article["datePublished"] == html[/<time datetime="([^"]+)"/, 1]
       raise "#{url} の記事データが不正です"
     end
@@ -92,7 +95,12 @@ site_pages(root).each do |path|
   links[url] = html.scan(/<a\b[^>]*\bhref="([^"]+)"/).flatten.map do |href|
     Addressable::URI.join(url, CGI.unescapeHTML(href)).normalize.to_s
   end
-  indexable << url unless head.include?('name="robots" content="noindex"')
+  next if head.include?('name="robots" content="noindex"')
+  indexable << url
+  raise "タイトルが重複しています #{titles[title]} と #{url}" if titles.key?(title)
+  raise "説明文が重複しています #{descriptions[description]} と #{url}" if descriptions.key?(description)
+  titles[title] = url
+  descriptions[description] = url
 end
 
 missing = articles - links.fetch(base + "articles/")
@@ -111,7 +119,7 @@ unless links.fetch(base + "others/").count(quiz) == 1 && links.fetch(quiz).inclu
        links.fetch(quiz + "books/").include?(quiz)
   raise "次に読む本診断と本棚の内部リンクが不足しています"
 end
-%w[book-quiz/ others/language-quiz/ others/audiobook-quiz/ others/suitcase-selector/ products/multi-chart/ articles/designed-by-contract/].each do |path|
+%w[book-quiz/ book-quiz/books/ others/language-quiz/ others/audiobook-quiz/ others/suitcase-selector/ products/multi-chart/ articles/designed-by-contract/].each do |path|
   raise "トップから #{path} に移動できません" unless links.fetch(base).include?(base + path) && links.key?(base + path)
 end
 

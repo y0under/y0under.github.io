@@ -26,10 +26,26 @@ a {
     text-underline-offset: 0.2em;
 }
 
+.category-header h1 {
+    margin-bottom: 0;
+    font-size: clamp(1.25rem, 6.4vw, 2rem);
+    text-wrap: balance;
+}
+
 .card-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+}
+
+.tool-guide {
+    grid-column: 2 / -1;
+    line-height: 1.8;
+}
+
+.tool-guide h2 {
+    margin: 0;
+    font-size: 1.25rem;
 }
 
 .card {
@@ -109,5 +125,9 @@ a {
 @media (max-width: 760px) {
     .card-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-guide {
+        grid-column: 1;
     }
 }

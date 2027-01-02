@@ -1,11 +1,11 @@
 ---
-title: "無料診断・その他のコンテンツ"
-description: "100冊から今の気分に合う3冊を選ぶ次に読む本診断、旅行に必要なスーツケースの容量計算と機内持ち込みサイズの確認、通勤・通学向けのオーディオブック診断、プログラミング言語診断を無料で利用できます。"
+title: "無料診断・計算ツール一覧"
+description: "次に読む本、通勤中に聴くオーディオブック、次に学ぶプログラミング言語を選べる3つの無料診断と、旅行の泊数からスーツケースの容量を計算するツールをまとめました。"
 stylesheets: [../assets/css/common.css]
 ---
-    <header lang="en">
-        <a class="home-link" href="../">Home</a>
-        <h1>Others</h1>
+    <header class="category-header">
+        <a class="home-link" href="../" lang="en">Home</a>
+        <h1>{{ page.title | escape }}</h1>
     </header>
     <main class="card-grid">
         <a class="card" href="../book-quiz/">
@@ -17,7 +17,7 @@ stylesheets: [../assets/css/common.css]
         </a>
         <a class="card" href="./suitcase-selector/">
             <div class="card-content">
-                <h2>旅行に必要なスーツケースは何リットル？</h2>
+                <h2>スーツケースの容量計算と泊数別の早見表</h2>
                 <p>泊数や服の厚さ、お土産から行きと帰りの容量を計算。手持ちのケースや国内線の機内持ち込み条件と比較できます。</p>
             </div>
             <img src="./suitcase-selector/travel.svg" alt="">
@@ -25,7 +25,7 @@ stylesheets: [../assets/css/common.css]
         <a class="card" href="./audiobook-quiz/">
             <div class="card-content">
                 <h2>移動時間で選ぶオーディオブック診断</h2>
-                <p>通勤・通学や旅の時間に合わせて、聴き終えられる作品を最大3件提案します。</p>
+                <p>片道の移動時間と再生速度から、通勤・通学や新幹線で聴き終えられるAudibleの日本語作品を最大3作紹介します。</p>
             </div>
             <img src="./audiobook-quiz/train.svg" alt="">
         </a>

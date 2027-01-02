@@ -2,9 +2,9 @@
 {%- assign description = page.description | default: site.description | strip_newlines -%}
 {%- assign image_url = page.social_image | default: site.social_image | absolute_url -%}
 {%- assign image_alt = page.social_image_alt | default: site.title -%}
-{%- assign title = site.title -%}
-{%- if page.title and page.title != site.title -%}
-    {%- assign title = page.title | append: " | " | append: site.title -%}
+{%- assign title = page.seo_title | default: page.title | default: site.title -%}
+{%- if title != site.title -%}
+    {%- assign title = title | append: " | " | append: site.title -%}
 {%- endif -%}
 <title>{{ title | escape }}</title>
     <meta name="description" content="{{ description | escape }}">

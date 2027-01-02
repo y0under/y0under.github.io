@@ -27,6 +27,12 @@
     overflow-wrap: anywhere;
 }
 
+.home-grid .card-content p {
+    margin: .25em 0 0;
+    color: #555;
+    font-size: clamp(.75rem, 2vw, 1rem);
+}
+
 .home-note {
     grid-column: 1 / -1;
     padding: 16px 20px;
